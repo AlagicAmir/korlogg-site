@@ -914,3 +914,35 @@ ANDROID_HELP["hu"] = {
 }
 BEACON_SHOTS["hu"] = []        # the 2.6 Hungarian set has no beacon frame
 BEACON_HERO_SHOT["hu"] = 6     # Beállítások
+
+# ---------------------------------------------------------------------------
+# French (2026-12-01, for Körlogg 3.6 and the Canadian fr-CA App Store page): the
+# privacy policy and terms of use only, at /fr/privacy/ and /fr/terms/. There is no
+# French home, help or support page, so French is not in LANGS: the header and
+# footer of the two pages link to the English site, and the language switcher of
+# every privacy and terms page offers Français (tools/build.py, LEGAL_ONLY).
+# Québec French, with a non-breaking space before : ; ? ! and inside « ».
+# ---------------------------------------------------------------------------
+LEGAL_ONLY = {
+    "fr": dict(prefix="/fr/", html="fr", hreflang="fr", store="ca", name="Français", authority="l’ARC"),
+}
+UI["fr"] = dict(UI["en"],
+    skip="Aller au contenu", nav_features="Fonctions", nav_help="Aide", nav_guides="Guides", nav_support="Assistance",
+    lang_label="Langue", store_btn="Télécharger dans l’App Store", get_app="Obtenir l’app",
+    privacy="Politique de confidentialité", terms="Conditions d’utilisation", support="Assistance",
+    help="Aide et FAQ", guides="Guides",
+    publisher="Körlogg est conçu par Amir Alagic (enskild firma), Suède.",
+    privacy_title="Politique de confidentialité de Körlogg",
+    privacy_desc="Comment Körlogg traite la localisation, les déplacements et les achats. Aucun compte ; vos déplacements restent sur votre téléphone ou dans votre iCloud.",
+    terms_title="Conditions d’utilisation de Körlogg",
+    terms_desc="Les conditions d’utilisation de Körlogg, le registre de kilométrage pour iPhone : l’application, vos données, les achats Pro et la responsabilité.",
+    site_note_h="À propos de ce site Web",
+    site_note="Statistiques de visite anonymes, aucun témoin (cookie). Au moyen de TelemetryDeck (TelemetryDeck GmbH, "
+              "Allemagne), nous comptons de façon anonyme combien de personnes visitent les pages et touchent le bouton de "
+              "l’App Store. Aucun témoin, aucun profil, rien que nous puissions relier à vous : TelemetryDeck transforme "
+              "l’adresse IP et le navigateur en un code à sens unique qui change chaque jour. Le site est hébergé sur GitHub "
+              "Pages ; GitHub traite des données techniques comme les adresses IP pour diffuser les pages (voir "
+              "<a href=\"https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement\">la "
+              "déclaration de confidentialité de GitHub</a>).",
+    translation_note="Traduction de la version anglaise du texte.", en_only="",
+)

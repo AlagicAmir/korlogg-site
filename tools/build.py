@@ -13,7 +13,7 @@ from datetime import date
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import config as C
-from content import LANGS, UI, HOME, HELP_LANG, ANDROID_HELP, BEACON_SHOTS, BEACON_HERO_SHOT, COUNTRY_LIST, TAX, STORE_LABEL, SOURCE_WORD, SAVE, REDEEM
+from content import LANGS, LEGAL_ONLY, UI, HOME, HELP_LANG, ANDROID_HELP, BEACON_SHOTS, BEACON_HERO_SHOT, COUNTRY_LIST, TAX, STORE_LABEL, SOURCE_WORD, SAVE, REDEEM
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
@@ -21,7 +21,9 @@ SRC = ROOT / "src"
 # entirely (no page, no index entry, no sitemap, no hreflang) until that day;
 # `--as-of YYYY-MM-DD` builds the site as it will look on another day (preview only).
 TODAY = (sys.argv[sys.argv.index("--as-of") + 1] if "--as-of" in sys.argv else date.today().isoformat())
-GENERATED = [l["prefix"].strip("/") for k, l in LANGS.items() if k != "en"] + \
+# Every language with a page: the full sites (LANGS) and the legal-only French (LEGAL_ONLY).
+ALL_LANGS = {**LANGS, **LEGAL_ONLY}
+GENERATED = [l["prefix"].strip("/") for k, l in ALL_LANGS.items() if k != "en"] + \
             ["help", "support", "privacy", "terms", "delete-data", "guides", "code"]
 
 # --------------------------------------------------------------------- pages
@@ -37,7 +39,7 @@ def add(lang, cluster, path, title, desc, body, noindex=False, canonical=None, j
 
 def P(lang, page):
     """Path of a standard page in a language."""
-    pre = LANGS[lang]["prefix"]
+    pre = ALL_LANGS[lang]["prefix"]
     return pre if page == "home" else f"{pre}{page}/"
 
 GUIDES = {   # file stem -> (lang, path, cluster)
@@ -128,7 +130,7 @@ GUIDES = {   # file stem -> (lang, path, cluster)
 }
 GUIDE_INDEX = {"en": "/guides/", "sv": "/se/guider/", "de": "/de/ratgeber/", "nl": "/nl/gidsen/",
                "no": "/no/guider/", "da": "/da/guides/", "fi": "/fi/oppaat/", "hu": "/hu/utmutatok/"}   # trimmed below to languages with a live guide
-LEGAL_LANGS = {"en", "sv", "de", "nl", "fi"}      # privacy/terms exist in these languages
+LEGAL_LANGS = {"en", "sv", "de", "nl", "fi", "fr"}  # privacy/terms exist in these languages
 DELETE_LANGS = {"en", "sv", "de"}
 REDEEM_LANGS = set(REDEEM)                        # "redeem a code" page (en, sv, de, nl)
 
@@ -139,7 +141,7 @@ def store_url(lang, campaign=None, store_page=None):
     web_<lang>_<position>, e.g. web_de_hero (40 characters at most).
     store_page ("ch", "at"): that country's store and, once Apple has approved it
     (config.PRODUCT_PAGES_APPROVED), its custom product page (?ppid=…)."""
-    cc = LANGS[lang]["store"]
+    cc = ALL_LANGS[lang]["store"]
     ppid = C.PRODUCT_PAGES.get(store_page) if C.PRODUCT_PAGES_APPROVED else None
     if ppid: cc = store_page
     url = f"https://apps.apple.com/{cc + '/' if cc else ''}app/id{C.APP_ID}"
@@ -212,32 +214,36 @@ def shot_numbers(lang):
 # ------------------------------------------------------------------- layout
 def layout(pg):
     lang, ui = pg["lang"], UI[pg["lang"]]
-    L = LANGS[lang]
+    L = ALL_LANGS[lang]
+    # A legal-only language (French) has no home, help or support page: link the English ones.
+    site = lang if lang in LANGS else "en"
     url = C.SITE + pg["path"]
     alts = ""
     if not pg["noindex"] and pg["cluster"]:
         group = CLUSTERS[pg["cluster"]]
         for l, p in group.items():
-            alts += f'<link rel="alternate" hreflang="{LANGS[l]["hreflang"]}" href="{C.SITE}{p}">\n'
+            alts += f'<link rel="alternate" hreflang="{ALL_LANGS[l]["hreflang"]}" href="{C.SITE}{p}">\n'
             if l == "de":
                 alts += f'<link rel="alternate" hreflang="de-AT" href="{C.SITE}{p}">\n'
         if "en" in group:
             alts += f'<link rel="alternate" hreflang="x-default" href="{C.SITE}{group["en"]}">\n'
     robots = '<meta name="robots" content="noindex, follow">\n' if pg["noindex"] else ""
-    og_img = f"{C.SITE}/assets/og/{lang}.png"
+    og_img = f"{C.SITE}/assets/og/{site}.png"
     jsonld = "".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>\n' for j in pg["jsonld"])
-    home = P(lang, "home")
-    guides_link = f'<a href="{GUIDE_INDEX[lang]}">{esc(ui["nav_guides"])}</a>' if lang in GUIDE_INDEX else ""
+    home = P(site, "home")
+    guides_link = f'<a href="{GUIDE_INDEX[site]}">{esc(ui["nav_guides"])}</a>' if site in GUIDE_INDEX else ""
     # language switcher: same page in other languages when it exists, else that language's home
     group = CLUSTERS.get(pg["cluster"], {}) if pg["cluster"] else {}
+    # Legal-only languages are offered only where that page exists in them.
+    switch = {**LANGS, **{l: v for l, v in LEGAL_ONLY.items() if l in group or l == lang}}
     items = "".join(
         f'<li><a href="{group.get(l, P(l, pg["cluster"]) if pg["cluster"] in ("help", "support", "privacy", "terms") else P(l, "home"))}" hreflang="{v["hreflang"]}" lang="{v["html"]}"'
-        f'{" aria-current=\"true\"" if l == lang else ""}>{v["name"]}</a></li>' for l, v in LANGS.items())
+        f'{" aria-current=\"true\"" if l == lang else ""}>{v["name"]}</a></li>' for l, v in switch.items())
     foot_legal = (f'<a href="{P(lang, "privacy")}">{esc(ui["privacy"])}</a>'
                   f'<a href="{P(lang, "terms")}">{esc(ui["terms"])}</a>'
-                  f'<a href="{P(lang, "support")}">{esc(ui["support"])}</a>'
-                  f'<a href="{P(lang, "help")}">{esc(ui["help"])}</a>'
-                  + (f'<a href="{GUIDE_INDEX[lang]}">{esc(ui["guides"])}</a>' if lang in GUIDE_INDEX else ""))
+                  f'<a href="{P(site, "support")}">{esc(ui["support"])}</a>'
+                  f'<a href="{P(site, "help")}">{esc(ui["help"])}</a>'
+                  + (f'<a href="{GUIDE_INDEX[site]}">{esc(ui["guides"])}</a>' if site in GUIDE_INDEX else ""))
     return f"""<!doctype html>
 <html lang="{L["html"]}">
 <head>
@@ -259,7 +265,7 @@ def layout(pg):
 <meta property="og:image" content="{og_img}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:locale" content="{ {"en": "en_GB", "sv": "sv_SE", "de": "de_DE", "da": "da_DK", "no": "nb_NO", "nl": "nl_NL", "fi": "fi_FI", "pl": "pl_PL", "hu": "hu_HU"}[lang] }">
+<meta property="og:locale" content="{ {"en": "en_GB", "sv": "sv_SE", "de": "de_DE", "da": "da_DK", "no": "nb_NO", "nl": "nl_NL", "fi": "fi_FI", "pl": "pl_PL", "hu": "hu_HU", "fr": "fr_CA"}[lang] }">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(pg["title"])}">
 <meta name="twitter:description" content="{esc(pg["desc"])}">
@@ -280,11 +286,11 @@ def layout(pg):
 <a class="brand" href="{home}"><img src="/assets/logo-96.webp" width="32" height="32" alt=""><span>Körlogg</span></a>
 <nav class="nav" aria-label="Körlogg">
 <a href="{home}#features">{esc(ui["nav_features"])}</a>
-<a href="{P(lang, "help")}">{esc(ui["nav_help"])}</a>
+<a href="{P(site, "help")}">{esc(ui["nav_help"])}</a>
 {guides_link}
-<a href="{P(lang, "support")}">{esc(ui["nav_support"])}</a>
+<a href="{P(site, "support")}">{esc(ui["nav_support"])}</a>
 </nav>
-<a class="get-app" href="{esc(store_url(lang, f"web_{lang}_header", pg.get("store_page")))}" data-position="header"{play_attr(lang, "header")}>{esc(ui["get_app"])}</a>
+<a class="get-app" href="{esc(store_url(lang, f"web_{lang}_header", pg.get("store_page")))}" data-position="header"{play_attr(site, "header")}>{esc(ui["get_app"])}</a>
 <details class="lang">
 <summary aria-label="{esc(ui["lang_label"])}"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm-9 9h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>{lang.upper()}</span></summary>
 <ul>{items}</ul>
@@ -298,7 +304,7 @@ def layout(pg):
 <div class="wrap">
 <div class="foot-top">
 <a class="brand" href="{home}"><img src="/assets/logo-96.webp" width="28" height="28" alt="" loading="lazy"><span>Körlogg</span></a>
-{store_button(lang, " small", position="footer", store_page=pg.get("store_page"))}
+{store_button(site, " small", position="footer", store_page=pg.get("store_page"))}
 </div>
 <nav class="foot-links" aria-label="{esc(ui["support"])}">{foot_legal}</nav>
 <p>{esc(ui["publisher"])} <a href="mailto:{C.SUPPORT_EMAIL}">{C.SUPPORT_EMAIL}</a></p>
@@ -883,6 +889,8 @@ def main():
         build_legal(lang, "privacy"); build_legal(lang, "terms")
         if lang in DELETE_LANGS: build_legal(lang, "delete-data")
         if lang in REDEEM_LANGS: build_redeem(lang)
+    for lang in LEGAL_ONLY:
+        build_legal(lang, "privacy"); build_legal(lang, "terms")
     build_guides(); build_404()
     for pg in PAGES:
         write(pg["path"], layout(pg))
@@ -893,7 +901,7 @@ def main():
         alt = ""
         if pg["cluster"]:
             for l, p in CLUSTERS[pg["cluster"]].items():
-                alt += f'<xhtml:link rel="alternate" hreflang="{LANGS[l]["hreflang"]}" href="{C.SITE}{p}"/>'
+                alt += f'<xhtml:link rel="alternate" hreflang="{ALL_LANGS[l]["hreflang"]}" href="{C.SITE}{p}"/>'
                 if l == "de": alt += f'<xhtml:link rel="alternate" hreflang="de-AT" href="{C.SITE}{p}"/>'
             if "en" in CLUSTERS[pg["cluster"]]:
                 alt += f'<xhtml:link rel="alternate" hreflang="x-default" href="{C.SITE}{CLUSTERS[pg["cluster"]]["en"]}"/>'
