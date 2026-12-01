@@ -61,10 +61,10 @@
 </header>
 <main id="main" class="">
 <div class="wrap narrow page"><p class="note">Översättning av den engelska versionen av texten. <a href="/privacy/" hreflang="en" lang="en">English</a></p><article class="card legal"><h1>Integritetspolicy för Körlogg</h1>
-<p class="upd"><strong>Senast uppdaterad:</strong> 16 oktober 2026</p>
+<p class="upd"><strong>Senast uppdaterad:</strong> 1 december 2026</p>
 <h2>Vårt integritetslöfte</h2>
 <p>En körjournal vet var du kör. Det är just därför <strong>Körlogg sparar den på din telefon, och i ditt eget iCloud om du väljer det, och aldrig på någon server som tillhör oss.</strong></p>
-<p>Körlogg är en körjournalsapp för förare i Sverige, Danmark, Norge, Finland, Polen, Österrike, Tyskland, Nederländerna, Storbritannien och USA, utvecklad av en enskild näringsidkare (enskild firma) med säte i Sverige. <strong>Vi driver ingen server, vi säljer aldrig dina uppgifter, vi visar ingen reklam och dina resor når aldrig oss.</strong> De lämnar din enhet endast om du själv exporterar en rapport eller slår på iCloud-synkning, som sparar dem i ditt eget iCloud-konto. Adressuppslag och kartor skickar bara de koordinater eller den söktext som behövs, inte dina resor.</p>
+<p>Körlogg är en körjournalsapp för förare i Sverige, Danmark, Norge, Finland, Tyskland, Österrike, Schweiz, Nederländerna, Polen, Ungern, Storbritannien, USA och Australien, utvecklad av en enskild näringsidkare (enskild firma) med säte i Sverige. <strong>Vi driver ingen server, vi säljer aldrig dina uppgifter, vi visar ingen reklam och dina resor når aldrig oss.</strong> De lämnar din enhet endast om du själv exporterar en rapport eller slår på iCloud-synkning, som sparar dem i ditt eget iCloud-konto. Adressuppslag och kartor skickar bara de koordinater eller den söktext som behövs, inte dina resor.</p>
 <h2>Platsdata</h2>
 <p>Körlogg ber om åtkomst till din plats för att upptäcka när du kör och för att mäta varje resa. Så här används den:</p>
 <ul><li><strong>Automatisk identifiering (åtkomst ”Alltid”):</strong> mellan resorna lyssnar appen bara efter betydande förflyttningar och rörelseaktivitet, vilket drar mycket lite batteri. När telefonen verkar befinna sig i en bil i rörelse registrerar appen GPS-positioner tills bilen har stått still i ungefär tre minuter. iOS visar platsindikatorn medan detta pågår.</li>
@@ -74,6 +74,12 @@
 <li><strong>Omvägskontroll (Nederländerna):</strong> för en tjänsteresa eller en resa till och från arbetet med en bil som följer nederländska regler frågar appen Apple Kartor en gång om det vanliga köravståndet mellan resans start och slut, så att den kan fråga om en märkbart längre resa innehöll en privat omväg. Denna förfrågan går till Apple, precis som vilken rutt som helst i Apple Kartor; ingenting når oss.</li>
 <li><strong>Ingenting laddas upp till oss.</strong> Det finns ingen Körlogg-server. Din arbetsgivare, eller någon annan, kan inte övervaka dig genom den här appen; de ser bara en rapport som du själv väljer att skicka till dem.</li></ul>
 <p>Du kan när som helst stänga av automatisk loggning under <em>Inställningar</em> (<em>Mer</em> på Android), eller återkalla platsåtkomsten i iOS Inställningar.</p>
+<h2>Foton av kvitton och mätarställning</h2>
+<p>På iPhone använder Körlogg kameran eller dina bilder bara när du själv väljer det: när du fotograferar ett kvitto till en bilkostnad, eller mätaren för att läsa av mätarställningen. Varje gång tar du fotot med kameran eller väljer ett bland dina bilder.</p>
+<ul><li>Beloppet eller mätarställningen läses av från fotot i din iPhone, med Apples textigenkänning (Vision). Ingenting skickas någonstans för detta. Det som hittas är bara ett förslag som du bekräftar.</li>
+<li>När du väljer ett foto öppnas iOS egen bildväljare, och appen får bara det foto du väljer.</li>
+<li>Ett kvittofoto sparas, i mindre storlek, med sin bilkostnad i din iPhone och, om du slår på iCloud-synkning (Pro), i ditt eget iCloud-konto. Tar du bort fotot eller kostnaden raderas det.</li>
+<li>Ett foto av mätaren används bara för att läsa av mätarställningen och sparas inte.</li></ul>
 <h2>På Android</h2>
 <p>Körlogg för Android fungerar på samma sätt, med Androids egna byggstenar:</p>
 <ul>
@@ -93,11 +99,12 @@
 <p>Sparas endast på din enhet (SwiftData och UserDefaults) och <strong>överförs inte till oss eller till någon server som vi kontrollerar</strong>:</p>
 <ul><li><strong>Resor:</strong> datum, tider, start- och slutpositioner och adresser, sträcka, mätarställningar, ärende, besökta platser eller personer, förarens namn, anteckningar, klassificering som tjänst/privat</li>
 <li><strong>Fordon:</strong> namn, registreringsnummer, märke och modell, typ, användningsperiod, årliga mätarställningar</li>
+<li><strong>Bilkostnader:</strong> typ, belopp, dag, anteckning och, om du lägger till ett, ett foto av kvittot</li>
 <li><strong>Sparade platser och rutter</strong> som du skapar</li>
 <li><strong>Inställningar:</strong> språk, standardklassificeringar, ersättningsnivåer, Pro-status</li></ul>
 <h2>iCloud-synkning (valfritt, Pro)</h2>
 <p>På iPhone och iPad kan Pro-användare slå på <em>Synka mellan enheter</em>. Funktionen är avstängd om du inte slår på den, och den ställs in per enhet.</p>
-<ul><li>Dina resor (inklusive ruttpunkter), fordon, mätarställningar, sparade platser och förinställda rutter kopieras till <strong>den privata databasen i ditt eget iCloud-konto</strong> med hjälp av Apples CloudKit, så att de visas på dina andra enheter som är inloggade med samma Apple-konto och finns kvar om du förlorar telefonen.</li>
+<ul><li>Dina resor (inklusive ruttpunkter), fordon, mätarställningar, bilkostnader med sina kvittofoton, sparade platser och förinställda rutter kopieras till <strong>den privata databasen i ditt eget iCloud-konto</strong> med hjälp av Apples CloudKit, så att de visas på dina andra enheter som är inloggade med samma Apple-konto och finns kvar om du förlorar telefonen.</li>
 <li>Dessa uppgifter förvaras av <strong>Apple</strong> enligt <a href="https://www.apple.com/legal/privacy/">Apples integritetspolicy</a>. De skickas inte till oss och vi har inget sätt att läsa dem.</li>
 <li>Om du stänger av synkningen upphör kopieringen; allt finns kvar på enheten. Om Pro upphör pausas synkningen och ingenting raderas.</li>
 <li>För att ta bort kopian i iCloud raderar du resorna i appen medan synkningen är på (raderingar synkas också; resor som följer tyska eller österrikiska regler kan bara makuleras, inte raderas), eller tar bort Körloggs data under <em>Inställningar › ditt namn › iCloud › Hantera kontolagring</em>.</li></ul>
@@ -125,7 +132,7 @@
 <ul><li><strong>Inga konton, ingen e-post, inga lösenord, ingen inloggning via tredje part.</strong></li>
 <li><strong>Ingen reklam och inga reklamidentifierare (IDFA).</strong> Vi visar ingen reklam.</li>
 <li><strong>Inga reklamidentifierare, ingen spårning mellan appar, ingen profilering.</strong> Anonym användningsstatistik beskrivs ovan.</li>
-<li><strong>Ingen åtkomst till kamera, mikrofon, bilder eller kontakter.</strong></li>
+<li><strong>Ingen åtkomst till mikrofon eller kontakter.</strong> Kameran och dina bilder används bara när du fotograferar ett kvitto eller mätarställningen, som beskrivs ovan.</li>
 <li><strong>Inga platsdata når någonsin oss.</strong> Vi skulle inte kunna sälja dem även om vi ville; vi har dem inte.</li></ul>
 <h2>Delning av uppgifter och tredje parter</h2>
 <p>De enda tredje parter som är inblandade är <strong>Apple</strong> på iPhone och <strong>Google</strong> på Android (distribution av appen, betalningshantering, adressuppslag, platstjänster och aktivitetsigenkänning, enligt deras integritetspolicyer), <strong>Mapbox</strong> på Android (resekartor och vägen som ritas över GPS-luckor), <strong>Geoapify</strong> på Android (adresser, bara när telefonens egen adresstjänst inte ger någon), <strong>RevenueCat</strong> (validering och återställning av köp), <strong>TelemetryDeck</strong> (anonym användningsstatistik) och, endast när du själv begär det, <strong>RDW</strong> (märke och modell för en nederländsk bil utifrån dess registreringsnummer), så som beskrivs ovan. Inga datamäklare, inga annonsnätverk, inga spårare från sociala medier.</p>

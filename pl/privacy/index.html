@@ -54,10 +54,10 @@
 </header>
 <main id="main" class="">
 <div class="wrap narrow page"><p class="note">Ten tekst jest dostępny po angielsku, niderlandzku i fińsku. Poniżej wersja angielska. <a href="/privacy/" hreflang="en">English</a> · <a href="/nl/privacy/" hreflang="nl">Nederlands</a> · <a href="/fi/privacy/" hreflang="fi">Suomi</a></p><article class="card legal" lang="en"><h1>Privacy Policy for Körlogg</h1>
-<p class="upd"><strong>Last Updated:</strong> 16 October 2026</p>
+<p class="upd"><strong>Last Updated:</strong> 1 December 2026</p>
 <h2>Our Privacy Commitment</h2>
 <p>A mileage log knows where you drive. That is exactly why <strong>Körlogg keeps it on your phone, and in your own iCloud if you choose, and never on a server of ours.</strong></p>
-<p>Körlogg is a mileage log app for drivers in Sweden, Denmark, Norway, Finland, Poland, Austria, Germany, the Netherlands, the United Kingdom and the United States, developed by a sole proprietor based in Sweden. <strong>We run no server, we never sell your data, we show no advertising, and your trips never reach us.</strong> They leave your device only if you export a report yourself or turn on iCloud sync, which stores them in your own iCloud account. Address lookups and maps send only the coordinates or search text they need, not your trips.</p>
+<p>Körlogg is a mileage log app for drivers in Sweden, Denmark, Norway, Finland, Germany, Austria, Switzerland, the Netherlands, Poland, Hungary, the United Kingdom, the United States and Australia, developed by a sole proprietor based in Sweden. <strong>We run no server, we never sell your data, we show no advertising, and your trips never reach us.</strong> They leave your device only if you export a report yourself or turn on iCloud sync, which stores them in your own iCloud account. Address lookups and maps send only the coordinates or search text they need, not your trips.</p>
 <h2>Location Data</h2>
 <p>Körlogg asks for location access in order to detect when you drive and to measure each trip. This is what happens with it:</p>
 <ul><li><strong>Automatic detection ("Always" access):</strong> between trips the app only listens for significant movement and motion activity, which uses very little battery. When the phone appears to be in a moving car, the app records GPS positions until the car has been still for about three minutes. iOS shows the location indicator while this happens.</li>
@@ -67,6 +67,12 @@
 <li><strong>Detour check (Netherlands):</strong> for a business or commute trip of a car on Dutch rules, the app asks Apple Maps once for the usual driving distance between the trip's start and end, so it can ask whether a noticeably longer trip included a private detour. This request goes to Apple, like any route in Apple Maps; nothing reaches us.</li>
 <li><strong>Nothing is uploaded to us.</strong> There is no Körlogg server. Your employer, or anyone else, cannot watch you through this app; they only ever see a report you choose to send them.</li></ul>
 <p>You can turn automatic logging off in <em>Settings</em> (<em>More</em> on Android) at any time, or revoke location access in iOS Settings.</p>
+<h2>Photos of Receipts and the Odometer</h2>
+<p>On iPhone, Körlogg uses the camera or your photos only when you choose to: when you photograph a receipt for a car cost, or the odometer to read its reading. Each time, you take the photo with the camera or pick one from your photos.</p>
+<ul><li>The amount or the reading is read from the photo on your iPhone, with Apple's text recognition (Vision). Nothing is sent anywhere for this. What is found is only a suggestion; you confirm it.</li>
+<li>When you pick a photo, iOS's own photo picker opens, and the app receives only the photo you pick.</li>
+<li>A receipt photo is saved, reduced in size, with its car cost on your iPhone and, if you turn on iCloud sync (Pro), in your own iCloud account. Removing the photo or deleting the cost deletes it.</li>
+<li>An odometer photo is used only to read the reading and is not saved.</li></ul>
 <h2>On Android</h2>
 <p>Körlogg for Android works the same way, with Android's own building blocks:</p>
 <ul>
@@ -86,11 +92,12 @@
 <p>Stored only on your device (SwiftData and UserDefaults) and <strong>not transmitted to us or to any server we control</strong>:</p>
 <ul><li><strong>Trips:</strong> dates, times, start and end positions and addresses, distance, odometer readings, purpose, visited places or people, driver name, notes, business/private classification</li>
 <li><strong>Vehicles:</strong> name, registration number, make and model, type, period of use, yearly odometer readings</li>
+<li><strong>Car costs:</strong> kind, amount, day, note and, if you add one, a photo of the receipt</li>
 <li><strong>Saved places and routes</strong> you create</li>
 <li><strong>Settings:</strong> language, default classifications, reimbursement rates, Pro status</li></ul>
 <h2>iCloud Sync (optional, Pro)</h2>
 <p>On iPhone and iPad, Pro users can turn on <em>Sync between devices</em>. It is off unless you turn it on, and it is set per device.</p>
-<ul><li>Your trips (including route points), vehicles, odometer readings, saved places and preset routes are copied to the <strong>private database of your own iCloud account</strong> using Apple's CloudKit, so they appear on your other devices signed in with the same Apple Account and survive a lost phone.</li>
+<ul><li>Your trips (including route points), vehicles, odometer readings, car costs with their receipt photos, saved places and preset routes are copied to the <strong>private database of your own iCloud account</strong> using Apple's CloudKit, so they appear on your other devices signed in with the same Apple Account and survive a lost phone.</li>
 <li>This data is held by <strong>Apple</strong> under <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>. It is not sent to us and we have no way to read it.</li>
 <li>Turning sync off stops copying; everything stays on the device. If Pro ends, sync pauses and nothing is deleted.</li>
 <li>To remove the iCloud copy, delete the trips in the app while sync is on (deletions sync too; trips on German or Austrian rules can only be cancelled, not deleted), or remove Körlogg's data under <em>Settings › your name › iCloud › Manage Account Storage</em>.</li></ul>
@@ -118,7 +125,7 @@
 <ul><li><strong>No accounts, no email, no passwords, no third-party login.</strong></li>
 <li><strong>No advertising or ad identifiers (IDFA).</strong> We display no ads.</li>
 <li><strong>No advertising identifiers, no cross-app tracking, no profiling.</strong> Anonymous usage statistics are described above.</li>
-<li><strong>No camera, microphone, photos or contacts access.</strong></li>
+<li><strong>No microphone or contacts access.</strong> The camera and your photos are used only when you photograph a receipt or the odometer, as described above.</li>
 <li><strong>No location data ever reaches us.</strong> We could not sell it if we wanted to; we do not have it.</li></ul>
 <h2>Data Sharing and Third Parties</h2>
 <p>The only third parties involved are <strong>Apple</strong> on iPhone and <strong>Google</strong> on Android (app distribution, payment processing, address lookup, location services and activity recognition, subject to their privacy policies), <strong>Mapbox</strong> on Android (trip maps and the road drawn across GPS gaps), <strong>Geoapify</strong> on Android (addresses, only when the phone's own address service gives none), <strong>RevenueCat</strong> (purchase validation and restoration), <strong>TelemetryDeck</strong> (anonymous usage statistics) and, only when you ask for it, the <strong>RDW</strong> (make and model of a Dutch car from its registration number), as described above. No data brokers, no advertising networks, no social-media trackers.</p>
