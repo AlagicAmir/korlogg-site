@@ -270,13 +270,17 @@ UI = {
         site_note="Anonimowe statystyki odwiedzin, bez plików cookie. Za pomocą TelemetryDeck (TelemetryDeck GmbH, Niemcy) anonimowo liczymy, ile osób odwiedza strony i klika przycisk App Store. Bez plików cookie, bez profili, nic, co moglibyśmy powiązać z tobą: TelemetryDeck zamienia adres IP i przeglądarkę w jednokierunkowy kod, który zmienia się codziennie. Strona działa na GitHub Pages; GitHub przetwarza dane techniczne, takie jak adresy IP, aby dostarczyć strony.",
         en_only="Ten tekst jest dostępny po angielsku, niderlandzku i fińsku. Poniżej wersja angielska.", translation_note="",
         nf_title="Nie znaleziono strony – Körlogg", nf_h1="Ta strona nie istnieje", nf_text="Link może być nieaktualny lub błędnie wpisany.", nf_home="Na stronę główną",
+        guides_title="Poradniki o ewidencji przebiegu pojazdu – Körlogg",
+        guides_desc="Poradniki ze źródłami: aplikacje do ewidencji przebiegu pojazdu w porównaniu, co musi zawierać ewidencja i jak ją prowadzić automatycznie.",
+        guides_h1="Poradniki", guides_intro="Praktyczne poradniki ze źródłami. Każdy podaje, kiedy dane zostały ostatnio sprawdzone.",
+        other_lang_guides="Poradniki w innych językach",
     ),
 }
 
 COUNTRY_LIST = {
-    "en": "the United Kingdom, Sweden, Denmark, Norway, Finland, Germany, Austria, the Netherlands and Poland",
-    "sv": "Sverige, Danmark, Norge, Finland, Tyskland, Österrike, Nederländerna, Polen och Storbritannien",
-    "de": "Deutschland, Österreich, Schweden, Dänemark, Norwegen, Finnland, die Niederlande, Polen und Großbritannien",
+    "en": "the United Kingdom, the United States, Australia, Sweden, Denmark, Norway, Finland, Germany, Austria, Switzerland, the Netherlands, Poland and Hungary",
+    "sv": "Sverige, Danmark, Norge, Finland, Tyskland, Österrike, Schweiz, Nederländerna, Polen, Ungern, Storbritannien, USA och Australien",
+    "de": "Deutschland, Österreich, die Schweiz, Schweden, Dänemark, Norwegen, Finnland, die Niederlande, Polen, Ungarn, Großbritannien, die USA und Australien",
 }
 
 HOME = {
@@ -545,7 +549,7 @@ HOME = {
                     text="Körlogg zapisuje przejazdy sam, bez kupowania czegokolwiek. Jeśli chcesz, połóż w samochodzie mały beacon Bluetooth: gdy iPhone go wykryje, Körlogg zaczyna zapis i przypisuje przejazd do właściwego auta. Część Körlogg Pro.",
                     bullets=[], link=""),
         pro_note="Zapisywanie przejazdów jest bez limitu, także bez Pro. Pro (eksport do PDF i Excela, kilka pojazdów, kilometrówka, synchronizacja we własnym iCloud) jest dostępny jako subskrypcja lub jednorazowy zakup; cenę zobaczysz w App Store lub Google Play.",
-        help_h2="Pytania?", help_text="Pomoc i częste pytania z aplikacji są też w sieci.",
+        help_h2="Pytania?", help_text="Pomoc i częste pytania z aplikacji są też w sieci.", guides_h2="Poradniki",
         cta_h2="Zacznij ewidencję już dziś", cta_text="Zainstaluj Körlogg, zezwól na dostęp do lokalizacji „Zawsze” i jedź. Pierwszy przejazd pojawi się sam.",
         alts=["Lista przejazdów zapisanych automatycznie", "Raport ewidencji przebiegu pojazdu", "Przejazdy zapisują się same, gdy jedziesz", "Przejazd na mapie z adresami i celem", "Kilometrówka wyliczona w raporcie", "Strona samochodu z numerem rejestracyjnym, stanem licznika i opcjonalnym iBeaconem", "Pomoc i częste pytania w aplikacji", "Ustawienia: synchronizacja we własnym iCloud"],
     ),

@@ -122,6 +122,20 @@ GUIDES = {   # file stem -> (lang, path, cluster)
     # Start/End trip with CarPlay or car Bluetooth through Apple's Shortcuts (written 2026-11-19 after a customer's mail; Amir 2026-11-19: schedule it): sv 20 Nov, en 24 Nov, de 1 Dec
     "en-start-trips-carplay-bluetooth": ("en", "/guides/start-trips-with-carplay-or-bluetooth/", "guide-shortcuts"),
     # Australia, live with Körlogg 3.5 (2026-11-23).
+    # "Apps compared 2026", one per market (Amir 2026-12-01: "for all different languages … we have to push"); facts in docs/research/COMPETITORS_2026-12-01.md
+    "en-mileage-apps-compared-uk": ("en", "/guides/mileage-tracker-apps-compared-uk/", None),
+    "en-mileage-apps-compared-us": ("en", "/guides/mileage-tracker-apps-compared-us/", None),
+    "en-logbook-apps-compared-au": ("en", "/guides/car-logbook-apps-compared-australia/", None),
+    "de-fahrtenbuch-apps-vergleich": ("de", "/de/ratgeber/fahrtenbuch-apps-vergleich/", None),
+    "de-fahrtenbuch-apps-oesterreich": ("de", "/de/ratgeber/fahrtenbuch-apps-oesterreich-vergleich/", None),
+    "de-fahrtenbuch-apps-schweiz": ("de", "/de/ratgeber/fahrtenbuch-apps-schweiz-vergleich/", None),
+    "sv-korjournal-appar-jamforda": ("sv", "/se/guider/korjournal-appar-jamforda/", None),
+    "fi-ajopaivakirjasovellukset": ("fi", "/fi/oppaat/ajopaivakirjasovellukset-vertailu/", None),
+    "nl-rittenregistratie-apps": ("nl", "/nl/gidsen/rittenregistratie-apps-vergelijken/", None),
+    "da-korebogs-apps": ("da", "/da/guides/korebogs-apps-sammenlignet/", None),
+    "no-kjorebok-apper": ("no", "/no/guider/kjorebok-apper-sammenlignet/", None),
+    "pl-aplikacje-kilometrowka": ("pl", "/pl/poradniki/aplikacje-kilometrowka-porownanie/", None),
+    "hu-utnyilvantarto-alkalmazasok": ("hu", "/hu/utmutatok/utnyilvantarto-alkalmazasok-osszehasonlitas/", None),
     "en-ato-12-week-logbook": ("en", "/guides/ato-12-week-logbook/", None),
     "en-ato-cents-per-kilometre-2026-27": ("en", "/guides/ato-cents-per-kilometre-2026-27/", None),
     "en-cents-per-kilometre-or-logbook-method": ("en", "/guides/cents-per-kilometre-or-logbook-method/", None),
@@ -129,7 +143,7 @@ GUIDES = {   # file stem -> (lang, path, cluster)
     "sv-starta-resan-carplay-bluetooth": ("sv", "/se/guider/starta-resan-med-carplay-eller-bluetooth/", "guide-shortcuts"),
 }
 GUIDE_INDEX = {"en": "/guides/", "sv": "/se/guider/", "de": "/de/ratgeber/", "nl": "/nl/gidsen/",
-               "no": "/no/guider/", "da": "/da/guides/", "fi": "/fi/oppaat/", "hu": "/hu/utmutatok/"}   # trimmed below to languages with a live guide
+               "no": "/no/guider/", "da": "/da/guides/", "fi": "/fi/oppaat/", "hu": "/hu/utmutatok/", "pl": "/pl/poradniki/"}   # trimmed below to languages with a live guide
 LEGAL_LANGS = {"en", "sv", "de", "nl", "fi", "fr"}  # privacy/terms exist in these languages
 DELETE_LANGS = {"en", "sv", "de"}
 REDEEM_LANGS = set(REDEEM)                        # "redeem a code" page (en, sv, de, nl)
