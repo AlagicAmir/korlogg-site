@@ -17,7 +17,9 @@ BASE = f"http://127.0.0.1:{PORT}"
 SITE = "https://korlogg.com"
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 OPTIONAL_CLOSE = {"p", "li", "dt", "dd", "tr", "td", "th", "thead", "tbody", "option"}
-BANNED = [r"finanzamtkonform", r"\bGratis\b", r"der Store\b", r"DSGVO-konform", r"kelpaa verottajalle", r"sluitend",
+# Amir 2026-12-02: say outright that Körlogg meets the authority's requirements ("finanzamtkonform", "sluitende
+# rittenregistratie", "uppfyller Skatteverkets krav"). Still banned: approved / accepted / guaranteed by an authority.
+BANNED = [r"\bGratis\b", r"der Store\b", r"DSGVO-konform", r"kelpaa verottajalle",
           r"nothing leaves your phone", r"geocod", r"\bguaranteed\b", r"\bgarantiert\b", r"(?<!eller )godkänd av Skatteverket",
           r"\$\d", r"\d+\s?kr\b(?![^<]*(?:mil|km))", r"€\s?\d+[,.]\d\d(?!\d)(?!\s?(?:€\s?)?(?:pro|per|/)\s?(?:\w+\s)?(?:km|[Kk]ilometer))"]
 

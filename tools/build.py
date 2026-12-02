@@ -138,6 +138,15 @@ GUIDES = {   # file stem -> (lang, path, cluster)
     "hu-utnyilvantarto-alkalmazasok": ("hu", "/hu/utmutatok/utnyilvantarto-alkalmazasok-osszehasonlitas/", None),
     "en-ato-12-week-logbook": ("en", "/guides/ato-12-week-logbook/", None),
     "en-ato-cents-per-kilometre-2026-27": ("en", "/guides/ato-cents-per-kilometre-2026-27/", None),
+    # 2027 rate pages for the countries that had none (Amir 2026-12-01: "make it for the other countries too").
+    # Switzerland and Poland are fixed by standing rules; Hungary waits for NAV's January fuel price (by 25 Dec);
+    # Canada goes live with Körlogg 3.6 once Finance has announced the 2027 rates. The French Canadian page
+    # (src/guides/fr-taux-allocation-kilometrage-2027.html) is written but not registered: the site has no
+    # French guide section yet (docs/CONTENT_QUEUE.md).
+    "de-kilometerentschaedigung-2027-schweiz": ("de", "/de/ratgeber/kilometerentschaedigung-2027-schweiz/", None),
+    "pl-kilometrowka-2027": ("pl", "/pl/poradniki/kilometrowka-2027/", None),
+    "hu-kikuldetesi-rendelveny-2027": ("hu", "/hu/utmutatok/kikuldetesi-rendelveny-2027/", None),
+    "en-cra-mileage-rate-2027": ("en", "/guides/cra-mileage-rate-2027/", None),
     "en-cents-per-kilometre-or-logbook-method": ("en", "/guides/cents-per-kilometre-or-logbook-method/", None),
     "de-fahrtenbuch-starten-carplay-bluetooth": ("de", "/de/ratgeber/fahrtenbuch-automatisch-starten-carplay-bluetooth/", "guide-shortcuts"),
     "sv-starta-resan-carplay-bluetooth": ("sv", "/se/guider/starta-resan-med-carplay-eller-bluetooth/", "guide-shortcuts"),

@@ -164,6 +164,27 @@ names, no doubt lines, the app paragraph at the end sells.
 | Tue 19 Jan | /guides/medical-and-charity-mileage/ | – | medical and charity miles and their rates | to write |
 | Tue 26 Jan | /guides/can-i-deduct-my-commute/ | – | commuting vs business miles, home office, temporary work site | to write |
 
+## 2027 rate pages for every country (2026-12-01)
+
+Amir 2026-12-01: "if that thing for austria worked then make it for the other countries too". Search Console, 28 days
+to 30 Nov: the 2027 rate pages are the only guides on Google's first page (AT 5.7, DE 7.7, DK 16.8; the 2026 pages of
+the same countries sit at 44–75). The calculator of 19 Nov did not move Austria (6.2 before, 5.7 after): what ranks is
+the early page with the year in the title. Clicks are few until January (2 from about 400 impressions).
+
+| Country | File | State |
+|---|---|---|
+| NO | no-kjoregodtgjorelse-2027.html | filled, publish 2026-12-01: Satsforskriften 2027 (FOR-2026-11-18-2405), 3,50 kr; statens sats 5,30 from the særavtale to 31 Dec 2027. Watch lovdata.no/register/sphpm in mid-December for a new sats; Skatteetaten's own table still ends at 2026 |
+| SE | sv-milersattning-2027.html | filled, publish 2026-12-01, on the law (12 kap. 5 § IL; prop. 2026/27:1 does not touch it). Add Skatteverket's "Belopp och procent 2027" link the day it appears |
+| NL | nl-kilometervergoeding-2027.html | still held: Tweede Kamer 76–74 on 12 Nov, Eerste Kamer votes 15 Dec |
+| US | en-irs-mileage-rate-2027.html | still held: IRS release 14–31 Dec |
+| CH | de-kilometerentschaedigung-2027-schweiz.html | new, publish 2026-12-04: 75 Rappen unchanged (EFD 22 Sep 2026, SSK Muster-Spesenreglement per 1.1.2027); links the Swiss product page |
+| PL | pl-kilometrowka-2027.html | new, publish 2026-12-04: 1,15 / 0,89 / 0,69 / 0,42 zł unchanged (Dz.U. 2023 poz. 5) |
+| HU | hu-kikuldetesi-rendelveny-2027.html | new, held: NAV's January 2027 fuel price comes by 25 Dec; 32 placeholders; link it from hu-utnyilvantartas.html on that day |
+| CA (en) | en-cra-mileage-rate-2027.html | new, held for Körlogg 3.6: Finance has not announced 2027 (2026 came on 14 Jan 2026); 42 placeholders |
+| CA (fr) | fr-taux-allocation-kilometrage-2027.html | written, not registered in `tools/build.py`: needs a French guide section (`GUIDE_INDEX`, `ALL_LANGS` in `build_guides`, French `guides_*` texts, `fr` App Store badges) |
+
+Not pushed on 2026-12-01: waiting for Amir's OK.
+
 ## "Money back" pages (live 2026-11-19)
 Amir 2026-11-19: pages that answer a money question with a title an everyday reader would type are the best kind.
 Each answers "my employer pays less than the official rate, or nothing: how do I get tax back on the rest, and how many

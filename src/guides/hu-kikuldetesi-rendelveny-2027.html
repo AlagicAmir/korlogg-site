@@ -1,0 +1,200 @@
+<!-- title: Kiküldetési rendelvény 2027: kalkulátor, 15 Ft/km, NAV-ár -->
+<!-- description: Saját gépkocsi hivatali használata 2027: norma × NAV-üzemanyagár + 15 Ft/km adómentesen. Januári ár: benzin ⟦644⟧, gázolaj ⟦723⟧ Ft/l. Kalkulátor, példák. -->
+<!-- campaign: guide_kikuldetesi-rendelveny-2027 -->
+<!-- modified: 2026-12-01 -->
+<!-- publish: 2099-12-31 -->
+<!-- hold: Publish the day NAV posts the January 2027 fuel prices (due by 25 December 2026, Szja tv. 82. § (2); the December 2026 prices appeared on 25 November). Open https://nav.gov.hu/ugyfeliranytu/uzemanyag and the new yearly page "2027-ben alkalmazható üzemanyagárak" (its URL is guessed below from the 2025 and 2026 pages: check it). Fill every ⟦…⟧: the January ESZ-95, gázolaj and LPG prices (description, lede, both tables, the calculator note, and the three strings in the script's AR line), the per-km and 1 000 km figures in the examples table and the FAQ (norm × price / 100 + 15), the 2027 page link in the text and in the sources, and the dates. The figures inside the brackets today are December 2026's prices, as stand-ins only. 15 Ft/km and the norms are not placeholders: checked on 1 December 2026 in the text of the Szja tv. in force on 1 January 2027; re-check that text on the day. Then set publish and modified, and add one line linking this page from hu-utnyilvantartas.html. -->
+<h1>Kiküldetési rendelvény 2027: mennyi költségtérítés jár a saját autó után?</h1>
+<p class="lede">Aki 2027-ben a saját autójával megy hivatali, üzleti útra, kilométerenként ugyanúgy kaphat adómentes költségtérítést, mint 2026-ban: a fogyasztási norma szerinti üzemanyagot a NAV adott havi árán, plusz 15 forintot. A 15 Ft/km és a normák nem változnak, az üzemanyagár viszont havonta új. 2027 januárjára a NAV ⟦644⟧ Ft/l benzin- és ⟦723⟧ Ft/l gázolajárat tett közzé; a kalkulátor ezzel számol.</p>
+<p class="checked">Frissítve ⟦2026. december 28-án⟧</p>
+
+<h2>Km-térítés kalkulátor 2027</h2>
+<style>
+.calc{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:20px;margin:1.2em 0}
+.calc .row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.calc label{flex:1 1 200px;display:flex;flex-direction:column;font-size:15px;color:var(--muted);gap:4px}
+.calc input,.calc select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+.calc input:disabled,.calc select:disabled{opacity:.5}
+.calc input:focus-visible,.calc select:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.calc-out{border-top:1px solid var(--line);margin-top:6px;padding-top:12px}
+.calc-out table{margin:0;display:table;width:100%;table-layout:fixed;background:transparent}
+.calc-out td{padding-left:4px;padding-right:4px}
+.calc-out td:last-child{text-align:right;font-variant-numeric:tabular-nums;width:38%}
+.calc-total td{font-weight:700;font-size:1.1em}
+.calc-verdict{font-weight:700;font-size:1.1em;margin:12px 0 0}
+.calc-note{font-size:14px;color:var(--muted);margin:10px 0 0}
+</style>
+<form class="calc" id="km-calc" onsubmit="return false" aria-label="Km-térítés kalkulátor 2027">
+<div class="row">
+<label>Az autó üzemanyaga
+<select name="u">
+<option value="b">Benzin</option>
+<option value="d">Dízel</option>
+<option value="l">LPG (autógáz)</option>
+<option value="e">Tisztán elektromos</option>
+<option value="hb">Konnektoros hibrid, benzinmotorral</option>
+<option value="hd">Konnektoros hibrid, dízelmotorral</option>
+</select></label>
+<label>Hengerűrtartalom
+<select name="h">
+<option value="0">1 000 cm³-ig</option>
+<option value="1" selected>1 001–1 500 cm³</option>
+<option value="2">1 501–2 000 cm³</option>
+<option value="3">2 001–3 000 cm³</option>
+<option value="4">3 000 cm³ felett</option>
+</select></label>
+</div>
+<div class="row">
+<label>Üzleti kilométer a hónapban<input type="number" inputmode="decimal" min="0" step="any" name="km" value="1000"></label>
+<label>A munkáltató kilométerenként fizet (Ft)<input type="number" inputmode="decimal" min="0" step="any" name="ag" placeholder="például 70"></label>
+</div>
+<div class="calc-out" aria-live="polite">
+<table>
+<tr><td id="l-u">Üzemanyag</td><td id="o-u">–</td></tr>
+<tr><td>Általános személygépkocsi-normaköltség</td><td>15 Ft/km</td></tr>
+<tr class="calc-total"><td id="l-s">Adómentes költségtérítés</td><td id="o-s">–</td></tr>
+<tr><td>A munkáltató fizet</td><td id="o-ag">–</td></tr>
+</table>
+<p class="calc-verdict" id="o-v"></p>
+<p class="calc-note">A kalkulátor a NAV 2027. januári árával számol: ESZ-95 benzin ⟦644⟧ Ft/l, gázolaj ⟦723⟧ Ft/l, LPG ⟦387⟧ Ft/l. Más hónap útjaihoz annak a hónapnak az ára kell. Amit beír, ezen az oldalon marad, és nem tároljuk.</p>
+</div>
+</form>
+<noscript><p>A kalkulátorhoz JavaScript kell. Kézzel: fogyasztási norma (liter/100 km) × a NAV havi üzemanyagára ÷ 100, ehhez 15 Ft, az eredmény szorozva az üzleti kilométerek számával.</p></noscript>
+<script>
+(function () {
+  var f = document.getElementById("km-calc");
+  function ar(s) { return parseFloat(String(s).replace(/[^0-9.]/g, "")); }
+  // NAV, 2027. január, Ft/liter
+  var AR = { b: ar("⟦644⟧"), d: ar("⟦723⟧"), l: ar("⟦387⟧") };
+  var BENZIN = [7.6, 8.6, 9.5, 11.4, 13.3], DIZEL = [5.7, 5.7, 6.7, 7.6, 9.5], NORMAKOLTSEG = 15;
+  function n(name) { var v = parseFloat(String(f.elements[name].value).replace(",", ".")); return isFinite(v) && v > 0 ? v : 0; }
+  function ezer(x) { return String(x).replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
+  function ft(x) { return ezer(Math.round(x)) + " Ft"; }
+  function tizedes(x) { return x.toFixed(2).replace(".", ","); }
+  function liter(x) { return String(parseFloat(x.toFixed(2))).replace(".", ","); }
+  function show(id, text) { document.getElementById(id).textContent = text; }
+  function update() {
+    var u = f.elements.u.value, h = parseInt(f.elements.h.value, 10), km = n("km"), norma, egysegar;
+    f.elements.h.disabled = u === "e";
+    if (u === "b") { norma = BENZIN[h]; egysegar = AR.b; }
+    else if (u === "d") { norma = DIZEL[h]; egysegar = AR.d; }
+    else if (u === "l") { norma = BENZIN[h] * 1.2; egysegar = AR.l; }
+    else if (u === "e") { norma = 3; egysegar = AR.b; }
+    else if (u === "hb") { norma = BENZIN[h] * 0.7; egysegar = AR.b; }
+    else { norma = DIZEL[h] * 0.7; egysegar = AR.d; }
+    var uzemanyag = norma * egysegar / 100, kmdij = uzemanyag + NORMAKOLTSEG, osszeg = Math.round(km * kmdij);
+    show("l-u", "Üzemanyag: " + liter(norma) + " l/100 km × " + egysegar + " Ft/l");
+    show("o-u", tizedes(uzemanyag) + " Ft/km");
+    show("l-s", "Adómentes költségtérítés: " + ezer(Math.round(km)) + " km × " + tizedes(kmdij) + " Ft");
+    show("o-s", ft(osszeg));
+    var megadva = String(f.elements.ag.value).trim() !== "", kifizetes = Math.round(km * n("ag"));
+    show("o-ag", megadva ? ft(kifizetes) : "–");
+    if (!(km > 0)) { show("o-v", ""); return; }
+    if (!megadva) show("o-v", "Adómentesen legfeljebb " + tizedes(kmdij) + " Ft/km, összesen " + ft(osszeg) + " fizethető.");
+    else if (kifizetes > osszeg) show("o-v", "A munkáltató " + ft(kifizetes - osszeg) + "-tal többet fizet, mint ami igazolás nélkül elszámolható. A többlet az Ön adóköteles jövedelme.");
+    else if (kifizetes < osszeg) show("o-v", "A munkáltató " + ft(osszeg - kifizetes) + "-tal kevesebbet fizet, mint amennyi adómentesen adható. A kifizetett " + ft(kifizetes) + " adómentes.");
+    else show("o-v", "A munkáltató pontosan az adómentesen adható összeget fizeti: " + ft(osszeg) + ".");
+  }
+  f.addEventListener("input", update);
+  f.addEventListener("change", update);
+  update();
+})();
+</script>
+<p>Magyarországon nincs évente kihirdetett kilométerdíj. A saját gépkocsi hivatali használatáért adható adómentes összeg két részből áll, és csak az egyik változik: az üzemanyagár, amelyet a NAV havonta tesz közzé. Lent megtalálja, mi marad 2027-ben és mi nem, hol jelenik meg a NAV üzemanyagára, példákat 2026 decemberére és 2027 januárjára, és azt, mit érdemes január 1-jén megtennie.</p>
+
+<h2>Mi változik 2027-ben, és mi nem?</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Tétel</th><th>2026. december</th><th>2027. január</th></tr></thead>
+<tbody>
+<tr><td>Általános személygépkocsi-normaköltség</td><td>15 Ft/km</td><td><strong>15 Ft/km</strong></td></tr>
+<tr><td>Fogyasztási normák (benzin, dízel, LPG)</td><td>60/1992. Korm. rendelet 4. §</td><td>változatlan</td></tr>
+<tr><td>Tisztán elektromos autó</td><td>3 liter ESZ-95 / 100 km</td><td>3 liter ESZ-95 / 100 km</td></tr>
+<tr><td>Konnektoros hibrid</td><td>a belső égésű motor normájának 70%-a</td><td>a belső égésű motor normájának 70%-a</td></tr>
+<tr><td>ESZ-95 benzin, NAV-ár</td><td>644 Ft/l</td><td><strong>⟦644⟧ Ft/l</strong></td></tr>
+<tr><td>Gázolaj, NAV-ár</td><td>723 Ft/l</td><td><strong>⟦723⟧ Ft/l</strong></td></tr>
+<tr><td>LPG autógáz, NAV-ár</td><td>387 Ft/l</td><td><strong>⟦387⟧ Ft/l</strong></td></tr>
+</tbody>
+</table></div>
+<p>A 15 Ft/km-t a <a href="https://net.jogtar.hu/jogszabaly?docid=99500117.tv">személyi jövedelemadóról szóló törvény</a> 3. számú melléklete rögzíti (II. 6. pont). A törvény 2027. január 1-jén hatályos szövege ezen a ponton megegyezik a 2026-ossal, ezért a normaköltség 2027-ben is 15 Ft/km. A fogyasztási normákat a <a href="https://net.jogtar.hu/jogszabaly?docid=99200060.kor">60/1992. (IV. 1.) Korm. rendelet</a> 4. §-a tartalmazza, és az sem változott. Külön 2027-es döntés tehát egyikről sincs, és nem is kell: mindkettő addig érvényes, amíg a jogszabályt nem módosítják.</p>
+
+<h2>NAV üzemanyagár 2027: hol és mikor jelenik meg?</h2>
+<p>A törvény 82. § (2) bekezdése szerint a NAV minden hónapra közzéteszi a fogyasztási norma szerinti elszámoláshoz alkalmazható üzemanyagárat, legkésőbb az előző hónap 25. napjáig. Az ár legfeljebb három nagy forgalmú belföldi forgalmazó előző hónap első napján érvényes fogyasztói árának számtani átlaga, literenként egy forinttal megnövelve és forintra kerekítve. A januári ár tehát a december 1-jei kútárakból készül, a februári ár pedig január 25-éig jelenik meg.</p>
+<p>Az árakat a NAV honlapján az Ügyféliránytű <a href="https://nav.gov.hu/ugyfeliranytu/uzemanyag">Üzemanyag-elszámolás</a> rovatában találja, évenként külön oldalon: ⟦<a href="https://nav.gov.hu/ugyfeliranytu/uzemanyag/2027-ben-alkalmazhato-uzemanyagarak">2027-ben alkalmazható üzemanyagárak</a>⟧, a korábbi hónapok pedig a <a href="https://nav.gov.hu/ugyfeliranytu/uzemanyag/2026-ban-alkalmazhato-uzemanyagarak">2026-ban alkalmazható üzemanyagárak</a> oldalon maradnak.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Hónap</th><th>ESZ-95 benzin</th><th>Gázolaj</th><th>LPG autógáz</th></tr></thead>
+<tbody>
+<tr><td>2026. október</td><td>605 Ft/l</td><td>681 Ft/l</td><td>356 Ft/l</td></tr>
+<tr><td>2026. november</td><td>639 Ft/l</td><td>712 Ft/l</td><td>365 Ft/l</td></tr>
+<tr><td>2026. december</td><td>644 Ft/l</td><td>723 Ft/l</td><td>387 Ft/l</td></tr>
+<tr><td><strong>2027. január</strong></td><td><strong>⟦644⟧ Ft/l</strong></td><td><strong>⟦723⟧ Ft/l</strong></td><td><strong>⟦387⟧ Ft/l</strong></td></tr>
+</tbody>
+</table></div>
+<p>2026-ban a benzin közzétett ára januárban 572, decemberben 644 Ft/l volt, a gázolajé 586, illetve 723 Ft/l. Aki a NAV által közzétett árral számol, annak nem kell üzemanyagszámlát gyűjtenie. Minden utat annak a hónapnak az árával kell elszámolni, amelyikben megtették: a 2026. decemberi utakra a decemberi ár érvényes akkor is, ha a rendelvény januárban készül el.</p>
+
+<h2>Így jön ki a km-térítés 2027-ben</h2>
+<p>Kilométerenként: fogyasztási norma (liter/100 km) × NAV-ár (Ft/liter) ÷ 100, plusz 15 Ft. A normát az autó üzemanyaga és hengerűrtartalma adja:</p>
+<ul>
+<li><strong>Benzin és dízel:</strong> a rendelet hengerűrtartalom szerinti alapnorma-átalánya, például 1 001–1 500 cm³-es benzinmotorra 8,6, 1 501–2 000 cm³-es dízelmotorra 6,7 liter/100 km.</li>
+<li><strong>LPG:</strong> a benzinnorma 1,2-szerese, az LPG NAV-árán.</li>
+<li><strong>Tisztán elektromos autó:</strong> 100 kilométerenként 3 liter ESZ-95 benzin a NAV ESZ-95 árán (3. számú melléklet II. 4a. pont).</li>
+<li><strong>Konnektoros hibrid:</strong> a beépített belső égésű motor normájának 70 százaléka.</li>
+</ul>
+<p>A teljes normatáblázat és az, hogy kinek kell útnyilvántartást vezetnie, az <a href="/hu/utmutatok/utnyilvantartas/">Útnyilvántartás: mit kell tartalmaznia, és mennyi költségtérítés jár</a> című útmutatóban olvasható.</p>
+
+<h2>Példák: 2026. december és 2027. január</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Autó</th><th>Norma</th><th>2026. december</th><th>2027. január</th><th>1 000 km 2027 januárjában</th></tr></thead>
+<tbody>
+<tr><td>Benzines, 1 598 cm³</td><td>9,5 l/100 km</td><td>9,5 × 644 / 100 + 15 = 76,18 Ft/km</td><td><strong>⟦76,18⟧ Ft/km</strong></td><td>⟦76 180⟧ Ft</td></tr>
+<tr><td>Dízel, 1 968 cm³</td><td>6,7 l/100 km</td><td>6,7 × 723 / 100 + 15 = 63,44 Ft/km</td><td><strong>⟦63,44⟧ Ft/km</strong></td><td>⟦63 441⟧ Ft</td></tr>
+<tr><td>LPG, 1 390 cm³</td><td>8,6 × 1,2 = 10,32 l/100 km</td><td>10,32 × 387 / 100 + 15 = 54,94 Ft/km</td><td><strong>⟦54,94⟧ Ft/km</strong></td><td>⟦54 938⟧ Ft</td></tr>
+<tr><td>Konnektoros hibrid, 1 498 cm³-es benzinmotor</td><td>8,6 × 0,7 = 6,02 l/100 km</td><td>6,02 × 644 / 100 + 15 = 53,77 Ft/km</td><td><strong>⟦53,77⟧ Ft/km</strong></td><td>⟦53 769⟧ Ft</td></tr>
+<tr><td>Tisztán elektromos</td><td>3 l ESZ-95 / 100 km</td><td>3 × 644 / 100 + 15 = 34,32 Ft/km</td><td><strong>⟦34,32⟧ Ft/km</strong></td><td>⟦34 320⟧ Ft</td></tr>
+</tbody>
+</table></div>
+<p>Ha a munkáltató a kiszámítottnál többet fizet, a többlet a munkavállaló adóköteles jövedelme. A költségtérítés a hivatali, üzleti útra jár; a lakóhely és a munkahely közötti bejárás nem az, arra külön szabály vonatkozik, legfeljebb 30 Ft/km adómentes térítéssel (25. § (2) bekezdés).</p>
+
+<h2>Mit tartalmaz a kiküldetési rendelvény és az útnyilvántartás?</h2>
+<p>A <strong>kiküldetési rendelvényt</strong> a kifizető, vagyis rendszerint a munkáltató állítja ki két példányban. A törvény 3. § 83. pontja szerint tartalmazza a magánszemély nevét és adóazonosító jelét, az autó gyártmányát, típusát és rendszámát, a hivatali, üzleti utazás célját, időtartamát és útvonalát, a futásteljesítményt, a költségtérítést, valamint a kiszámításához szükséges adatokat: a fogyasztási normát és az üzemanyagárat. A 2027-es rendelvényre tehát az adott 2027-es hónap NAV-ára kerül. Zárt rendszerben kezelt, elektronikusan előállított bizonylat is megfelel.</p>
+<p>Az <strong>útnyilvántartást</strong> járművenként külön kell vezetni (5. számú melléklet II. 7. pont). Tartalmazza az autó típusát, rendszámát és fogyasztási normáját, a kilométeróra állását az év első és utolsó napján, utanként pedig az utazás időpontját, célját (honnan hová), a felkeresett üzleti partnert és a közforgalmú úton megtett kilométert. A rendelvény adatai ebből kerülnek át.</p>
+
+<h2>Teendők január 1-jén</h2>
+<ul>
+<li><strong>Olvassa le a kilométerórát.</strong> Az év első napjának állása az útnyilvántartás kötelező adata. Készítsen róla fényképet.</li>
+<li><strong>Zárja le a 2026-os útnyilvántartást</strong> a december 31-i kilométeróra-állással, és nyisson újat 2027-re, autónként külön.</li>
+<li><strong>Váltson a januári NAV-árra.</strong> A januári utakat a januári árral számolja, a decemberieket még a decemberivel: benzin 644, gázolaj 723, LPG 387 Ft/l.</li>
+<li><strong>Ellenőrizze a normát, ha autót cserélt.</strong> A hengerűrtartalom a forgalmi engedély P.1 mezőjében áll; ettől és az üzemanyagtól függ a norma.</li>
+<li><strong>Minden hónap 25-e után</strong> nézze meg a következő havi árat a NAV oldalán.</li>
+</ul>
+
+<section class="guide-faq">
+<h2>Gyakori kérdések</h2>
+<h3>Mennyi a km-térítés 2027-ben?</h3>
+<p>Nincs egyetlen összeg. Kilométerenként a norma szerinti üzemanyag jár a NAV adott havi árán, plusz 15 Ft. 2027 januárjában egy 1 001–1 500 cm³-es benzines autóra ez ⟦70,38⟧ Ft/km.</p>
+<h3>Emelkedik 2027-ben a 15 Ft/km normaköltség?</h3>
+<p>Nem. A személyi jövedelemadóról szóló törvény 2027. január 1-jén hatályos szövege is 15 Ft/km-t tartalmaz.</p>
+<h3>Mikor teszi közzé a NAV a következő havi üzemanyagárat?</h3>
+<p>Legkésőbb az előző hónap 25. napjáig. A 2027. januári ár ⟦2026. december …-án⟧ jelent meg.</p>
+<h3>Kell üzemanyagszámla a saját gépkocsi hivatali használatához?</h3>
+<p>Nem, ha a NAV által közzétett árral számol. Ezt a NAV az árakat közlő oldalán maga is rögzíti.</p>
+<h3>Mennyi jár elektromos autó után 2027-ben?</h3>
+<p>100 kilométerenként 3 liter ESZ-95 benzin ára és a 15 Ft/km normaköltség: 2027 januárjában ⟦34,32⟧ Ft/km.</p>
+<h3>Fizethet a munkáltató kevesebbet?</h3>
+<p>Igen. A kiszámított összeg felső határ az adómentességhez; a munkáltató ennél kevesebbet is adhat, és az is adómentes.</p>
+</section>
+
+<h2>Költségtérítés, amely magától kiszámolódik</h2>
+<p>Minden üzleti kilométer pénz, ha szerepel az útnyilvántartásban. A <a href="/hu/">Körlogg</a> gondoskodik róla, hogy egy se maradjon ki, és a NAV által megkövetelt adatokkal vezeti az útnyilvántartást: GPS-szel rögzíti az utakat, miközben Ön vezet, és egy húzással jelöli meg őket üzleti vagy magánútként. Az autó üzemanyaga és hengerűrtartalma alapján az app ismeri a fogyasztási normát, és minden utat a saját hónapjának NAV-árával és a 15 Ft/km normaköltséggel számol el, így az évváltás és az új havi ár után sem kell semmit átszámolnia. A havi árat a Beállításokban bármikor megadhatja. A kimutatás havonta mutatja az üzleti kilométert, a normát, a NAV-árat, az üzemanyagköltséget, a normaköltséget és az összeget, utanként pedig a dátumot és az időpontokat, az indulási és érkezési helyet, az út célját, a felkeresett partnert, a megtett km-t és a kilométeróra-állásokat, valamint az év eleji és végi kilométeróra-állást. Az utólagos módosítások a kimutatásban látszanak. A Körlogg Próval a kimutatást PDF-be vagy Excelbe exportálhatja. Nincs fiók, az utak a telefonján maradnak. Svédországban készült. <a href="{{store}}">Körlogg az App Store-ban</a>{{play}} · <a href="{{playurl}}">Körlogg a Google Playen</a>{{/play}}</p>
+
+<section class="sources">
+<h2>Források</h2>
+<ul>
+<li>⟦<a href="https://nav.gov.hu/ugyfeliranytu/uzemanyag/2027-ben-alkalmazhato-uzemanyagarak">NAV – 2027-ben alkalmazható üzemanyagárak</a>⟧</li>
+<li><a href="https://nav.gov.hu/ugyfeliranytu/uzemanyag/2026-ban-alkalmazhato-uzemanyagarak">NAV – 2026-ban alkalmazható üzemanyagárak (2026. november 25.)</a></li>
+<li><a href="https://nav.gov.hu/ugyfeliranytu/uzemanyag">NAV – Üzemanyag-elszámolás</a></li>
+<li><a href="https://nav.gov.hu/ugyfeliranytu/uzemanyag/gjnorma">NAV – Tájékoztató a tevékenységhez használt gépjárművek fogyasztási normáiról</a></li>
+<li><a href="https://net.jogtar.hu/jogszabaly?docid=99500117.tv">1995. évi CXVII. törvény a személyi jövedelemadóról (Szja tv.): 3. § 10. és 83. pont, 7. § (1) r), 25. § (2), 82. § (2), 3. számú melléklet II. 4., 4a. és 6. pont, 5. számú melléklet II. 7. pont – net.jogtar.hu</a></li>
+<li><a href="https://net.jogtar.hu/jogszabaly?docid=99200060.kor">60/1992. (IV. 1.) Korm. rendelet a közúti gépjárművek üzemanyag-fogyasztásának igazolás nélkül elszámolható mértékéről, 4. § – net.jogtar.hu</a></li>
+</ul>
+<p class="checked">A NAV-árakat ⟦2026. december …-án⟧, a törvényszövegeket ⟦2026. december …-án⟧ ellenőriztük a forrásokkal.</p>
+</section>

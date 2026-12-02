@@ -1,0 +1,226 @@
+<!-- title: Taux par kilomètre 2027 : ⟦73⟧ ¢ (ARC et Revenu Québec) -->
+<!-- description: Allocation automobile 2027 (ARC, Revenu Québec) : ⟦73⟧ ¢ le km pour les 5 000 premiers kilomètres, ⟦67⟧ ¢ ensuite. Calculateur, taux 2026 et 2025, registre. -->
+<!-- campaign: guide_taux-allocation-kilometrage-2027 -->
+<!-- modified: 2026-12-01 -->
+<!-- publish: 2099-12-31 -->
+<!-- hold: Goes live with Körlogg 3.6, on the day Canada is on sale in the App Store (planned January 2027), not before. This French guide also needs a French guide section on the site first: today French is legal-only (LEGAL_ONLY in tools/content.py, /fr/privacy/ and /fr/terms/), so /fr/guides/ does not exist; add GUIDE_INDEX["fr"], the French guide-index texts in UI["fr"], a French App Store badge, and let build_guides accept a legal-only language (suggested path /fr/guides/taux-allocation-kilometrage-2027/, same cluster as en-cra-mileage-rate-2027.html so the two get hreflang). The 2027 rates were not announced when this was written (checked 2026-12-01; Finance announced the 2024 rates on 18 Dec 2023, the 2025 rates on 30 Dec 2024 and the 2026 rates on 14 Jan 2026, so expect mid-December 2026 to mid-January 2027). Fill every ⟦…⟧ from the French version of the Department of Finance news release on the 2027 automobile deduction limits and expense benefit rates (list: https://www.canada.ca/fr/ministere-finances/nouvelles.html): the four per-kilometre rates (provinces and territories, first 5,000 km and after), the operating expense benefit rate, the release date, title and URL, the "comme en 2026" wording, the worked-example amounts, the title and description, and the 2027 line of the calculator script (the JavaScript comment marked ⟦…⟧: correct the four numbers, then delete the comment). Cross-check with the ARC table at https://www.canada.ca/fr/agence-revenu/services/impot/entreprises/sujets/retenues-paie/avantages-allocations/automobile/allocations-frais-automobile-vehicule-a-moteur.html and with Revenu Québec's page "Plafonds et taux relatifs à l'utilisation d'une automobile" (Revenu Québec published its 2026 figures on 6 Feb 2026; revenuquebec.ca answers 403 to scripts, open it in a browser). Check that the app's 2027 rates match before the closing paragraph goes out. Keep the non-breaking spaces (U+00A0) before : ; ? ! ¢ $ %, inside « » and in numbers such as 5 000. Not read by a native Québec reviewer yet. Note for tools/check.py --external: canada.ca times out and revenuquebec.ca answers 403 to scripts, so their links are reported there although they open in a browser (all were opened on 2026-12-01). If Canada goes on sale before Finance announces, do not publish with placeholders: rewrite the lede and the 2027 column to say the 2027 rates are not announced yet and the 2026 rates apply until they are. -->
+<h1>Taux par kilomètre 2027 : calculateur, ARC et Revenu Québec</h1>
+<p class="lede">Le ministère des Finances du Canada a annoncé les taux de l’allocation automobile pour 2027. À compter du 1er janvier 2027, l’allocation raisonnable par kilomètre est de ⟦73⟧ ¢ pour les 5 000 premiers kilomètres parcourus pour le travail dans l’année et de ⟦67⟧ ¢ pour chaque kilomètre suivant, ⟦comme en 2026⟧. Les kilomètres parcourus au Yukon, dans les Territoires du Nord-Ouest ou au Nunavut valent ⟦4⟧ ¢ de plus. Le calculateur indique ce que valent vos kilomètres à ces taux, à côté de ce que verse votre employeur.</p>
+<p class="checked">Mis à jour le ⟦jour mois année⟧</p>
+
+<h2>Calculateur d’allocation au kilomètre</h2>
+<style>
+.calc{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:20px;margin:1.2em 0}
+.calc .row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.calc label{flex:1 1 200px;display:flex;flex-direction:column;font-size:15px;color:var(--muted);gap:4px}
+.calc input,.calc select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+.calc input:focus-visible,.calc select:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.calc-out{border-top:1px solid var(--line);margin-top:6px;padding-top:12px}
+.calc-out table{margin:0;display:table;width:100%;table-layout:fixed;background:transparent}
+.calc-out td{padding-left:4px;padding-right:4px}
+.calc-out td:last-child{text-align:right;font-variant-numeric:tabular-nums;width:38%}
+.calc-total td{font-weight:700;font-size:1.1em}
+.calc-verdict{font-weight:700;font-size:1.1em;margin:12px 0 0}
+.calc-note{font-size:14px;color:var(--muted);margin:10px 0 0}
+</style>
+<form class="calc" id="arc-calc" onsubmit="return false" aria-label="Calculateur d’allocation au kilomètre">
+<div class="row">
+<label>Année
+<select name="yr">
+<option value="2027" selected>2027</option>
+<option value="2026">2026</option>
+<option value="2025">2025</option>
+</select></label>
+<label>Kilomètres parcourus pour le travail dans l’année<input type="number" inputmode="decimal" min="0" step="any" name="km" value="8000"></label>
+</div>
+<div class="row">
+<label>Où vous les parcourez
+<select name="where">
+<optgroup label="Provinces">
+<option value="p">Alberta</option>
+<option value="p">Colombie-Britannique</option>
+<option value="p">Île-du-Prince-Édouard</option>
+<option value="p">Manitoba</option>
+<option value="p">Nouveau-Brunswick</option>
+<option value="p">Nouvelle-Écosse</option>
+<option value="p">Ontario</option>
+<option value="p" selected>Québec</option>
+<option value="p">Saskatchewan</option>
+<option value="p">Terre-Neuve-et-Labrador</option>
+</optgroup>
+<optgroup label="Territoires">
+<option value="t">Nunavut</option>
+<option value="t">Territoires du Nord-Ouest</option>
+<option value="t">Yukon</option>
+</optgroup>
+</select></label>
+<label>Ce que verse votre employeur par km (cents)<input type="number" inputmode="decimal" min="0" step="any" name="er" value="60"></label>
+</div>
+<div class="calc-out" aria-live="polite">
+<table>
+<tr><td id="l-a">5 000 premiers km</td><td id="o-a">–</td></tr>
+<tr><td id="l-b">Kilomètres suivants</td><td id="o-b">–</td></tr>
+<tr class="calc-total"><td>Allocation raisonnable pour l’année</td><td id="o-sum">–</td></tr>
+<tr><td id="l-er">Versé par votre employeur</td><td id="o-er">–</td></tr>
+</table>
+<p class="calc-verdict" id="o-v"></p>
+<p class="calc-note">Le calculateur utilise les taux du tableau ci-dessous. Si votre employeur verse deux taux, entrez la moyenne par kilomètre. Ce que vous entrez reste sur cette page et n’est pas enregistré.</p>
+</div>
+</form>
+<noscript><p>Le calculateur a besoin de JavaScript. À la main pour 2027 : vos 5 000 premiers kilomètres professionnels × ⟦73⟧ ¢, plus chaque kilomètre suivant × ⟦67⟧ ¢. Dans les territoires, les deux taux sont de ⟦77⟧ ¢ et de ⟦71⟧ ¢.</p></noscript>
+<script>
+(function () {
+  var f = document.getElementById("arc-calc");
+  // ⟦2027: put the four announced rates in the "2027" entry of RATE (provinces first, then territories), then delete this comment line⟧
+  var RATE = {
+    "2027": { p: [0.73, 0.67], t: [0.77, 0.71] },
+    "2026": { p: [0.73, 0.67], t: [0.77, 0.71] },
+    "2025": { p: [0.72, 0.66], t: [0.76, 0.70] }
+  };
+  var LIMIT = 5000;
+  var money = new Intl.NumberFormat("fr-CA", { style: "currency", currency: "CAD" });
+  var whole = new Intl.NumberFormat("fr-CA", { maximumFractionDigits: 1 });
+  function n(name) { var v = parseFloat(String(f.elements[name].value).replace(",", ".")); return isFinite(v) && v > 0 ? v : 0; }
+  function cents(x) { return whole.format(Math.round(x * 1000) / 10) + " ¢"; }
+  function show(id, text) { document.getElementById(id).textContent = text; }
+  function update() {
+    var r = RATE[f.elements.yr.value][f.elements.where.value];
+    var km = n("km"), er = n("er") / 100;
+    var a = Math.min(km, LIMIT), b = Math.max(km - LIMIT, 0);
+    var first = a * r[0], rest = b * r[1], sum = first + rest, paid = km * er;
+    show("l-a", "5 000 premiers km : " + whole.format(a) + " km × " + cents(r[0]));
+    show("o-a", money.format(first));
+    show("l-b", "Kilomètres suivants : " + whole.format(b) + " km × " + cents(r[1]));
+    show("o-b", money.format(rest));
+    show("o-sum", money.format(sum));
+    show("l-er", "Versé par votre employeur : " + whole.format(km) + " km × " + cents(er));
+    show("o-er", money.format(paid));
+    if (!(km > 0)) { show("o-v", ""); return; }
+    var diff = Math.round((sum - paid) * 100) / 100;
+    if (diff > 0) show("o-v", "Votre employeur verse " + money.format(diff) + " de moins que ce que donnent les taux prescrits. L’écart ne se déduit pas tel quel ; ce que vous pouvez faire est expliqué plus bas, sous « Si votre employeur verse moins ».");
+    else if (diff < 0) show("o-v", "Votre employeur verse " + money.format(-diff) + " de plus que ce que donnent les taux prescrits. Un taux plus élevé n’est non imposable que s’il est raisonnable pour votre véhicule et vos conditions de conduite ; sinon, toute l’allocation est imposable.");
+    else show("o-v", "Votre employeur verse exactement ce que donnent les taux prescrits : " + money.format(sum) + ", non imposables si l’allocation repose uniquement sur vos kilomètres professionnels.");
+  }
+  f.addEventListener("input", update);
+  f.addEventListener("change", update);
+  update();
+})();
+</script>
+<p>On parle couramment de taux de kilométrage, d’allocation automobile ou d’indemnité kilométrique ; le terme de l’ARC est « allocation raisonnable par kilomètre », et le ministère des Finances la range parmi les plafonds de déduction des frais d’automobile. C’est ce qu’un employeur peut verser à une personne qui utilise son propre véhicule pour le travail sans que la somme devienne un revenu imposable. Voici les taux de 2027 à côté de ceux de 2026 et de 2025, qui les fixe, les conditions et le registre qui rendent l’allocation non imposable, ce qui vaut pour les travailleurs autonomes et pour le véhicule de l’employeur, des exemples chiffrés et quoi faire le 1er janvier.</p>
+
+<h2>Les taux de 2027, 2026 et 2025</h2>
+<p>Ce sont les taux par kilomètre prescrits en vertu de l’article 7306 du Règlement de l’impôt sur le revenu, tels que l’ARC les présente dans sa page <a href="https://www.canada.ca/fr/agence-revenu/services/impot/entreprises/sujets/retenues-paie/avantages-allocations/automobile/allocations-frais-automobile-vehicule-a-moteur.html">Allocations ou remboursements fournis à un employé pour l’utilisation de son propre véhicule</a>. Revenu Québec publie les mêmes chiffres dans sa page <a href="https://www.revenuquebec.ca/fr/entreprises/retenues-a-la-source-et-cotisations-de-lemployeur/calcul-des-retenues-et-des-cotisations/particularites-calcul-des-retenues-et-des-cotisations/avantages-imposables/liste-des-avantages-imposables/vehicules-a-moteur/plafonds-et-taux-relatifs-a-lutilisation-dune-automobile/">Plafonds et taux relatifs à l’utilisation d’une automobile</a>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Kilomètres parcourus pour le travail</th><th>2027</th><th>2026</th><th>2025</th></tr></thead>
+<tbody>
+<tr><td>Dans une province, 5 000 premiers km de l’année</td><td><strong>⟦73⟧ ¢</strong></td><td>73 ¢</td><td>72 ¢</td></tr>
+<tr><td>Dans une province, chaque kilomètre suivant</td><td><strong>⟦67⟧ ¢</strong></td><td>67 ¢</td><td>66 ¢</td></tr>
+<tr><td>Au Yukon, dans les Territoires du Nord-Ouest ou au Nunavut, 5 000 premiers km</td><td>⟦77⟧ ¢</td><td>77 ¢</td><td>76 ¢</td></tr>
+<tr><td>Dans les territoires, chaque kilomètre suivant</td><td>⟦71⟧ ¢</td><td>71 ¢</td><td>70 ¢</td></tr>
+</tbody>
+</table></div>
+<p>En 2024, les taux étaient de 70 ¢ et de 64 ¢, et de 74 ¢ et de 68 ¢ dans les territoires. Les mêmes taux valent dans les dix provinces, le Québec compris. Les 5 000 kilomètres se comptent par employé sur l’année, peu importe laquelle de ses voitures il conduit, et le compte repart à zéro le 1er janvier. Selon l’ARC, le taux prescrit sert à couvrir les principaux coûts liés à la possession et à l’utilisation du véhicule. L’assurance affaires supplémentaire, les péages et les frais de traversier peuvent être remboursés en plus, pourvu que l’allocation ait été établie sans eux.</p>
+
+<h2>Qui fixe le taux, et quand</h2>
+<p>Le ministère des Finances du Canada annonce chaque année, par communiqué, les plafonds de déduction des frais d’automobile et les taux des avantages relatifs à l’utilisation d’une automobile. Le communiqué pour 2027 est daté du ⟦jour mois année⟧ : <a href="https://www.canada.ca/fr/ministere-finances/nouvelles.html">⟦Le gouvernement annonce les plafonds de déduction des frais d’automobile et les taux des avantages relatifs à l’utilisation d’une automobile pour les entreprises applicables en 2027⟧</a>. Les précédents portaient les dates du 18 décembre 2023 pour 2024, du 30 décembre 2024 pour 2025 et du 14 janvier 2026 pour 2026 ; ce dernier s’appliquait rétroactivement au 1er janvier.</p>
+<p>Les chiffres sont ensuite inscrits à <a href="https://laws-lois.justice.gc.ca/fra/reglements/C.R.C.,_ch._945/section-7306.html">l’article 7306 du Règlement de l’impôt sur le revenu</a> par un règlement modificatif qui s’applique à compter du 1er janvier de l’année visée. L’article repose sur trois nombres : un taux de base pour chaque kilomètre, 6 cents de plus pour les 5 000 premiers kilomètres et 4 cents de plus pour les kilomètres parcourus au Yukon, dans les Territoires du Nord-Ouest ou au Nunavut. La modification suit souvent l’annonce de loin : le texte codifié consulté le 1er décembre 2026 indiquait encore 66 cents, 6 cents et 4 cents, soit les chiffres de 2025, introduits par le <a href="https://gazette.gc.ca/rp-pr/p2/2025/2025-10-08/html/sor-dors193-fra.html">DORS/2025-193</a> (enregistré le 19 septembre 2025) pour 2024 et 2025 à la fois. Pour l’année en cours, c’est donc dans le communiqué et dans le tableau de l’ARC que le taux paraît d’abord.</p>
+<p>À strictement parler, l’article 7306 plafonne ce que l’employeur peut déduire pour les allocations versées à ses employés (alinéa 18(1)r) de la Loi de l’impôt sur le revenu). Il rejoint l’employé parce que l’ARC considère en général comme raisonnable une allocation fondée sur ces taux prescrits. Revenu Québec applique les mêmes chiffres pour l’impôt du Québec ; sa nouvelle fiscale pour 2026 est datée du 6 février 2026.</p>
+
+<h2>Quand l’allocation est non imposable pour un employé</h2>
+<p>Selon l’ARC et Revenu Québec, l’allocation versée pour l’utilisation de votre propre véhicule n’est pas imposable lorsque toutes ces conditions sont remplies :</p>
+<ul>
+<li><strong>Elle repose uniquement sur les kilomètres professionnels.</strong> La somme suit les kilomètres réellement parcourus dans l’exercice de vos fonctions.</li>
+<li><strong>Le taux par kilomètre est raisonnable.</strong> Un taux égal aux taux prescrits est en général considéré comme raisonnable.</li>
+<li><strong>Vous n’êtes pas remboursé en plus pour la même utilisation du véhicule.</strong> Font exception l’assurance affaires supplémentaire, les péages et les frais de traversier, quand l’allocation a été établie sans eux.</li>
+</ul>
+<p>Un taux plus bas ou plus élevé que le taux prescrit peut rester raisonnable, mais il faut le justifier par les faits ; l’ARC cite le type de véhicule, les conditions de conduite et un coût du carburant plus élevé à un endroit donné. Revenu Québec précise qu’un taux qui ne couvre pas les dépenses engagées par l’employé n’est pas considéré comme raisonnable. Quand le taux n’est pas raisonnable, c’est toute l’allocation qui devient imposable, et non la seule partie qui dépasse le taux prescrit : elle figure alors sur votre feuillet T4 et, au Québec, sur votre relevé 1. Deux formules sont toujours imposables : une allocation forfaitaire qui ne dépend pas des kilomètres parcourus, par exemple une somme fixe chaque mois, et une allocation forfaitaire versée en même temps qu’un taux par kilomètre pour les mêmes déplacements. On ne peut pas non plus transformer un forfait en taux par kilomètre en faisant la moyenne à la fin de l’année.</p>
+<p>Les déplacements professionnels sont ceux que vous faites entre deux lieux de travail ou vers un autre endroit où le travail vous appelle, comme les locaux d’un client, y compris directement depuis votre domicile lorsque votre employeur le demande ou le permet. Le trajet entre le domicile et un lieu de travail habituel est personnel et ne donne donc droit à aucune allocation non imposable.</p>
+
+<h3>Le registre que demande l’ARC</h3>
+<p>L’ARC indique aux employeurs que l’employé doit tenir un registre des kilomètres parcourus pour le travail et que l’employeur doit l’obtenir. Si aucun registre n’est tenu, précise-t-elle, l’allocation est généralement imposable. Ce qu’elle demande tient en peu de lignes :</p>
+<div class="table-wrap"><table>
+<thead><tr><th>À conserver</th><th>Pourquoi</th></tr></thead>
+<tbody>
+<tr><td>Pour chaque déplacement professionnel : la date, la destination, le motif et les kilomètres</td><td>Montre que l’allocation repose uniquement sur les kilomètres professionnels</td></tr>
+<tr><td>Le total de vos kilomètres professionnels depuis le 1er janvier</td><td>Le taux le plus élevé ne vaut que pour les 5 000 premiers km de l’année</td></tr>
+<tr><td>Une copie pour votre employeur</td><td>L’employeur doit obtenir le registre pour verser l’allocation sans impôt</td></tr>
+</tbody>
+</table></div>
+
+<h3>Si votre employeur verse moins</h3>
+<p>L’écart entre ce que vous avez reçu et le taux prescrit ne se déduit pas tel quel. Ce que l’ARC permet, à la <a href="https://www.canada.ca/fr/agence-revenu/services/impot/particuliers/sujets/tout-votre-declaration-revenus/declaration-revenus/remplir-declaration-revenus/deductions-credits-depenses/ligne-22900-autres-depenses-emploi.html">ligne 22900</a>, c’est la déduction de vos frais réels de véhicule à moteur lorsque vous deviez habituellement travailler ailleurs qu’à l’établissement de votre employeur, que votre contrat vous obligeait à payer vos propres frais de véhicule et que votre employeur a rempli pour vous le formulaire T2200. Si vous avez reçu une allocation non imposable, il y a une étape de plus : vous démontrez que vos frais de véhicule liés à l’emploi dépassent l’allocation, et vous incluez l’allocation dans votre revenu. La demande se fait sur le formulaire T777, pour la part des frais qui correspond à l’emploi ; il vous faut donc le total de vos kilomètres de l’année et vos kilomètres parcourus pour le travail. Pour la déclaration du Québec, les formulaires correspondants sont le TP-64.3 et le TP-59, et Revenu Québec renvoie à son guide Les dépenses d’emploi (IN-118).</p>
+
+<h2>Travailleurs autonomes : la part d’affaires de vos frais réels</h2>
+<p>Les taux par kilomètre prescrits concernent les allocations versées par un employeur. Pour le véhicule de votre propre entreprise, les instructions de l’ARC sont de déduire la part d’affaires de ce que le véhicule vous a réellement coûté : essence et huile, assurances, immatriculation et permis, intérêts, entretien et réparations, par exemple. Cette part, ce sont vos kilomètres parcourus pour gagner un revenu d’entreprise divisés par vos kilomètres au total ; elle s’inscrit dans le tableau des frais de véhicule à moteur du formulaire T2125 (TP-80 au Québec).</p>
+<p>L’<a href="https://www.canada.ca/fr/agence-revenu/services/impot/entreprises/sujets/entreprise-individuelle-societe-personnes/declarer-vos-revenus-depenses-entreprise/comment-remplir-formulaire-t2125/calculer-vos-depenses-relatives-vehicules-a-moteur.html">exemple de l’ARC</a> : le propriétaire d’une quincaillerie parcourt 27 000 kilomètres pour son entreprise sur 30 000 dans l’année, et sa fourgonnette lui coûte 5 400 $. 27 000 ÷ 30 000 × 5 400 $ = 4 860 $. Les frais de stationnement liés à l’entreprise et l’assurance affaires supplémentaire se déduisent en entier, en plus.</p>
+<p>Pour cela, la page de l’ARC sur les <a href="https://www.canada.ca/fr/agence-revenu/services/impot/entreprises/sujets/entreprise-individuelle-societe-personnes/depenses-entreprise/depenses-relatives-vehicules-a-moteur/registres-vehicules-a-moteur.html">registres pour les véhicules à moteur</a> demande, pour chaque déplacement d’affaires, la date, la destination, le but et le nombre de kilomètres parcourus, ainsi que le kilométrage indiqué à l’odomètre de chaque véhicule au début et à la fin de l’exercice. Elle présente un registre exact tenu toute l’année comme la meilleure preuve. Après une année complète servant d’année de base, un registre de trois mois peut valoir pour une année suivante, tant que l’utilisation à des fins d’affaires reste à 10 points ou moins de celle de l’année de base. Les registres se conservent six ans après la fin de l’année d’imposition à laquelle ils se rapportent.</p>
+
+<h2>Le véhicule de l’employeur, en bref</h2>
+<p>L’allocation par kilomètre vise votre propre véhicule. Avec un véhicule fourni par l’employeur, les kilomètres comptent dans l’autre sens : ce sont vos déplacements personnels qui déterminent l’avantage imposable, et le trajet entre le domicile et le lieu de travail habituel est un déplacement personnel.</p>
+<ul>
+<li><strong>Avantage relatif aux frais de fonctionnement.</strong> Quand l’employeur paie les frais de fonctionnement, l’avantage correspond à vos kilomètres personnels multipliés par un taux prescrit : ⟦34⟧ ¢ par kilomètre personnel en 2027 (34 ¢ en 2026 et en 2025, 33 ¢ en 2024), ou ⟦31⟧ ¢ pour les personnes dont l’emploi principal consiste à vendre ou à louer des automobiles (31 ¢ en 2026).</li>
+<li><strong>Droit d’usage.</strong> Un second avantage, pour le fait d’avoir le véhicule à sa disposition. Il peut être réduit lorsque l’employeur exige que vous utilisiez le véhicule, que plus de 50 % de la distance est parcourue pour le travail et que vos déplacements personnels ne dépassent pas 1 667 km par période de 30 jours, soit 20 004 km pour une année complète. Avec plus de 50 % d’utilisation pour le travail, vous pouvez aussi aviser votre employeur par écrit, avant la fin de l’année, que vous choisissez de fixer l’avantage relatif aux frais de fonctionnement à la moitié du droit d’usage.</li>
+<li><strong>Le registre.</strong> Selon l’ARC, l’employé doit tenir un registre quotidien des déplacements effectués avec l’automobile et en remettre une copie à l’employeur.</li>
+<li><strong>Au Québec : une copie au plus tard le 10 janvier.</strong> Revenu Québec exige que l’employé tienne un <a href="https://www.revenuquebec.ca/fr/entreprises/retenues-a-la-source-et-cotisations-de-lemployeur/calcul-des-retenues-et-des-cotisations/particularites-calcul-des-retenues-et-des-cotisations/avantages-imposables/liste-des-avantages-imposables/vehicules-a-moteur/automobile-mise-a-la-disposition-dun-employe/registre-des-deplacements/">registre des déplacements</a> et en remette une copie à l’employeur au plus tard le 10 janvier de l’année suivante, ou le 10e jour suivant celui où l’automobile est retournée. Le registre indique le nombre de jours où l’automobile était à votre disposition, le total des kilomètres parcourus pendant ces jours et, pour chaque déplacement fait pour remplir vos fonctions, le lieu de départ, le lieu de destination, les kilomètres et ce qui établit que le déplacement était lié au travail. Un registre remis en retard entraîne une pénalité de 200 $.</li>
+</ul>
+
+<h2>Exemples chiffrés pour 2027</h2>
+<ul>
+<li><strong>Moins de 5 000 km.</strong> Élise visite des clients autour de Gatineau et parcourt 3 200 kilomètres professionnels dans l’année. Aux taux prescrits, cela donne 3 200 × ⟦73⟧ ¢ = <strong>⟦2 336⟧ $</strong>.</li>
+<li><strong>Au-delà de 5 000 km.</strong> Mathieu, technicien à Sherbrooke, parcourt 12 000 kilomètres professionnels. Les 5 000 premiers valent 5 000 × ⟦73⟧ ¢ = ⟦3 650⟧ $ et les 7 000 autres, 7 000 × ⟦67⟧ ¢ = ⟦4 690⟧ $ : <strong>⟦8 340⟧ $</strong> en tout. Le trajet qui lui fait franchir le seuil est partagé : s’il en était à 4 960 km avant un trajet de 90 km, 40 km comptent à ⟦73⟧ ¢ et 50 km à ⟦67⟧ ¢, soit ⟦62,70⟧ $ pour ce trajet. Un employeur qui lui verserait 55 ¢ du kilomètre paierait 6 600 $, soit ⟦1 740⟧ $ de moins.</li>
+<li><strong>Dans les territoires.</strong> Nadia parcourt 6 500 kilomètres professionnels au Yukon : 5 000 × ⟦77⟧ ¢ = ⟦3 850⟧ $, plus 1 500 × ⟦71⟧ ¢ = ⟦1 065⟧ $, soit <strong>⟦4 915⟧ $</strong>.</li>
+</ul>
+
+<h2>Quoi faire le 1er janvier</h2>
+<ul>
+<li><strong>Notez le relevé de l’odomètre.</strong> La page de l’ARC sur les registres demande le kilométrage indiqué à l’odomètre de chaque véhicule au début et à la fin de l’exercice, soit l’année civile pour la plupart des particuliers. Une photo du tableau de bord le 1er janvier suffit. C’est ce relevé qui permet de rapporter vos kilomètres professionnels au total.</li>
+<li><strong>Repartez à zéro pour les 5 000 km.</strong> Votre premier kilomètre professionnel de 2027 est de nouveau au taux le plus élevé, peu importe votre total de décembre.</li>
+<li><strong>Rangez chaque trajet dans son année.</strong> Un trajet du 31 décembre 2026 vaut le taux de 2026, 73 ¢ ou 67 ¢ ; un trajet du 1er janvier 2027 vaut ⟦73⟧ ¢. Le registre doit indiquer la date de chaque déplacement.</li>
+<li><strong>Fermez le registre de 2026.</strong> Remettez à votre employeur vos kilomètres de décembre et gardez votre copie. Avec un véhicule de l’employeur au Québec, la copie du registre de 2026 doit lui parvenir au plus tard le 10 janvier 2027.</li>
+</ul>
+
+<section class="guide-faq">
+<h2>Questions fréquentes</h2>
+<h3>Quel est le taux par kilomètre de l’ARC pour 2027 ?</h3>
+<p>⟦73⟧ ¢ le kilomètre pour les 5 000 premiers kilomètres professionnels de l’année et ⟦67⟧ ¢ pour chaque kilomètre suivant. Pour les kilomètres parcourus au Yukon, dans les Territoires du Nord-Ouest ou au Nunavut, les taux sont de ⟦77⟧ ¢ et de ⟦71⟧ ¢.</p>
+<h3>Le taux de Revenu Québec est-il différent ?</h3>
+<p>Non. Revenu Québec applique les mêmes taux par kilomètre que l’ARC. Ce qui change, ce sont les formulaires, et le registre des déplacements d’un véhicule de l’employeur, à remettre au plus tard le 10 janvier.</p>
+<h3>Quel était le taux en 2026 ?</h3>
+<p>73 ¢ le kilomètre pour les 5 000 premiers kilomètres et 67 ¢ ensuite ; 77 ¢ et 71 ¢ dans les territoires. En 2025, c’était 72 ¢ et 66 ¢.</p>
+<h3>Quand les taux de 2027 ont-ils été annoncés ?</h3>
+<p>Le ministère des Finances les a annoncés le ⟦jour mois année⟧. L’annonce tombe d’habitude dans la seconde moitié de décembre ; pour 2026, elle est venue le 14 janvier 2026, avec effet au 1er janvier.</p>
+<h3>L’indemnité kilométrique, est-ce la même chose ?</h3>
+<p>Oui, dans l’usage courant. « Indemnité kilométrique », « taux de kilométrage » et « allocation automobile » désignent la même somme ; l’ARC et Revenu Québec parlent d’allocation pour l’utilisation d’un véhicule à moteur et de taux par kilomètre.</p>
+<h3>Mon employeur doit-il verser le taux de l’ARC ?</h3>
+<p>Non. Les règles fiscales fixent ce que l’employeur peut déduire et ce que l’ARC considère en général comme un taux raisonnable, non imposable. Le montant versé par kilomètre dépend de votre contrat de travail ou de la politique de votre employeur.</p>
+<h3>Le taux vaut-il pour une voiture électrique ?</h3>
+<p>Oui. L’article 7306 fixe un seul taux par kilomètre pour une automobile, sans distinction entre l’essence, l’hybride et l’électrique.</p>
+<h3>Un travailleur autonome peut-il utiliser le taux par kilomètre ?</h3>
+<p>Les taux prescrits visent les allocations versées aux employés. Pour un véhicule d’entreprise, la méthode de l’ARC est la part d’affaires des frais réels : kilomètres d’affaires divisés par kilomètres au total, multipliés par ce que le véhicule a coûté dans l’année.</p>
+<h3>Le trajet domicile-travail compte-t-il ?</h3>
+<p>Non. L’ARC considère le déplacement entre le domicile et un lieu de travail habituel comme personnel.</p>
+</section>
+
+<h2>Un registre qui se tient tout seul</h2>
+<p>5 000 kilomètres professionnels valent ⟦3 650⟧ $ au taux de l’ARC, à condition que chacun figure au registre. Körlogg veille à ce qu’aucun ne manque et tient le registre des déplacements que demandent l’ARC et Revenu Québec : chaque trajet est enregistré par GPS pendant que vous conduisez, et la date, le lieu de départ, la destination et les kilomètres sont notés sur le moment. Vous classez le trajet d’un glissement du doigt, professionnel ou personnel, vous signalez un trajet domicile-travail et vous ajoutez le motif. Pour un véhicule canadien, l’app évalue vos kilomètres professionnels aux deux taux de l’ARC : les 5 000 premiers kilomètres depuis le 1er janvier au taux le plus élevé, les suivants au taux le plus bas, le trajet qui franchit les 5 000 km étant partagé entre les deux ; un bouton des réglages passe aux taux des territoires. Le rapport affiche votre utilisation à des fins d’affaires : kilomètres professionnels sur kilomètres au total depuis le 1er janvier, avec les relevés de l’odomètre. Pour un véhicule de l’employeur, il affiche vos kilomètres personnels, trajets domicile-travail compris, au taux des frais de fonctionnement, indique si l’utilisation pour le travail dépasse 50 % et où vous en êtes par rapport aux 1 667 km personnels par période de 30 jours, et rappelle l’échéance du 10 janvier au Québec. Avec Körlogg Pro, vous voyez cette part des frais de véhicule que vous entrez, en dollars, et vous exportez le registre des déplacements en PDF, en Excel ou en CSV, en français ou en anglais. Aucun compte ; vos trajets restent sur votre téléphone. Conçu en Suède. <a href="https://apps.apple.com/ca/app/id6809322275?l=fr-CA&amp;pt=127865703&amp;ct=guide_taux-allocation-kilometrage-2027&amp;mt=8">Körlogg dans l’App Store</a></p>
+
+<section class="sources">
+<h2>Sources</h2>
+<ul>
+<li>⟦<a href="https://www.canada.ca/fr/ministere-finances/nouvelles.html">Le gouvernement annonce les plafonds de déduction des frais d’automobile et les taux des avantages relatifs à l’utilisation d’une automobile pour les entreprises applicables en 2027 (jour mois année) – Ministère des Finances Canada</a>⟧</li>
+<li><a href="https://www.canada.ca/fr/ministere-finances/nouvelles/2026/01/le-gouvernement-annonce-les-plafonds-de-deduction-des-frais-dautomobile-et-les-taux-des-avantages-relatifs-a-lutilisation-dune-automobile-pour-les-.html">Le gouvernement annonce les plafonds de déduction des frais d’automobile et les taux des avantages relatifs à l’utilisation d’une automobile pour les entreprises applicables en 2026 (14 janvier 2026) – Ministère des Finances Canada</a></li>
+<li><a href="https://www.canada.ca/fr/ministere-finances/nouvelles/2024/12/le-gouvernement-annonce-les-plafonds-de-deduction-des-frais-dautomobile-et-les-taux-des-avantages-relatifs-a-lutilisation-dune-automobile-pour-les-.html">Communiqué sur les plafonds et les taux applicables en 2025 (30 décembre 2024) – Ministère des Finances Canada</a></li>
+<li><a href="https://www.canada.ca/fr/ministere-finances/nouvelles/2023/12/le-gouvernement-du-canada-annonce-les-plafonds-de-deduction-des-frais-dautomobile-et-les-taux-des-avantages-relatifs-a-lutilisation-dune-automobile.html">Communiqué sur les plafonds et les taux applicables en 2024 (18 décembre 2023) – Ministère des Finances Canada</a></li>
+<li><a href="https://www.canada.ca/fr/agence-revenu/services/impot/entreprises/sujets/retenues-paie/avantages-allocations/automobile/allocations-frais-automobile-vehicule-a-moteur.html">Allocations ou remboursements fournis à un employé pour l’utilisation de son propre véhicule, avec les taux par kilomètre prescrits – Agence du revenu du Canada</a></li>
+<li><a href="https://www.canada.ca/fr/agence-revenu/services/impot/entreprises/sujets/retenues-paie/avantages-allocations/automobile/avantages-relatifs-automobiles-vehicules-a-moteur/automobile.html">Automobile fournie par l’employeur – Agence du revenu du Canada</a></li>
+<li><a href="https://www.canada.ca/fr/agence-revenu/services/impot/particuliers/sujets/tout-votre-declaration-revenus/declaration-revenus/remplir-declaration-revenus/deductions-credits-depenses/ligne-22900-autres-depenses-emploi.html">Ligne 22900 – Autres dépenses d’emploi – Agence du revenu du Canada</a></li>
+<li><a href="https://www.canada.ca/fr/agence-revenu/services/impot/entreprises/sujets/entreprise-individuelle-societe-personnes/depenses-entreprise/depenses-relatives-vehicules-a-moteur/registres-vehicules-a-moteur.html">Registres pour les véhicules à moteur – Agence du revenu du Canada</a></li>
+<li><a href="https://www.canada.ca/fr/agence-revenu/services/impot/entreprises/sujets/entreprise-individuelle-societe-personnes/declarer-vos-revenus-depenses-entreprise/comment-remplir-formulaire-t2125/calculer-vos-depenses-relatives-vehicules-a-moteur.html">Calculer vos dépenses relatives aux véhicules à moteur (formulaire T2125) – Agence du revenu du Canada</a></li>
+<li><a href="https://laws-lois.justice.gc.ca/fra/reglements/C.R.C.,_ch._945/section-7306.html">Règlement de l’impôt sur le revenu, article 7306 – Site Web de la législation (Justice)</a></li>
+<li><a href="https://gazette.gc.ca/rp-pr/p2/2025/2025-10-08/html/sor-dors193-fra.html">Règlement modifiant le Règlement de l’impôt sur le revenu (frais et avantages relatifs aux automobiles, 2024–2025), DORS/2025-193 – Gazette du Canada, Partie II</a></li>
+<li><a href="https://www.revenuquebec.ca/fr/entreprises/retenues-a-la-source-et-cotisations-de-lemployeur/calcul-des-retenues-et-des-cotisations/particularites-calcul-des-retenues-et-des-cotisations/avantages-imposables/liste-des-avantages-imposables/vehicules-a-moteur/plafonds-et-taux-relatifs-a-lutilisation-dune-automobile/">Plafonds et taux relatifs à l’utilisation d’une automobile – Revenu Québec</a></li>
+<li><a href="https://www.revenuquebec.ca/fr/entreprises/retenues-a-la-source-et-cotisations-de-lemployeur/calcul-des-retenues-et-des-cotisations/particularites-calcul-des-retenues-et-des-cotisations/avantages-imposables/liste-des-avantages-imposables/vehicules-a-moteur/allocation-pour-lutilisation-dun-vehicule-a-moteur/">Allocation pour l’utilisation d’un véhicule à moteur – Revenu Québec</a></li>
+<li><a href="https://www.revenuquebec.ca/fr/entreprises/retenues-a-la-source-et-cotisations-de-lemployeur/calcul-des-retenues-et-des-cotisations/particularites-calcul-des-retenues-et-des-cotisations/avantages-imposables/liste-des-avantages-imposables/vehicules-a-moteur/automobile-mise-a-la-disposition-dun-employe/registre-des-deplacements/">Registre des déplacements, automobile mise à la disposition d’un employé – Revenu Québec</a></li>
+</ul>
+<p class="checked">Vérifié le ⟦jour mois année⟧ à partir des sources indiquées.</p>
+</section>
