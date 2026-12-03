@@ -345,12 +345,16 @@ def app_jsonld(lang):
     app_store = f"https://apps.apple.com/app/id{C.APP_ID}"
     play = f"https://play.google.com/store/apps/details?id={C.PLAY_PACKAGE}"
     stores = [app_store, play] if C.PLAY_RELEASED else [app_store]
+    # The channels and pages that are Körlogg's own: this language's, and on the root page all of them.
+    profiles = list(C.PROFILES.get(lang, []))
+    if lang == "en":
+        profiles += [u for l, us in C.PROFILES.items() if l != "en" for u in us]
     return {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Körlogg",
             "alternateName": ["Korlogg", "Körlogg app"],
             "operatingSystem": "iOS, iPadOS, Android" if C.PLAY_RELEASED else "iOS, iPadOS",
             "applicationCategory": "BusinessApplication",
             "description": h["desc"], "url": C.SITE + P(lang, "home"), "inLanguage": LANGS[lang]["html"],
-            "image": f"{C.SITE}/assets/icon-512.png", "installUrl": stores, "downloadUrl": stores, "sameAs": stores,
+            "image": f"{C.SITE}/assets/icon-512.png", "installUrl": stores, "downloadUrl": stores, "sameAs": stores + profiles,
             "screenshot": [f"{C.SITE}/assets/shots/{lang}/{n}-800.webp" for n in shot_numbers(lang)[:4]],
             "author": {"@type": "Person", "name": "Amir Alagic"},
             "publisher": {"@type": "Person", "name": "Amir Alagic"}}

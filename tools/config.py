@@ -64,3 +64,21 @@ REVIEWS = [
               "the new beacon feature. Highly recommended! 👍"),
 ]
 INDEXNOW_KEY = "9f1c02629638730410e41824c4d32468"   # IndexNow (Bing, Yandex, Seznam…): key file /9f1c02629638730410e41824c4d32468.txt in the repo root
+
+# Körlogg's own YouTube channels and Facebook pages, per site language (read from the accounts on 2026-12-03).
+# The home pages name them in the app's JSON-LD ("sameAs"), so a search engine knows they are the same Körlogg;
+# the English home page (the site's root) names them all. A new channel or page is added here.
+_YT = "https://www.youtube.com/channel/"
+_FB = "https://www.facebook.com/profile.php?id="
+PROFILES = {
+    "sv": [_YT + "UCPX9EHrmMv3pGj8O6BarVaQ", _FB + "61595170858129"],
+    "de": [_YT + "UCemtUDqzWiyv4lEr0hX_Rdg", _FB + "61595165750710"],
+    "no": [_YT + "UCUxnFBTGp5CaQyVTatafmkQ", _FB + "61595862970351"],
+    "da": [_YT + "UCKYr3MqUzjoLiFPSeAwyHDA", _FB + "61594926513728"],
+    "nl": [_YT + "UCef5GmZ889fAWj80H3cAs6g", _FB + "61595278049099"],
+    "fi": [_YT + "UC6eWlEzBEVst02abLxZoSkA"],
+    "en": [_YT + "UCMq4sdLU0mQkGwDlo7MrnBQ", _FB + "61595651930240",      # Mileage Log
+           _YT + "UCmawJRhNQWivoQEOVCEr5-Q", _FB + "61596908442039",      # USA
+           _YT + "UCC-WQQvfL8sBVLLVF5QDkZg", _FB + "61596872743532",      # Canada
+           _YT + "UCKr_vVxHrWrVmSVKeCyB7mw", _FB + "61596941680558"],     # UK
+}
