@@ -89,6 +89,7 @@ GUIDES = {   # file stem -> (lang, path, cluster)
     "hu-utnyilvantartas": ("hu", "/hu/utmutatok/utnyilvantartas/", None),
     "de-kilometergeld-2027-oesterreich": ("de", "/de/ratgeber/kilometergeld-2027-oesterreich/", None),
     "de-kilometerpauschale-2027": ("de", "/de/ratgeber/kilometerpauschale-2027/", None),
+    "de-fahrtenbuch-2027-starten": ("de", "/de/ratgeber/fahrtenbuch-2027-starten/", None),
     "sv-milersattning-2027": ("sv", "/se/guider/milersattning-2027/", None),
     "no-kjoregodtgjorelse-2027": ("no", "/no/guider/kjoregodtgjorelse-2027/", None),
     "da-korselsgodtgorelse-2027": ("da", "/da/guides/korselsgodtgorelse-2027/", None),
