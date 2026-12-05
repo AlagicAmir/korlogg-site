@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """QR codes for the home-page hero (desktop only): assets/qr/<lang>.svg, each pointing
-to that language's App Store link with the campaign web_<lang>_qr. Made locally with
-the `qrcode` package (pip install qrcode); no external service. Re-run only when the
-App Store link changes, then `python3 tools/build.py`.
+to korlogg.com/download/?l=<lang>, which sends an iPhone to the App Store and an Android phone
+to Google Play (campaigns web_<lang>_qr and web_<lang>_play_qr). Made locally with
+the `qrcode` package (pip install qrcode); no external service. Re-run only when that
+address changes, then `python3 tools/build.py`.
 
     python3 tools/qr.py
 """
@@ -18,7 +19,7 @@ OUT = build.ROOT / "assets/qr"
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     for lang in LANGS:
-        url = build.store_url(lang, f"web_{lang}_qr")
+        url = build.C.SITE + build.download_url(lang)
         qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, border=2,
                            image_factory=qrcode.image.svg.SvgPathImage)
         qr.add_data(url); qr.make(fit=True)

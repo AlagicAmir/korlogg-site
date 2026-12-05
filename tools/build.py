@@ -24,7 +24,7 @@ TODAY = (sys.argv[sys.argv.index("--as-of") + 1] if "--as-of" in sys.argv else d
 # Every language with a page: the full sites (LANGS) and the legal-only French (LEGAL_ONLY).
 ALL_LANGS = {**LANGS, **LEGAL_ONLY}
 GENERATED = [l["prefix"].strip("/") for k, l in ALL_LANGS.items() if k != "en"] + \
-            ["help", "support", "privacy", "terms", "delete-data", "guides", "code"]
+            ["help", "support", "privacy", "terms", "delete-data", "guides", "code", "download"]
 
 # --------------------------------------------------------------------- pages
 PAGES = []          # dicts: lang, cluster, path, title, desc, body, noindex, canonical, jsonld, og
@@ -189,13 +189,13 @@ def badge_width(lang):
 PLAY_BADGE = {"en": "en", "sv": "sv", "de": "de", "nl": "nl", "da": "da", "no": "no", "fi": "fi", "pl": "pl",
               "hu": "hu"}
 
-def play_button(lang, extra="", position="other"):
+def play_button(lang, extra="", position="other", campaign=None):
     """Google's official localized Play badge (transparent margin trimmed), shown once
     the Android app is live (config.PLAY_RELEASED). Same height as the App Store badge."""
     if not C.PLAY_RELEASED: return ""
     h = 44 if "small" in extra else 54
     w = round(646 * h / 192) if lang != "en" else round(564 * h / 168)
-    return (f'<a class="store-badge{extra}" href="{esc(play_url(lang, f"web_{lang}_play_{position}"))}" data-position="play_{position}">'
+    return (f'<a class="store-badge play{extra}" href="{esc(play_url(lang, campaign or f"web_{lang}_play_{position}"))}" data-position="play_{position}">'
             f'<img src="/assets/badges/play-{PLAY_BADGE[lang]}.png" width="{w}" height="{h}" alt="Google Play"></a>')
 
 def play_attr(lang, position):
@@ -210,7 +210,7 @@ def store_button(lang, extra="", dark_bg=False, position="other", campaign=None,
     black, white = f"/assets/badges/{lang}-black.svg", f"/assets/badges/{lang}-white.svg"
     alt = esc(UI[lang]["store_btn"])
     dark = "" if dark_bg else f'<source srcset="{white}" media="(prefers-color-scheme: dark)">'
-    return (f'<a class="store-badge{extra}" href="{esc(store_url(lang, campaign or f'web_{lang}_{position}', store_page))}" data-position="{position}"><picture>{dark}'
+    return (f'<a class="store-badge ios{extra}" href="{esc(store_url(lang, campaign or f'web_{lang}_{position}', store_page))}" data-position="{position}"><picture>{dark}'
             f'<img src="{black}" width="{w}" height="{h}" alt="{alt}"></picture></a>')
 
 def placeholders(text, lang):
@@ -235,6 +235,13 @@ def shot_numbers(lang):
     return sorted(int(p.name.split("-")[0]) for p in (ROOT / "assets/shots" / lang).glob("*-400.webp"))
 
 # ------------------------------------------------------------------- layout
+# One class on <html> before the first paint: "ios" (iPhone, iPad – iPadOS calls itself a Mac,
+# hence the touch test) or "android". site.css then shows only that store's badge in the page;
+# computers and anything unrecognised keep both, and so does the footer everywhere.
+DEVICE_JS = ('(function(d,n){var u=n.userAgent;d.className=/Android/i.test(u)?"android":'
+             '/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&n.maxTouchPoints>1)?"ios":""})'
+             '(document.documentElement,navigator)')
+
 def layout(pg):
     lang, ui = pg["lang"], UI[pg["lang"]]
     L = ALL_LANGS[lang]
@@ -297,6 +304,7 @@ def layout(pg):
 <link rel="icon" href="/assets/favicon-32.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
+<script>{DEVICE_JS}</script>
 <link rel="stylesheet" href="/assets/site.css?v={CSS_VERSION}">
 <link rel="preconnect" href="https://nom.telemetrydeck.com" crossorigin>
 <script src="https://cdn.telemetrydeck.com/websdk/telemetrydeck.min.js" data-app-id="{C.TELEMETRYDECK_APP_ID}" defer></script>
@@ -327,12 +335,12 @@ def layout(pg):
 <div class="wrap">
 <div class="foot-top">
 <a class="brand" href="{home}"><img src="/assets/logo-96.webp" width="28" height="28" alt="" loading="lazy"><span>Körlogg</span></a>
-{store_button(site, " small", position="footer", store_page=pg.get("store_page"))}
+<span class="badges">{store_button(site, " small", position="footer", store_page=pg.get("store_page"))}{play_button(site, " small", position="footer")}</span>
 </div>
 <nav class="foot-links" aria-label="{esc(ui["support"])}">{foot_legal}</nav>
 <p>{esc(ui["publisher"])} <a href="mailto:{C.SUPPORT_EMAIL}">{C.SUPPORT_EMAIL}</a></p>
 <ul class="foot-langs">{"".join(f'<li><a href="{P(l, "home")}" hreflang="{v["hreflang"]}" lang="{v["html"]}">{v["name"]}</a></li>' for l, v in LANGS.items())}</ul>
-<p class="small">Apple, the Apple logo, iPhone and iPad are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc.</p>
+<p class="small">Apple, the Apple logo, iPhone and iPad are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</p>
 </div>
 </footer>
 </body>
@@ -658,9 +666,29 @@ def home_faq_jsonld(lang):
             "mainEntity": [{"@type": "Question", "name": help_text(lang, k + "Q"),
                             "acceptedAnswer": {"@type": "Answer", "text": answer_text(lang, k + "A")}} for k in HOME_FAQ_KEYS]}
 
+def download_url(lang):
+    return f"/download/?l={lang}"
+
+def build_download():
+    """/download/?l=<lang>: the address in the QR codes. A phone goes straight on to its own
+    store (App Store campaign web_<lang>_qr, Play campaign web_<lang>_play_qr); a computer
+    stays and gets both badges."""
+    stores = {l: [store_url(l, f"web_{l}_qr"), play_url(l, f"web_{l}_play_qr")] for l in LANGS}
+    js = ("(function(){var S=" + json.dumps(stores, separators=(",", ":")).replace("&", "\\u0026") +
+          ",l=(location.search.match(/[?&]l=([a-z]{2})/)||[])[1],s=S[l]||S.en,u=navigator.userAgent;"
+          "if(/Android/i.test(u))location.replace(s[1]);"
+          "else if(/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))location.replace(s[0])})()")
+    ui = UI["en"]
+    body = (f'<div class="wrap narrow page center"><h1>{esc(ui["get_app"])}</h1><p class="lede">{esc(HOME["en"]["h1"])}.</p>'
+            f'<p><span class="badges">{store_button("en", position="download")}{play_button("en", position="download")}</span></p></div>')
+    PAGES.append(dict(lang="en", cluster=None, path="/download/", title="Get Körlogg for iPhone and Android",
+                      desc="Download Körlogg from the App Store or Google Play.", body=body, noindex=True,
+                      canonical="/download/", jsonld=[], main_class="", head=f"<script>{js}</script>\n"))
+
 def qr_block(lang):
-    """QR code to the App Store, beside the hero badge; CSS shows it on desktop widths only."""
-    return (f'<a class="qr" href="{esc(store_url(lang, f"web_{lang}_qr"))}" data-position="qr">'
+    """QR code to /download/ (which sends an iPhone to the App Store and an Android phone to
+    Google Play), beside the badges; CSS shows it on desktop widths only."""
+    return (f'<a class="qr" href="{download_url(lang)}" data-position="qr">'
             f'<img src="/assets/qr/{lang}.svg" width="96" height="96" alt="" loading="lazy">'
             f'<span>{esc(UI[lang]["qr_note"])}</span></a>')
 
@@ -851,7 +879,8 @@ def build_guides():
         h1 = re.search(r"<h1>(.*?)</h1>", body).group(1)
         crumbs = f'<nav class="crumbs" aria-label="Breadcrumb"><a href="{P(lang, "home")}">Körlogg</a> › <a href="{GUIDE_INDEX[lang]}">{esc(UI[lang]["guides"])}</a></nav>'
         cta = (f'<aside class="card guide-cta"><img src="/assets/logo-96.webp" width="56" height="56" alt="" loading="lazy">'
-               f'<div><p><strong>Körlogg</strong> – {esc(HOME[lang]["h1"])}.</p>{store_button(lang, " small", position="middle", campaign=campaign, store_page=store_page)}</div></aside>')
+               f'<div><p><strong>Körlogg</strong> – {esc(HOME[lang]["h1"])}.</p><span class="badges">{store_button(lang, " small", position="middle", campaign=campaign, store_page=store_page)}'
+               f'{play_button(lang, " small", position="middle", campaign=campaign)}</span></div>{qr_block(lang)}</aside>')
         article = {"@context": "https://schema.org", "@type": "Article", "headline": re.sub("<[^>]+>", "", h1),
                    "description": meta["description"], "inLanguage": LANGS[lang]["html"], "dateModified": meta.get("modified", "2026-10-10"),
                    "author": {"@type": "Person", "name": "Amir Alagic"}, "mainEntityOfPage": C.SITE + path,
@@ -918,7 +947,7 @@ def main():
         if lang in REDEEM_LANGS: build_redeem(lang)
     for lang in LEGAL_ONLY:
         build_legal(lang, "privacy"); build_legal(lang, "terms")
-    build_guides(); build_404()
+    build_guides(); build_404(); build_download()
     for pg in PAGES:
         write(pg["path"], layout(pg))
     # sitemap with hreflang alternates

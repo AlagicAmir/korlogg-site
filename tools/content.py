@@ -50,7 +50,7 @@ BEACON_HERO_SHOT = {"pl": 3}   # default 2
 UI = {
     "en": dict(
         skip="Skip to content", nav_features="Features", nav_help="Help", nav_guides="Guides", nav_support="Support",
-        lang_label="Language", store_btn="Download on the App Store", get_app="Get the app", qr_note="Scan with your iPhone camera to open Körlogg on the App Store. For Android, use the Google Play button.",
+        lang_label="Language", store_btn="Download on the App Store", get_app="Get the app", qr_note="Scan with your phone camera to get Körlogg for iPhone or Android.",
         platform="For iPhone, iPad and Android.",
         v2_pending="New in Körlogg 2.0 · coming soon", v2_released="New in Körlogg 2.0 · available now",
         privacy="Privacy Policy", terms="Terms of Use", support="Support", help="Help and FAQ", delete="Request data deletion",
@@ -79,7 +79,7 @@ UI = {
     ),
     "sv": dict(
         skip="Hoppa till innehållet", nav_features="Funktioner", nav_help="Hjälp", nav_guides="Guider", nav_support="Support",
-        lang_label="Språk", store_btn="Hämta i App Store", get_app="Hämta appen", qr_note="Skanna med iPhonens kamera för att öppna Körlogg i App Store. För Android: använd Google Play-knappen.",
+        lang_label="Språk", store_btn="Hämta i App Store", get_app="Hämta appen", qr_note="Skanna med telefonens kamera för att hämta Körlogg till iPhone eller Android.",
         platform="För iPhone, iPad och Android.",
         v2_pending="Nytt i Körlogg 2.0 · kommer snart", v2_released="Nytt i Körlogg 2.0 · finns nu",
         privacy="Integritetspolicy", terms="Användarvillkor", support="Support", help="Hjälp och vanliga frågor", delete="Begär radering av data",
@@ -108,7 +108,7 @@ UI = {
     ),
     "de": dict(
         skip="Zum Inhalt springen", nav_features="Funktionen", nav_help="Hilfe", nav_guides="Ratgeber", nav_support="Support",
-        lang_label="Sprache", store_btn="Laden im App Store", get_app="App laden", qr_note="Mit der iPhone-Kamera scannen und Körlogg im App Store öffnen. Für Android nutzen Sie den Google-Play-Button.",
+        lang_label="Sprache", store_btn="Laden im App Store", get_app="App laden", qr_note="Mit der Handykamera scannen und Körlogg für iPhone oder Android laden.",
         platform="Für iPhone, iPad und Android.",
         v2_pending="Neu in Körlogg 2.0 · demnächst", v2_released="Neu in Körlogg 2.0 · jetzt verfügbar",
         privacy="Datenschutz", terms="Nutzungsbedingungen", support="Support", help="Hilfe und häufige Fragen", delete="Löschung von Daten anfordern",
@@ -137,7 +137,7 @@ UI = {
     ),
     "da": dict(
         skip="Gå til indholdet", nav_features="Funktioner", nav_help="Hjælp", nav_guides="Guides", nav_support="Support",
-        lang_label="Sprog", store_btn="Hent i App Store", get_app="Hent appen", qr_note="Scan med iPhonens kamera for at åbne Körlogg i App Store. Til Android: brug Google Play-knappen.",
+        lang_label="Sprog", store_btn="Hent i App Store", get_app="Hent appen", qr_note="Scan med telefonens kamera for at hente Körlogg til iPhone eller Android.",
         platform="Til iPhone, iPad og Android.",
         v2_pending="Nyt i Körlogg 2.0 · kommer snart", v2_released="Nyt i Körlogg 2.0 · fås nu",
         privacy="Privatlivspolitik", terms="Vilkår", support="Support", help="Hjælp og ofte stillede spørgsmål", delete="Anmod om sletning af data",
@@ -165,7 +165,7 @@ UI = {
     ),
     "no": dict(
         skip="Gå til innholdet", nav_features="Funksjoner", nav_help="Hjelp", nav_guides="Guider", nav_support="Support",
-        lang_label="Språk", store_btn="Last ned fra App Store", get_app="Last ned appen", qr_note="Skann med iPhone-kameraet for å åpne Körlogg i App Store. For Android: bruk Google Play-knappen.",
+        lang_label="Språk", store_btn="Last ned fra App Store", get_app="Last ned appen", qr_note="Skann med telefonens kamera for å laste ned Körlogg til iPhone eller Android.",
         platform="For iPhone, iPad og Android.",
         v2_pending="Nytt i Körlogg 2.0 · kommer snart", v2_released="Nytt i Körlogg 2.0 · tilgjengelig nå",
         privacy="Personvern", terms="Vilkår", support="Support", help="Hjelp og vanlige spørsmål", delete="Be om sletting av data",
@@ -193,7 +193,7 @@ UI = {
     ),
     "nl": dict(
         skip="Naar de inhoud", nav_features="Functies", nav_help="Hulp", nav_guides="Gidsen", nav_support="Support",
-        lang_label="Taal", store_btn="Download in de App Store", get_app="Download de app", qr_note="Scan met de camera van je iPhone om Körlogg in de App Store te openen. Voor Android: gebruik de Google Play-knop.",
+        lang_label="Taal", store_btn="Download in de App Store", get_app="Download de app", qr_note="Scan met de camera van je telefoon om Körlogg voor iPhone of Android te downloaden.",
         platform="Voor iPhone, iPad en Android.",
         v2_pending="Nieuw in Körlogg 2.0 · binnenkort", v2_released="Nieuw in Körlogg 2.0 · nu beschikbaar",
         privacy="Privacybeleid", terms="Gebruiksvoorwaarden", support="Support", help="Hulp en veelgestelde vragen", delete="Verwijdering van gegevens aanvragen",
@@ -221,7 +221,7 @@ UI = {
     ),
     "fi": dict(
         skip="Siirry sisältöön", nav_features="Ominaisuudet", nav_help="Ohjeet", nav_guides="Oppaat", nav_support="Tuki",
-        lang_label="Kieli", store_btn="Lataa App Storesta", get_app="Lataa sovellus", qr_note="Skannaa iPhonen kameralla ja avaa Körlogg App Storessa. Androidille: käytä Google Play -painiketta.",
+        lang_label="Kieli", store_btn="Lataa App Storesta", get_app="Lataa sovellus", qr_note="Skannaa puhelimen kameralla ja lataa Körlogg iPhonelle tai Androidille.",
         platform="iPhonelle, iPadille ja Androidille.",
         v2_pending="Uutta Körlogg 2.0:ssa · tulossa pian", v2_released="Uutta Körlogg 2.0:ssa · saatavilla nyt",
         privacy="Tietosuojakäytäntö", terms="Käyttöehdot", support="Tuki", help="Ohjeet ja usein kysytyt kysymykset", delete="Pyydä tietojen poistamista",
@@ -249,7 +249,7 @@ UI = {
     ),
     "pl": dict(
         skip="Przejdź do treści", nav_features="Funkcje", nav_help="Pomoc", nav_guides="Poradniki", nav_support="Wsparcie",
-        lang_label="Język", store_btn="Pobierz z App Store", get_app="Pobierz aplikację", qr_note="Zeskanuj aparatem iPhone’a, aby otworzyć Körlogg w App Store. Na Androida: użyj przycisku Google Play.",
+        lang_label="Język", store_btn="Pobierz z App Store", get_app="Pobierz aplikację", qr_note="Zeskanuj aparatem telefonu, aby pobrać Körlogg na iPhone’a lub Androida.",
         platform="Na iPhone’a, iPada i Androida.",
         v2_pending="Nowość w Körlogg 2.0 · wkrótce", v2_released="Nowość w Körlogg 2.0 · już dostępna",
         privacy="Polityka prywatności", terms="Warunki korzystania", support="Wsparcie", help="Pomoc i częste pytania", delete="Wniosek o usunięcie danych",
@@ -825,7 +825,7 @@ SRC_HU_NAV = ("NAV – 2026-ban alkalmazható üzemanyagárak", "https://nav.gov
 UI["hu"] = dict(
     skip="Ugrás a tartalomra", nav_features="Funkciók", nav_help="Súgó", nav_guides="Útmutatók", nav_support="Ügyfélszolgálat",
     lang_label="Nyelv", store_btn="Letölthető az App Store-ból", get_app="Az app letöltése",
-    qr_note="Olvassa be iPhone-ja kamerájával, és a Körlogg megnyílik az App Store-ban. Androidon használja a Google Play gombot.",
+    qr_note="Olvassa be telefonja kamerájával, és töltse le a Körloggot iPhone-ra vagy Androidra.",
     platform="iPhone-ra, iPadre és Androidra (az androidos app egyelőre angol nyelvű).",
     v2_pending="Újdonság a Körlogg 2.0-ban · hamarosan", v2_released="Újdonság a Körlogg 2.0-ban · már elérhető",
     privacy="Adatvédelmi tájékoztató", terms="Felhasználási feltételek", support="Ügyfélszolgálat",

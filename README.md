@@ -1,6 +1,6 @@
 # korlogg.com
 
-Static site for Körlogg (plain HTML/CSS, no JS, no cookies). Served by GitHub Pages from `main` (repo root).
+Static site for Körlogg (plain HTML/CSS, no cookies; the only scripts are the device class in the head, `assets/stats.js` and the redirect on `/download/`). Served by GitHub Pages from `main` (repo root).
 
 - Edit copy: `tools/content.py`, guides `src/guides/`, legal texts `src/legal/<lang>/`.
 - Körlogg 2.0 wording: set `KORLOGG_2_0_RELEASED = True` in `tools/config.py` when 2.0 is released.
