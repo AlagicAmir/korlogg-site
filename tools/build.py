@@ -152,6 +152,25 @@ GUIDES = {   # file stem -> (lang, path, cluster)
     "en-cents-per-kilometre-or-logbook-method": ("en", "/guides/cents-per-kilometre-or-logbook-method/", None),
     "de-fahrtenbuch-starten-carplay-bluetooth": ("de", "/de/ratgeber/fahrtenbuch-automatisch-starten-carplay-bluetooth/", "guide-shortcuts"),
     "sv-starta-resan-carplay-bluetooth": ("sv", "/se/guider/starta-resan-med-carplay-eller-bluetooth/", "guide-shortcuts"),
+    # "Where is my log stored, and how do I keep it for N years?" (Amir 2026-12-06), one page per country edition, each with
+    # that country's own retention period (TaxRegime.recordRetentionYears in the app). HELD with `publish: 2099-12-31`: way 4,
+    # the backup file, is not released; the pages go live when Android 3.6.1 and iPhone 3.7 with the backup file are released
+    # (Amir decides). See docs/CONTENT_QUEUE.md, "Held for the backup file". The French Canadian edition
+    # (src/guides/fr-ou-est-mon-registre.html) is written but not registered: the site has no French guide section yet.
+    "en-where-mileage-log-stored-uk": ("en", "/guides/where-is-my-mileage-log-stored/", None),
+    "en-where-mileage-log-stored-us": ("en", "/guides/where-is-my-mileage-log-stored-us/", None),
+    "en-where-logbook-stored-au": ("en", "/guides/where-is-my-logbook-stored-australia/", None),
+    "en-where-logbook-stored-ca": ("en", "/guides/where-is-my-logbook-stored-canada/", None),
+    "sv-var-sparas-korjournalen": ("sv", "/se/guider/var-sparas-korjournalen/", None),
+    "de-wo-ist-mein-fahrtenbuch-gespeichert": ("de", "/de/ratgeber/wo-ist-mein-fahrtenbuch-gespeichert/", None),
+    "de-wo-ist-mein-fahrtenbuch-gespeichert-oesterreich": ("de", "/de/ratgeber/wo-ist-mein-fahrtenbuch-gespeichert-oesterreich/", None),
+    "de-wo-ist-mein-fahrtenbuch-gespeichert-schweiz": ("de", "/de/ratgeber/wo-ist-mein-fahrtenbuch-gespeichert-schweiz/", None),
+    "nl-waar-staat-mijn-rittenregistratie": ("nl", "/nl/gidsen/waar-staat-mijn-rittenregistratie/", None),
+    "da-hvor-gemmes-min-korebog": ("da", "/da/guides/hvor-gemmes-min-korebog/", None),
+    "no-hvor-lagres-kjoreboken": ("no", "/no/guider/hvor-lagres-kjoreboken/", None),
+    "fi-missa-ajopaivakirja-sailyy": ("fi", "/fi/oppaat/missa-ajopaivakirja-sailyy/", None),
+    "pl-gdzie-jest-ewidencja-przebiegu": ("pl", "/pl/poradniki/gdzie-jest-ewidencja-przebiegu/", None),
+    "hu-hol-van-az-utnyilvantartasom": ("hu", "/hu/utmutatok/hol-van-az-utnyilvantartasom/", None),
 }
 GUIDE_INDEX = {"en": "/guides/", "sv": "/se/guider/", "de": "/de/ratgeber/", "nl": "/nl/gidsen/",
                "no": "/no/guider/", "da": "/da/guides/", "fi": "/fi/oppaat/", "hu": "/hu/utmutatok/", "pl": "/pl/poradniki/"}   # trimmed below to languages with a live guide

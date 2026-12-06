@@ -111,6 +111,39 @@ E-car Sachbezug BGBl. II 272/2026), DE 2027 (rates in EStG/BRKG, JStG 2026 silen
 Research notes with every URL: Claude Code session of 2026-11-03 (three sub-agent reports),
 summarised in the pages' source lists.
 
+## Held for the backup file (written 2026-12-06)
+
+"Where is my log stored, and how do I keep it for N years?" (Amir 2026-12-06: someone may not download the app because
+they wonder where seven years of trips will be without an account or a cloud). One page per country edition, each with
+that country's own retention period, taken from `recordRetentionYears` in the app (Korlogg/Models/TaxRegime.swift) and
+worded as the live pages of that country word it. Four ways: the year's report as PDF or Excel, the phone's own backup,
+iCloud sync (iPhone, Pro), and the backup file.
+
+Held the same way as the rate pages above: `publish: 2099-12-31` and a `<!-- hold: … -->` comment in each file, so
+neither a push nor the Tuesday/Friday run publishes them. Way 4 (Settings → Backup → "Save backup" / "Restore backup",
+optional password) is built but not released. To release: check the menu names against the released apps, set `publish`
+and `modified` to that day in every file, `python3 tools/build.py && python3 tools/check.py`, commit, push. The German
+and the English editions link to each other ("Sie fahren in einem anderen Land?", "Driving somewhere else?"), so
+release each language's editions together or the checker reports the missing page.
+
+| Country | Page | File | Years in the text | Release condition |
+|---|---|---|---|---|
+| UK (en) | /guides/where-is-my-mileage-log-stored/ | en-where-mileage-log-stored-uk.html | 5 (self-employed, after the 31 January deadline) | goes live when Android 3.6.1 and iPhone 3.7 with the backup file are released (Amir decides) |
+| US (en) | /guides/where-is-my-mileage-log-stored-us/ | en-where-mileage-log-stored-us.html | 3 (IRS, from filing) | goes live when Android 3.6.1 and iPhone 3.7 with the backup file are released (Amir decides) |
+| AU (en) | /guides/where-is-my-logbook-stored-australia/ | en-where-logbook-stored-au.html | 5 (after the last year the logbook is relied on) | goes live when Android 3.6.1 and iPhone 3.7 with the backup file are released (Amir decides) |
+| CA (en) | /guides/where-is-my-logbook-stored-canada/ | en-where-logbook-stored-ca.html | 6 (CRA) | goes live when Android 3.6.1 and iPhone 3.7 with the backup file are released (Amir decides); and not before Canada is on sale |
+| CA (fr) | not registered (suggested /fr/guides/ou-est-mon-registre/) | fr-ou-est-mon-registre.html | 6 (ARC) | goes live when Android 3.6.1 and iPhone 3.7 with the backup file are released (Amir decides); needs the French guide section first, and not before Canada is on sale |
+| SE | /se/guider/var-sparas-korjournalen/ | sv-var-sparas-korjournalen.html | 7 (bokföringslagen 7 kap. 2 §) | goes live when Android 3.6.1 and iPhone 3.7 with the backup file are released (Amir decides) |
+| DE | /de/ratgeber/wo-ist-mein-fahrtenbuch-gespeichert/ | de-wo-ist-mein-fahrtenbuch-gespeichert.html | 10 (AO § 147) | goes live when Android 3.6.1 and iPhone 3.7 with the backup file are released (Amir decides) |
+| AT (de) | /de/ratgeber/wo-ist-mein-fahrtenbuch-gespeichert-oesterreich/ | de-wo-ist-mein-fahrtenbuch-gespeichert-oesterreich.html | 7 (BAO § 132) | goes live when Android 3.6.1 and iPhone 3.7 with the backup file are released (Amir decides) |
+| CH (de) | /de/ratgeber/wo-ist-mein-fahrtenbuch-gespeichert-schweiz/ | de-wo-ist-mein-fahrtenbuch-gespeichert-schweiz.html | 10 (Art. 958f OR, Art. 126 DBG, Art. 70 MWSTG) | goes live when Android 3.6.1 and iPhone 3.7 with the backup file are released (Amir decides) |
+| NL | /nl/gidsen/waar-staat-mijn-rittenregistratie/ | nl-waar-staat-mijn-rittenregistratie.html | 7 (AWR art. 52) | goes live when Android 3.6.1 and iPhone 3.7 with the backup file are released (Amir decides) |
+| DK | /da/guides/hvor-gemmes-min-korebog/ | da-hvor-gemmes-min-korebog.html | 5 (bogføringsloven) | goes live when Android 3.6.1 and iPhone 3.7 with the backup file are released (Amir decides) |
+| NO | /no/guider/hvor-lagres-kjoreboken/ | no-hvor-lagres-kjoreboken.html | 5 (bokføringsloven § 13) | goes live when Android 3.6.1 and iPhone 3.7 with the backup file are released (Amir decides) |
+| FI | /fi/oppaat/missa-ajopaivakirja-sailyy/ | fi-missa-ajopaivakirja-sailyy.html | 6 (verotusmenettelylaki 12 §, kirjanpitolaki 2:10) | goes live when Android 3.6.1 and iPhone 3.7 with the backup file are released (Amir decides) |
+| PL | /pl/poradniki/gdzie-jest-ewidencja-przebiegu/ | pl-gdzie-jest-ewidencja-przebiegu.html | 5 (Ordynacja podatkowa art. 70 § 1, art. 86 § 1) | goes live when Android 3.6.1 and iPhone 3.7 with the backup file are released (Amir decides) |
+| HU | /hu/utmutatok/hol-van-az-utnyilvantartasom/ | hu-hol-van-az-utnyilvantartasom.html | 5 (2017. évi CL. törvény 78. § (3), 202. § (1)) | goes live when Android 3.6.1 and iPhone 3.7 with the backup file are released (Amir decides) |
+
 ## Planned (not written yet)
 
 Slots from Fri 30 Oct to Tue 22 Dec 2026. AT = Austria-specific (Kilometergeld

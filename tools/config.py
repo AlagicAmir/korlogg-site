@@ -30,9 +30,10 @@ PRODUCT_PAGES = {"ch": "add026ea-4f63-4598-a3c8-33e1eef599b7",
 PRODUCT_PAGES_APPROVED = True
 PRODUCT_PAGE_GUIDES = {
     "ch": ["de-fahrtenbuch-schweiz-privatanteil", "de-korlogg-vs-driversnote-schweiz", "de-fahrtenbuch-apps-schweiz",
-           "de-kilometerentschaedigung-2027-schweiz"],
+           "de-kilometerentschaedigung-2027-schweiz", "de-wo-ist-mein-fahrtenbuch-gespeichert-schweiz"],
     "at": ["de-fahrtenbuch-oesterreich", "de-korlogg-vs-driversnote-oesterreich",
-           "de-kilometergeld-2027-oesterreich", "de-fahrtenbuch-vorlage-oesterreich", "de-fahrtenbuch-apps-oesterreich"],
+           "de-kilometergeld-2027-oesterreich", "de-fahrtenbuch-vorlage-oesterreich", "de-fahrtenbuch-apps-oesterreich",
+           "de-wo-ist-mein-fahrtenbuch-gespeichert-oesterreich"],
 }
 
 # support@korlogg.com is being set up; the support page also lists the old
