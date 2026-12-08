@@ -26,6 +26,7 @@ Key facts:
 - [Körlogg – automatic mileage log for taxes and allowances](https://korlogg.com/): Körlogg logs your car trips automatically. Swipe business or private, then export a mileage log with date, addresses, purpose and odometer. No account.
 - [Körlogg Help and FAQ – answers from the app](https://korlogg.com/help/): How automatic logging, cars, the Bluetooth beacon, odometer readings, reports, Körlogg Pro and privacy work – the same answers as in the app.
 - [Körlogg Support – contact and common problems](https://korlogg.com/support/): Contact Körlogg support by email and find answers to common questions about missed trips, distance, battery, subscriptions and privacy.
+- [Driversnote Alternative: No Account, a Third of the Price | Körlogg](https://korlogg.com/driversnote-alternative/): Körlogg logs your trips automatically like Driversnote – no account, your trips on your own phone, unlimited free logging and £34.99 a year instead of £104.99.
 - [Körlogg guides – mileage logs, beacons and tax rules](https://korlogg.com/guides/): Practical guides for keeping a mileage log: HMRC records, approved mileage rates and commuting in the UK, and which iBeacon to buy for Körlogg.
 - [Advisory electric rate (AER): company car charging rates](https://korlogg.com/guides/advisory-electric-rate/): HMRC's advisory electric rate for company cars: 7p a mile for home charging, 15p for public charging (from 1 September 2026). How to use it, with examples.
 - [The ATO 12-week logbook: what it must contain and how long it lasts](https://korlogg.com/guides/ato-12-week-logbook/): What an ATO car logbook must record for each journey and for the 12 weeks, how to work out the business-use percentage, and why one logbook covers five years.
@@ -54,6 +55,8 @@ Key facts:
 - [Start your trip log automatically with CarPlay or Bluetooth](https://korlogg.com/guides/start-trips-with-carplay-or-bluetooth/): Körlogg starts logging the moment your iPhone connects to CarPlay or your car's Bluetooth. Set it up once in Apple's Shortcuts app, with the car you have.
 - [Temporary workplace 24-month rule: HMRC's test explained](https://korlogg.com/guides/temporary-workplace-24-month-rule/): When a site stops being a temporary workplace: HMRC's 24-month rule and 40% test (ITEPA s.339), fixed-term jobs, extensions, worked examples.
 - [Which iBeacon should I buy for Körlogg? A buyer's guide](https://korlogg.com/guides/which-ibeacon/): Any standard iBeacon works with Körlogg. What to look for, which brands are found automatically, why AirTag and Tile don't work, and what a beacon costs.
+- [MileIQ Alternative: No Account, a Third of the Price | Körlogg](https://korlogg.com/mileiq-alternative/): Körlogg logs your drives automatically like MileIQ – with no account, your trips on your own phone, unlimited free logging and $49.99 a year instead of $139.99.
+- [Vimcar Alternative: No Plug, No Contract, No Account | Körlogg](https://korlogg.com/vimcar-alternative/): Körlogg keeps your German Fahrtenbuch with your phone – no OBD plug, no 12- or 24-month contract, no account – for €29.99 a year instead of over €350.
 
 ## Svenska
 
@@ -106,6 +109,7 @@ Key facts:
 - [Körlogg vs Vimcar 2026 – Fahrtenbuch ohne Stecker und Vertrag](https://korlogg.com/de/ratgeber/korlogg-vs-vimcar/): Körlogg oder Vimcar? Körlogg braucht keine Hardware, keinen Vertrag und kein Konto und kostet 29,99 € im Jahr statt über 350 € pro Fahrzeug.
 - [Fahrtenbuch führen: Was muss rein? Pflichtangaben 2026](https://korlogg.com/de/ratgeber/was-muss-ein-fahrtenbuch-enthalten/): Fahrtenbuch führen nach R 8.1 LStR: welche Angaben das Finanzamt je Fahrt erwartet – Datum, Kilometerstand, Ziel, Zweck, Privatfahrten –, mit Beispiel und BFH-Quellen.
 - [Welchen iBeacon für Körlogg kaufen? – Ratgeber](https://korlogg.com/de/ratgeber/welcher-ibeacon/): Jeder gängige iBeacon funktioniert mit Körlogg. Worauf Sie achten sollten, welche Marken automatisch gefunden werden, warum AirTag nicht geht und was ein Beacon kostet.
+- [Vimcar-Alternative: ohne Stecker, ohne Vertrag, ohne Konto | Körlogg](https://korlogg.com/de/vimcar-alternative/): Körlogg führt Ihr Fahrtenbuch mit dem Telefon – ohne OBD-Stecker, ohne 12- oder 24-Monats-Vertrag, ohne Konto – für 29,99 € im Jahr statt über 350 €.
 
 ## Dansk
 

@@ -28,7 +28,7 @@ BANNED = [r"\bGratis\b", r"der Store\b", r"DSGVO-konform", r"kelpaa verottajalle
 COMPETITORS = [r"driversnote", r"vimcar", r"mileiq", r"everlance", r"mileage book", r"\babax\b", r"autogear", r"triplog", r"hurdlr"]
 # Comparison pages (/korlogg-vs-…/) may name competitors, but are written to sell Körlogg (Amir 2026-11-17).
 # … and so may the per-market "apps compared 2026" pages (Amir 2026-12-01: one per market, every language).
-VS_PAGE = (r"/(korlogg-vs-[a-z-]+|mileage-tracker-apps-compared-[a-z]+|car-logbook-apps-compared-australia|fahrtenbuch-apps-[a-z-]*vergleich"
+VS_PAGE = (r"/(korlogg-vs-[a-z-]+|mileiq-alternative|driversnote-alternative|vimcar-alternative|mileage-tracker-apps-compared-[a-z]+|car-logbook-apps-compared-australia|fahrtenbuch-apps-[a-z-]*vergleich"
            r"|korjournal-appar-jamforda|ajopaivakirjasovellukset-vertailu|rittenregistratie-apps-vergelijken|korebogs-apps-sammenlignet"
            r"|kjorebok-apper-sammenlignet|aplikacje-kilometrowka-porownanie|utnyilvantarto-alkalmazasok-osszehasonlitas)/$")
 DOUBT = [r"sem hagy jóvá", r"adótanácsadás", r"nem áll kapcsolatban", r"nie jest powiązan", r"porady podatkowej", r"tax advice",

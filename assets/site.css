@@ -247,3 +247,10 @@ html.android main .store-badge.ios,html.ios main .store-badge.play{display:none}
 .review .review-title{font-weight:700}
 .review figcaption{font-size:14px;color:var(--muted)}
 .review .stars{color:#f5a623;letter-spacing:.06em}
+
+/* competitor comparison pages (/…-alternative/) */
+.hero-crumb{font-size:14px;color:#bcd2f3;margin:0 0 12px}
+.hero-crumb a{color:#fff;text-decoration:none}
+.hero-crumb a:hover{text-decoration:underline}
+.switch-steps{padding-left:22px;display:grid;gap:10px;margin:14px 0 24px}
+.alt-links{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;gap:10px 22px}

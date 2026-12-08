@@ -13,7 +13,7 @@ from datetime import date
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import config as C
-from content import LANGS, LEGAL_ONLY, UI, HOME, HELP_LANG, ANDROID_HELP, BEACON_SHOTS, BEACON_HERO_SHOT, COUNTRY_LIST, TAX, STORE_LABEL, SOURCE_WORD, SAVE, REDEEM
+from content import LANGS, LEGAL_ONLY, UI, HOME, HELP_LANG, ANDROID_HELP, BEACON_SHOTS, BEACON_HERO_SHOT, COUNTRY_LIST, TAX, STORE_LABEL, SOURCE_WORD, SAVE, REDEEM, ALTERNATIVES
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
@@ -24,16 +24,19 @@ TODAY = (sys.argv[sys.argv.index("--as-of") + 1] if "--as-of" in sys.argv else d
 # Every language with a page: the full sites (LANGS) and the legal-only French (LEGAL_ONLY).
 ALL_LANGS = {**LANGS, **LEGAL_ONLY}
 GENERATED = [l["prefix"].strip("/") for k, l in ALL_LANGS.items() if k != "en"] + \
-            ["help", "support", "privacy", "terms", "delete-data", "guides", "code", "download"]
+            ["mileiq-alternative", "driversnote-alternative", "vimcar-alternative",
+             "help", "support", "privacy", "terms", "delete-data", "guides", "code", "download"]
 
 # --------------------------------------------------------------------- pages
 PAGES = []          # dicts: lang, cluster, path, title, desc, body, noindex, canonical, jsonld, og
 CLUSTERS = {}       # cluster -> {lang: path}  (only indexable pages)
 
-def add(lang, cluster, path, title, desc, body, noindex=False, canonical=None, jsonld=None, main_class="", store_page=None):
-    PAGES.append(dict(lang=lang, cluster=cluster, path=path, title=title, desc=desc, body=body,
-                      noindex=noindex, canonical=canonical or path, jsonld=jsonld or [], main_class=main_class,
-                      store_page=store_page))
+def add(lang, cluster, path, title, desc, body, noindex=False, canonical=None, jsonld=None, main_class="", store_page=None, **extra):
+    pg = dict(lang=lang, cluster=cluster, path=path, title=title, desc=desc, body=body,
+              noindex=noindex, canonical=canonical or path, jsonld=jsonld or [], main_class=main_class,
+              store_page=store_page)
+    pg.update(extra)
+    PAGES.append(pg)
     if not noindex and cluster:
         CLUSTERS.setdefault(cluster, {})[lang] = path
 
@@ -180,12 +183,12 @@ REDEEM_LANGS = set(REDEEM)                        # "redeem a code" page (en, sv
 
 def esc(s): return html.escape(s, quote=True)
 
-def store_url(lang, campaign=None, store_page=None):
+def store_url(lang, campaign=None, store_page=None, store_cc=None):
     """With a campaign, App Store Connect counts the downloads from that link:
     web_<lang>_<position>, e.g. web_de_hero (40 characters at most).
     store_page ("ch", "at"): that country's store and, once Apple has approved it
     (config.PRODUCT_PAGES_APPROVED), its custom product page (?ppid=…)."""
-    cc = ALL_LANGS[lang]["store"]
+    cc = store_cc if store_cc is not None else ALL_LANGS[lang]["store"]
     ppid = C.PRODUCT_PAGES.get(store_page) if C.PRODUCT_PAGES_APPROVED else None
     if ppid: cc = store_page
     url = f"https://apps.apple.com/{cc + '/' if cc else ''}app/id{C.APP_ID}"
@@ -210,20 +213,20 @@ def badge_width(lang):
 PLAY_BADGE = {"en": "en", "sv": "sv", "de": "de", "nl": "nl", "da": "da", "no": "no", "fi": "fi", "pl": "pl",
               "hu": "hu"}
 
-def play_button(lang, extra="", position="other", campaign=None):
+def play_button(lang, extra="", position="other", campaign=None, play_hl=None):
     """Google's official localized Play badge (transparent margin trimmed), shown once
     the Android app is live (config.PLAY_RELEASED). Same height as the App Store badge."""
     if not C.PLAY_RELEASED: return ""
     h = 44 if "small" in extra else 54
     w = round(646 * h / 192) if lang != "en" else round(564 * h / 168)
-    return (f'<a class="store-badge play{extra}" href="{esc(play_url(lang, campaign or f"web_{lang}_play_{position}"))}" data-position="play_{position}">'
+    return (f'<a class="store-badge play{extra}" href="{esc(play_url(lang, campaign or f"web_{lang}_play_{position}", hl=play_hl))}" data-position="play_{position}">'
             f'<img src="/assets/badges/play-{PLAY_BADGE[lang]}.png" width="{w}" height="{h}" alt="Google Play"></a>')
 
-def play_attr(lang, position):
+def play_attr(lang, position, campaign=None, play_hl=None):
     """data-play on a store link: stats.js points it at Google Play for Android visitors."""
-    return f' data-play="{esc(play_url(lang, f"web_{lang}_play_{position}"))}"' if C.PLAY_RELEASED else ""
+    return f' data-play="{esc(play_url(lang, campaign or f"web_{lang}_play_{position}", hl=play_hl))}"' if C.PLAY_RELEASED else ""
 
-def store_button(lang, extra="", dark_bg=False, position="other", campaign=None, store_page=None):
+def store_button(lang, extra="", dark_bg=False, position="other", campaign=None, store_page=None, store_cc=None):
     """Apple's official localized badge, unmodified. Black on light backgrounds, white
     in dark mode; always black on the blue hero (dark_bg=False keeps black)."""
     h = 44 if "small" in extra else 54
@@ -231,7 +234,8 @@ def store_button(lang, extra="", dark_bg=False, position="other", campaign=None,
     black, white = f"/assets/badges/{lang}-black.svg", f"/assets/badges/{lang}-white.svg"
     alt = esc(UI[lang]["store_btn"])
     dark = "" if dark_bg else f'<source srcset="{white}" media="(prefers-color-scheme: dark)">'
-    return (f'<a class="store-badge ios{extra}" href="{esc(store_url(lang, campaign or f'web_{lang}_{position}', store_page))}" data-position="{position}"><picture>{dark}'
+    camp = campaign or f"web_{lang}_{position}"
+    return (f'<a class="store-badge ios{extra}" href="{esc(store_url(lang, camp, store_page, store_cc=store_cc))}" data-position="{position}"><picture>{dark}'
             f'<img src="{black}" width="{w}" height="{h}" alt="{alt}"></picture></a>')
 
 def placeholders(text, lang):
@@ -264,6 +268,7 @@ DEVICE_JS = ('(function(d,n){var u=n.userAgent;d.className=/Android/i.test(u)?"a
              '(document.documentElement,navigator)')
 
 def layout(pg):
+    store_cc = pg.get("store_cc"); play_hl = pg.get("play_hl"); camp_lang = pg.get("campaign_lang") or pg["lang"]
     lang, ui = pg["lang"], UI[pg["lang"]]
     L = ALL_LANGS[lang]
     # A legal-only language (French) has no home, help or support page: link the English ones.
@@ -342,7 +347,7 @@ def layout(pg):
 {guides_link}
 <a href="{P(site, "support")}">{esc(ui["nav_support"])}</a>
 </nav>
-<a class="get-app" href="{esc(store_url(lang, f"web_{lang}_header", pg.get("store_page")))}" data-position="header"{play_attr(site, "header")}>{esc(ui["get_app"])}</a>
+<a class="get-app" href="{esc(store_url(lang, f"web_{camp_lang}_header", pg.get("store_page"), store_cc=store_cc))}" data-position="header"{play_attr(site, "header", campaign=f"web_{camp_lang}_play_header", play_hl=play_hl)}>{esc(ui["get_app"])}</a>
 <details class="lang">
 <summary aria-label="{esc(ui["lang_label"])}"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm-9 9h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>{lang.upper()}</span></summary>
 <ul>{items}</ul>
@@ -356,7 +361,7 @@ def layout(pg):
 <div class="wrap">
 <div class="foot-top">
 <a class="brand" href="{home}"><img src="/assets/logo-96.webp" width="28" height="28" alt="" loading="lazy"><span>Körlogg</span></a>
-<span class="badges">{store_button(site, " small", position="footer", store_page=pg.get("store_page"))}{play_button(site, " small", position="footer")}</span>
+<span class="badges">{store_button(site, " small", position="footer", campaign=f"web_{camp_lang}_footer", store_page=pg.get("store_page"), store_cc=store_cc)}{play_button(site, " small", position="footer", campaign=f"web_{camp_lang}_play_footer", play_hl=play_hl)}</span>
 </div>
 <nav class="foot-links" aria-label="{esc(ui["support"])}">{foot_legal}</nav>
 <p>{esc(ui["publisher"])} <a href="mailto:{C.SUPPORT_EMAIL}">{C.SUPPORT_EMAIL}</a></p>
@@ -423,9 +428,9 @@ def is_live(stem):
 # only once one of its guides is live (no empty index for no/da/fi before then).
 GUIDE_INDEX = {l: p for l, p in GUIDE_INDEX.items() if any(gl == l and is_live(st) for st, (gl, _, _) in GUIDES.items())}
 
-def play_url(lang, campaign=None):
+def play_url(lang, campaign=None, hl=None):
     """Google Play listing; the campaign goes into the install referrer (utm_campaign)."""
-    hl = {"en": "en_GB", "sv": "sv", "de": "de", "nl": "nl", "da": "da", "no": "no", "fi": "fi", "pl": "pl", "hu": "hu"}[lang]
+    hl = hl or {"en": "en_GB", "sv": "sv", "de": "de", "nl": "nl", "da": "da", "no": "no", "fi": "fi", "pl": "pl", "hu": "hu"}[lang]
     ref = f"&referrer=utm_source%3Dkorlogg.com%26utm_medium%3Dweb%26utm_campaign%3D{campaign}" if campaign else ""
     return f"https://play.google.com/store/apps/details?id={C.PLAY_PACKAGE}&hl={hl}{ref}"
 
@@ -609,6 +614,90 @@ def build_home(lang):
     base = f"/assets/hero/{lang}"
     PAGES[-1]["head"] = (f'<link rel="preload" as="image" href="{base}-360.webp" imagesrcset="{base}-360.webp 360w, {base}-720.webp 720w" '
                          f'imagesizes="(min-width: 900px) 340px, 72vw" fetchpriority="high">\n')
+
+def build_alternatives():
+    """Competitor-comparison ('Alternative To') landing pages (en and de)."""
+    for a in ALTERNATIVES:
+        lang = a["lang"]
+        ui = UI[lang]
+        cc = a["store_cc"]
+        hl = a["play_hl"]
+        camp = a["campaign"]
+        home_url = P(lang, "home")
+        hero = f"""<section class="hero">
+<div class="wrap narrow">
+<p class="hero-crumb"><a href="{home_url}">Körlogg</a> › {esc(a["competitor"])}</p>
+<h1>{esc(a["h1"])}</h1>
+<p class="lede">{esc(a["lede"])}</p>
+<div class="cta-row"><span class="badges">{store_button(lang, dark_bg=True, position="hero", campaign=f"web_{camp}_hero", store_cc=cc)}{play_button(lang, position="hero", campaign=f"web_{camp}_play_hero", play_hl=hl)}</span>{qr_block(lang)}</div>
+<p class="hero-note">{esc(ui["platform"])} · {esc(a["checked"])}</p>
+</div>
+</section>"""
+        rows_html = "".join(
+            f'<tr><th scope="row">{esc(feat)}</th><td><strong>{esc(kor)}</strong></td><td>{esc(comp)}</td></tr>'
+            for feat, kor, comp in a["rows"]
+        )
+        table_sec = f"""<section class="section" id="compare">
+<div class="wrap narrow">
+<h2>{esc(a["table_h2"])}</h2>
+<div class="table-wrap"><table class="facts"><thead><tr><th scope="col"></th><th scope="col">Körlogg</th><th scope="col">{esc(a["competitor"])}</th></tr></thead><tbody>{rows_html}</tbody></table></div>
+<p class="muted small-note">{esc(a["table_note"])}</p>
+</div>
+</section>"""
+        reason_cards = "".join(
+            f'<li class="card"><h3>{esc(t)}</h3><p>{esc(x)}</p></li>'
+            for t, x in a["reasons"]
+        )
+        reasons_sec = f"""<section class="section alt" id="features">
+<div class="wrap">
+<h2 class="center">{esc(a["reasons_h2"])}</h2>
+<ul class="cards three" role="list">{reason_cards}</ul>
+</div>
+</section>"""
+        fit_ps = "".join(f"<p>{p}</p>" for p in a.get("fit_paragraphs", []))
+        steps_li = "".join(f"<li>{esc(s)}</li>" for s in a["switch_steps"])
+        rel_links = "".join(f'<li><a class="more" href="{href}">{esc(label)} →</a></li>' for label, href in a["links"])
+        fit_sec = f"""<section class="section">
+<div class="wrap narrow">
+{f'<h2>{esc(a["fit_h2"])}</h2>' + fit_ps + chr(10) if a.get("fit_h2") else ""}<h2>{esc(a["switch_h2"])}</h2>
+<ol class="switch-steps">{steps_li}</ol>
+<ul class="alt-links" role="list">{rel_links}</ul>
+</div>
+</section>"""
+        faq_items = "".join(
+            f'<details><summary>{esc(q)}</summary><p>{esc(ans)}</p></details>'
+            for q, ans in a["faqs"]
+        )
+        faq_sec = f"""<section class="section alt" id="faq">
+<div class="wrap narrow">
+<h2>{esc(a["faq_h2"])}</h2>
+<div class="faq">{faq_items}</div>
+</div>
+</section>"""
+        cta_sec = f"""<section class="section cta-band">
+<div class="wrap narrow center">
+<h2>{esc(a["cta_h2"])}</h2>
+<p>{esc(a["cta_text"])}</p>
+<p class="badges">{store_button(lang, position="end", campaign=f"web_{camp}_end", store_cc=cc)}{play_button(lang, position="end", campaign=f"web_{camp}_play_end", play_hl=hl)}</p>
+<p class="hero-note">{esc(ui["platform"])}</p>
+<p class="small muted">{esc(a["trademark"])}</p>
+</div>
+</section>"""
+        body = hero + table_sec + reasons_sec + fit_sec + faq_sec + cta_sec
+        faq_ld = {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "inLanguage": LANGS[lang]["html"],
+            "mainEntity": [
+                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}}
+                for q, ans in a["faqs"]
+            ],
+        }
+        app_ld = app_jsonld(lang)
+        bc_ld = breadcrumb(lang, [("Körlogg", home_url), (a["h1"], a["path"])])
+        add(lang, a["cluster"], a["path"], a["title"], a["desc"], body,
+            jsonld=[app_ld, bc_ld, faq_ld], main_class="home",
+            store_cc=cc, play_hl=hl, campaign_lang=camp)
 
 def build_report_table(lang):
     """What the exported log contains – the facts, not a promise (en/sv/de)."""
@@ -968,7 +1057,7 @@ def main():
         if lang in REDEEM_LANGS: build_redeem(lang)
     for lang in LEGAL_ONLY:
         build_legal(lang, "privacy"); build_legal(lang, "terms")
-    build_guides(); build_404(); build_download()
+    build_guides(); build_alternatives(); build_404(); build_download()
     for pg in PAGES:
         write(pg["path"], layout(pg))
     # sitemap with hreflang alternates
