@@ -10,7 +10,7 @@ cannot see or sell trips, anonymous usage statistics exist. No US pages.
 # Language codes used in URLs and file names -> settings
 LANGS = {
     "en": dict(prefix="/", html="en", hreflang="en", store="gb", name="English", authority="your tax authority"),
-    "sv": dict(prefix="/se/", html="sv", hreflang="sv", store="se", name="Svenska", authority="Skatteverket"),
+    "sv": dict(prefix="/se/", html="sv", hreflang="sv-SE", store="se", name="Svenska", authority="Skatteverket"),
     "de": dict(prefix="/de/", html="de", hreflang="de", store="de", name="Deutsch", authority="das Finanzamt"),
     "da": dict(prefix="/da/", html="da", hreflang="da", store="dk", name="Dansk", authority="Skattestyrelsen"),
     "no": dict(prefix="/no/", html="nb", hreflang="nb", store="no", name="Norsk", authority="Skatteetaten"),
@@ -949,6 +949,129 @@ UI["fr"] = dict(UI["en"],
               "<a href=\"https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement\">la "
               "déclaration de confidentialité de GitHub</a>).",
     translation_note="Traduction de la version anglaise du texte.", en_only="",
+)
+
+# ---------------------------------------------------------------------------
+# Dedicated US landing page (/us/): 100% localized for US drivers (miles, USD,
+# 2026 IRS split rates 72.5¢ & 76¢/mi, Schedule C). Reuses English legal/help
+# pages and links directly to the US IRS calculator and guides.
+# ---------------------------------------------------------------------------
+SRC_US_RATES = ("IRS – Standard mileage rates", "https://www.irs.gov/tax-professionals/standard-mileage-rates")
+SRC_US_N26 = ("IRS – Notice 2026-10", "https://www.irs.gov/pub/irs-drop/n-26-10.pdf")
+SRC_US_P463 = ("IRS – Publication 463", "https://www.irs.gov/publications/p463")
+
+US_GUIDE_STEMS = [
+    "en-irs-mileage-calculator",
+    "en-irs-mileage-log-requirements",
+    "en-track-mileage-for-taxes",
+    "en-mileage-deduction-money-back",
+    "en-forgot-to-track-mileage",
+    "en-mileage-apps-compared-us",
+    "en-irs-mileage-rate-2027",
+    "en-which-ibeacon",
+]
+
+US_HOME = dict(
+    title="Körlogg US — Automatic IRS Mileage Tracker (iOS & Android)",
+    desc="Automatic GPS & Bluetooth mileage tracker for 1099 contractors and small businesses. Built for 2026 IRS rates (72.5¢ & 76¢/mi) with zero cloud tracking.",
+    h1="Automatic IRS Mileage Tracking. Zero Cloud Tracking.",
+    lede="Log every business mile automatically with GPS or a Bluetooth beacon. Built for 2026 IRS standard rates (72.5¢/mi Jan–Jun, 76¢/mi Jul–Dec), Schedule C deductions, and clean PDF/Excel exports—while your driving history stays strictly on your phone.",
+    trust=["Built for 2026 IRS rates", "No account, no login", "Zero cloud tracking", "iOS & Android"],
+    hero_links=[
+        ("2026 IRS Mileage Calculator", "/guides/irs-mileage-deduction-calculator/"),
+        ("IRS Mileage Log Guide", "/guides/irs-mileage-log-requirements/"),
+    ],
+    problems=dict(
+        h2="What makes an IRS mileage log hard work",
+        items=[
+            ("The risk in an IRS audit", "A log reconstructed at tax time, with forgotten drives and estimated miles, is hard to stand behind under IRS Publication 463. Körlogg logs every trip as it happens, and any later edit is listed in the export."),
+            ("Hours lost to manual logging", "Scrolling through calendars and receipts before filing Schedule C takes hours. With Körlogg your drives are already logged: swipe business or personal and export to PDF or Excel."),
+            ("Missing the 2026 mid-year rate split", "In 2026 the IRS raised the business rate on July 1 from 72.5¢ to 76¢ per mile. Using one flat rate for the whole year leaves money on the table. Körlogg applies the right rate by trip date."),
+            ("Apps that upload your location", "Cloud-based trackers require an account and store everywhere you drive on their servers. Körlogg has no login: your trips stay on your phone—and optionally in your own iCloud. Nobody sees anything until you share the report."),
+        ],
+    ),
+    who=dict(
+        h2="Who is Körlogg for?",
+        cards=[
+            ("1099 contractors & freelancers", "Separate business, commute, and personal miles trip by trip, with the dates, destinations, and business purposes needed for Schedule C."),
+            ("Self-employed & small businesses", "Track multiple vehicles and drivers, capture start and end odometer readings, and hand your CPA a clean annual summary at tax time."),
+            ("Reimbursed employees", "Support tax-free mileage reimbursements under an employer accountable plan with timely GPS records and exact IRS-rate totals."),
+        ],
+    ),
+    money=dict(
+        h2="What your 2026 business miles are worth",
+        intro="Official 2026 IRS standard mileage rates. Körlogg applies the rate in force on the date of each trip automatically.",
+        stats=[
+            ("72.5¢", "per business mile · Jan 1 – Jun 30, 2026"),
+            ("76¢", "per business mile · Jul 1 – Dec 31, 2026"),
+            ("20.5¢ / 23.5¢", "medical & moving (Jan–Jun / Jul–Dec) · 14¢ charity"),
+        ],
+        example="Example: 2,500 business miles Jan–Jun + 3,000 miles Jul–Dec = $4,092.50 deduction.",
+        note="Official 2026 IRS standard mileage rates (Notice 2026-10 and mid-year adjustment) – not the price of Körlogg.",
+        sources=[SRC_US_RATES, SRC_US_N26, SRC_US_P463],
+        calc_cta=("Estimate your deduction with our 2026 IRS Mileage Calculator", "/guides/irs-mileage-deduction-calculator/"),
+    ),
+    save=dict(
+        h2="What you save",
+        sources=[SRC_US_RATES],
+        time=("8–17 hours", "a year you don't spend rebuilding a mileage log before tax day.", "Example: 1–2 min × 500 trips"),
+        money=("≈ $770", "in missed deductions a year if you forget one 20-mile business trip a week.", "Example: 20 mi × 74.25¢ avg × 52 weeks"),
+    ),
+    features_h2="Built for US drivers who value privacy",
+    features=[
+        ("Built for 2026 IRS Split Rates", "Automatically applies 72.5¢/mile (Jan 1 – Jun 30, 2026) and 76¢/mile (Jul 1 – Dec 31, 2026) for business trips, plus medical/moving and charity rates."),
+        ("No Account. No Server. No Data Selling.", "Unlike cloud-based trackers, Körlogg has no login and never uploads your GPS history to third-party servers."),
+        ("Hands-Free GPS & Bluetooth Detection", "Starts logging by itself when you drive. Add a beacon and turn on “Only record with a beacon”, and buses, trains and rides with others are never logged."),
+        ("Exports for Schedule C and Your CPA", "Export clean PDF or Excel (.xlsx) mileage logs with dates, addresses, business purposes, and start/end odometer readings, and share in one tap via iOS Share Sheet or Android Share Intent."),
+    ],
+    report=dict(
+        h2="What the exported IRS mileage log contains",
+        head=["Field", "In Körlogg"],
+        rows=[
+            ("Date, start and end time", "Every trip"),
+            ("Start and end address", "Every trip"),
+            ("Miles and odometer at start and end", "Every trip; calculated readings marked ≈"),
+            ("Business purpose, clients, and places visited", "Business trips"),
+            ("Category (business, personal, commute, medical, charity)", "Every trip"),
+            ("Driver and vehicle", "Every trip"),
+            ("Changes made afterwards", "Listed in the export"),
+            ("2026 split-rate totals & Schedule C Part IV figures", "Per month and tax year (US Letter PDF, Excel, CSV)"),
+        ],
+        note="Körlogg is built to the recordkeeping details listed in IRS Publication 463.",
+    ),
+    beacon=dict(
+        h2="Works with or without a Bluetooth beacon",
+        text="Körlogg logs your drives automatically with nothing extra to buy. If you prefer, drop a small Bluetooth beacon in your glove box: when your phone detects it, Körlogg starts tracking and assigns the trip to that vehicle. Turn on “Only record with a beacon” to log drives in your own car only—never buses, trains, rideshares, or passenger rides.",
+        bullets=[
+            "Works with standard iBeacon hardware",
+            "Minew, Feasycom, Kontakt.io, and Estimote are detected automatically; other brands by ID",
+            "One beacon per vehicle selects the right car automatically",
+            "Included in Körlogg Pro",
+        ],
+        link="Which iBeacon should I buy?",
+    ),
+    privacy=dict(
+        h2="No Account. No Server. No Data Selling.",
+        text="Körlogg has no login and no cloud backend. Your driving history stays strictly on your phone—and optionally in your own iCloud on iPhone and iPad. Nobody sees a single mile until you export and share the report yourself. The app sends anonymous usage statistics—never trips, routes, or GPS coordinates.",
+    ),
+    pro=dict(
+        h2="Körlogg Pro",
+        bullets=[
+            "Export US Letter PDF and Excel (.xlsx) mileage logs",
+            "Multiple vehicles and drivers",
+            "2026 IRS split-rate totals and odometer check",
+            "Preset routes and one-tap round trips",
+            "Full trip history open, not just the last 25",
+            "Sync between iPhone and iPad in your own iCloud",
+            "Bluetooth beacon auto-start",
+        ],
+        note="Automatic trip logging is unlimited without Pro. Pro is available as a subscription or one-time purchase; the App Store or Google Play shows the USD price before you buy.",
+    ),
+    help_h2="Questions?",
+    help_text="The app's full Help and FAQ is also on the web.",
+    guides_h2="US IRS mileage calculator & guides",
+    cta_h2="Start tracking your 2026 IRS miles today",
+    cta_text="Install Körlogg, set location access to “Always”, and drive. Your first trip logs itself.",
 )
 
 # ---------------------------------------------------------------------------
