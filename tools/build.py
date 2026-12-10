@@ -170,7 +170,7 @@ GUIDES = {   # file stem -> (lang, path, cluster)
     "sv-var-sparas-korjournalen": ("sv", "/se/guider/var-sparas-korjournalen/", None),
     # Two körjournal pages from Search Console's Swedish searches (Amir 2026-12-10: "yes, write the two körjournal pages"):
     # "körjournal företagsbil / förmånsbil / måste man ha körjournal på företagsbil" and "elektronisk körjournal".
-    # HELD with `publish: 2099-12-31` until he says publish.
+    # Live 2026-12-10 (Amir: "Yes, publish").
     "sv-korjournal-foretagsbil": ("sv", "/se/guider/korjournal-foretagsbil/", None),
     "sv-elektronisk-korjournal": ("sv", "/se/guider/elektronisk-korjournal/", None),
     "de-wo-ist-mein-fahrtenbuch-gespeichert": ("de", "/de/ratgeber/wo-ist-mein-fahrtenbuch-gespeichert/", None),

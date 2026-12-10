@@ -245,7 +245,7 @@ Entfernungspauschale 0,38 € × full km × days). Sweden: `sv-milersattning@202
 Sun 2026-11-22 (first set for 27 Nov) (25 / 12 / 9,50 kr per mil, mil or km, what the employer pays). From 22 November any edit to the Swedish
 rate page is made in the `@2026-11-22` file, which is the live one.
 
-## Two Swedish körjournal pages, held (2026-12-10)
+## Two Swedish körjournal pages, live 2026-12-10
 
 Amir 2026-12-10: "körjournal is trending much much more than körlogg … we should use more körjournal", then "yes, write
 the two körjournal pages". Search Console, 10 Oct – 9 Dec, searches containing "körjournal": 1,490 impressions, 0 clicks,
@@ -256,10 +256,9 @@ average position 77. The two groups without a page of their own:
 | /se/guider/korjournal-foretagsbil/ | sv-korjournal-foretagsbil.html | körjournal företagsbil (73, 87) · körjournal förmånsbil (58, 69) · körjournal företag (55, 85) · måste man ha körjournal på företagsbil (35, 85) · körjournal tjänstebil (9) |
 | /se/guider/elektronisk-korjournal/ | sv-elektronisk-korjournal.html | elektronisk körjournal (23, 32) · elektronisk körjournal app (20, 83) · digital körjournal app (15) · bäst i test (7) · utan månadskostnad (5) · vilken ska man ha (4) |
 
-Both are HELD with `publish: 2099-12-31` and go live together (they link to each other) when Amir says publish: set both
-dates to that day. Facts read on 2026-12-10 at Skatteverket (Körjournal, Körjournal – företag, Bilförmån – arbetsgivare,
+Written and held on 2026-12-10, published the same evening (Amir: "Yes, publish"); they link to each other. Facts read on 2026-12-10 at Skatteverket (Körjournal, Körjournal – företag, Bilförmån – arbetsgivare,
 Drivmedelsförmån, Uttag och förmåner) and at imy.se; Körlogg's prices (299 kr a year, 999 kr once) read from the Swedish
 App Store page the same day. The drivmedel figure "4 320 kr without a log" is Skatteverket's rule (all fuel is taxed)
-applied to Skatteverket's own example (3 600 kr × 1,2); the page says so. imy.se answered 503 to every request later
-that evening: run `tools/check.py --external` again on the publish day.
+applied to Skatteverket's own example (3 600 kr × 1,2); the page says so. imy.se answered 503 for a while that evening and 200 again
+before publishing.
 Next candidates from the same reading: körjournal privatbil (39, 78), körjournal excel/mall (33 together, 60–80).
