@@ -168,6 +168,11 @@ GUIDES = {   # file stem -> (lang, path, cluster)
     "en-where-logbook-stored-au": ("en", "/guides/where-is-my-logbook-stored-australia/", None),
     "en-where-logbook-stored-ca": ("en", "/guides/where-is-my-logbook-stored-canada/", None),
     "sv-var-sparas-korjournalen": ("sv", "/se/guider/var-sparas-korjournalen/", None),
+    # Two körjournal pages from Search Console's Swedish searches (Amir 2026-12-10: "yes, write the two körjournal pages"):
+    # "körjournal företagsbil / förmånsbil / måste man ha körjournal på företagsbil" and "elektronisk körjournal".
+    # HELD with `publish: 2099-12-31` until he says publish.
+    "sv-korjournal-foretagsbil": ("sv", "/se/guider/korjournal-foretagsbil/", None),
+    "sv-elektronisk-korjournal": ("sv", "/se/guider/elektronisk-korjournal/", None),
     "de-wo-ist-mein-fahrtenbuch-gespeichert": ("de", "/de/ratgeber/wo-ist-mein-fahrtenbuch-gespeichert/", None),
     "de-wo-ist-mein-fahrtenbuch-gespeichert-oesterreich": ("de", "/de/ratgeber/wo-ist-mein-fahrtenbuch-gespeichert-oesterreich/", None),
     "de-wo-ist-mein-fahrtenbuch-gespeichert-schweiz": ("de", "/de/ratgeber/wo-ist-mein-fahrtenbuch-gespeichert-schweiz/", None),
