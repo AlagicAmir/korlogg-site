@@ -163,6 +163,9 @@ GUIDES = {   # file stem -> (lang, path, cluster)
     # the backup file, is not released; the pages go live when Android 3.6.1 and iPhone 3.7 with the backup file are released
     # (Amir decides). See docs/CONTENT_QUEUE.md, "Held for the backup file". The French Canadian edition
     # (src/guides/fr-ou-est-mon-registre.html) is written but not registered: the site has no French guide section yet.
+    # Making Tax Digital and mileage (UK, written 2026-12-11, Amir: "Yes, write them"). HELD with `publish: 2099-12-31`
+    # until iPhone 3.8, which has Making Tax Digital, is released (Amir decides). See docs/CONTENT_QUEUE.md, "Held for iPhone 3.8".
+    "en-making-tax-digital-mileage": ("en", "/guides/making-tax-digital-mileage/", None),
     "en-where-mileage-log-stored-uk": ("en", "/guides/where-is-my-mileage-log-stored/", None),
     "en-where-mileage-log-stored-us": ("en", "/guides/where-is-my-mileage-log-stored-us/", None),
     "en-where-logbook-stored-au": ("en", "/guides/where-is-my-logbook-stored-australia/", None),

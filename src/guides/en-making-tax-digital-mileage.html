@@ -1,0 +1,120 @@
+<!-- title: Making Tax Digital and mileage: guide for self-employed drivers -->
+<!-- description: From 6 April 2027 sole traders with income over £30,000 send HMRC quarterly updates. Where business miles go, the 55p flat rate, the dates and the records to keep. -->
+<!-- campaign: guide_making-tax-digital-mileage -->
+<!-- modified: 2026-12-11 -->
+<!-- publish: 2099-12-31 -->
+<!-- hold: Held, not scheduled: the section "How Körlogg helps" describes Making Tax Digital in the app (Report tab, Income and expenses, Export for your MTD software), which is in iPhone 3.8, in App Review since 2026-12-11. This page goes live the day Amir releases 3.8 (Amir 2026-12-11: "Yes, write them", held until the release). On that day: check the menu names on the page against the released app, set publish and modified to that day and the "Updated" and "Checked" lines too, add a link to this page in en-mileage-vs-actual-costs.html ("How Körlogg helps") and in en-hmrc-mileage-rates-2027-28.html (the self-employed example), run tools/build.py and tools/check.py, push. Listed in docs/CONTENT_QUEUE.md under 'Held for iPhone 3.8'. -->
+<h1>Making Tax Digital and your mileage</h1>
+<p class="lede">If you're self-employed and drive for your work, your business miles are one of the biggest figures in every Making Tax Digital update: 8,000 business miles at HMRC's 55p flat rate take £4,400 off your taxable profit. From 6 April 2027 Making Tax Digital for Income Tax applies to sole traders with income over £30,000, and from then on HMRC gets your totals four times a year. This guide shows when it starts for you, the dates of the quarterly updates, where the miles go, what a digital record has to hold and how a mileage log fits in.</p>
+<p class="checked">Updated 11 December 2026</p>
+
+<h2>When it starts for you</h2>
+<p>HMRC looks at your qualifying income on a Self Assessment tax return you have already sent. Its page <a href="https://www.gov.uk/guidance/find-out-if-and-when-you-need-to-use-making-tax-digital-for-income-tax">Find out if and when you need to use Making Tax Digital for Income Tax</a> gives three steps:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Qualifying income over</th><th>In the tax year</th><th>Making Tax Digital from</th></tr></thead>
+<tbody>
+<tr><td>£50,000</td><td>2024 to 2025</td><td>6 April 2026</td></tr>
+<tr><td><strong>£30,000</strong></td><td><strong>2025 to 2026</strong></td><td><strong>6 April 2027</strong></td></tr>
+<tr><td>£20,000</td><td>2026 to 2027</td><td>6 April 2028</td></tr>
+</tbody>
+</table></div>
+<p>Qualifying income is your total income from self-employment and property, before expenses. For a courier, a delivery or private-hire driver or a mobile tradesperson that means turnover: the fares, delivery fees and invoices, not the profit. Income from more than one self-employment or property is added together. Wages from a job under PAYE, dividends and pensions are not counted (<a href="https://www.gov.uk/guidance/work-out-your-qualifying-income-for-making-tax-digital-for-income-tax">Work out your qualifying income</a>).</p>
+<p>So the return for 2025 to 2026, due by 31 January 2027, is the one that decides whether you start on 6 April 2027.</p>
+
+<h2>What changes</h2>
+<p>Under Making Tax Digital for Income Tax you do three things, all in software:</p>
+<ul>
+<li><strong>Keep digital records</strong> of your business income and expenses.</li>
+<li><strong>Send a quarterly update</strong> with your totals, four times a year.</li>
+<li><strong>Send your tax return</strong> through Making Tax Digital software by 31 January after the end of the tax year.</li>
+</ul>
+<p>A quarterly update holds totals for each income and expense category. HMRC's guidance says it will not receive details of individual receipts or invoices, so no single trip is sent; the mileage log is the record behind your figure.</p>
+
+<h2>The quarterly dates</h2>
+<p>Each update counts from the start of the tax year, so the figures keep adding up. The standard periods and deadlines, from <a href="https://www.gov.uk/guidance/use-making-tax-digital-for-income-tax/send-quarterly-updates">Send quarterly updates</a>:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Update</th><th>Covers</th><th>Due by</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>6 April to 5 July</td><td>7 August</td></tr>
+<tr><td>2</td><td>6 April to 5 October</td><td>7 November</td></tr>
+<tr><td>3</td><td>6 April to 5 January</td><td>7 February</td></tr>
+<tr><td>4</td><td>6 April to 5 April</td><td>7 May</td></tr>
+</tbody>
+</table></div>
+<p>Software is set to these standard periods. Calendar periods, ending on 30 June, 30 September, 31 December and 31 March, can be chosen in your software before the first update of the year; the deadlines are the same.</p>
+<p>For the 2026 to 2027 tax year HMRC applies no penalty points for late quarterly updates. After that, each late update gives one point, and at 4 points there is a £200 penalty.</p>
+
+<h2>Where your mileage goes</h2>
+<p>Your car belongs in the category <strong>Car, van and travel expenses</strong>. With simplified expenses the figure is a flat rate per business mile instead of the actual costs of buying and running the vehicle, such as insurance, repairs, servicing and fuel (<a href="https://www.gov.uk/simpler-income-tax-simplified-expenses/vehicles">Simplified expenses: vehicles</a>):</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Cars and goods vehicles</th><th>2026 to 2027</th><th>From 6 April 2027</th></tr></thead>
+<tbody>
+<tr><td>First 10,000 business miles in the tax year</td><td>55p</td><td>55p</td></tr>
+<tr><td>Each mile after 10,000</td><td>25p</td><td>35p</td></tr>
+</tbody>
+</table></div>
+<p>The 35p was announced in Budget 2026; the table for the new year is in <a href="/guides/hmrc-mileage-rates-2027-28/">HMRC mileage rates 2027/28</a>. Motorcycles are 24p a mile. Parking and other travel, such as train journeys, are claimed on top of the flat rate. A black cab or a driving instructor's dual-control car is claimed at actual costs, and once you use the flat rate for a vehicle you keep to it for as long as that vehicle is in your business. The choice between the two methods is worked through in <a href="/guides/simplified-mileage-vs-actual-costs/">Mileage vs actual costs for the self-employed</a>.</p>
+
+<h3>A year in four updates</h3>
+<p>Sam is a self-employed courier and drives 3,000 business miles in each quarter of 2027 to 2028. Because every update counts from 6 April, the car figure grows through the year, and the last 2,000 miles are at 35p:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Update</th><th>Business miles since 6 April</th><th>Flat rate so far</th><th>Due by</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>3,000</td><td>£1,650</td><td>7 August 2027</td></tr>
+<tr><td>2</td><td>6,000</td><td>£3,300</td><td>7 November 2027</td></tr>
+<tr><td>3</td><td>9,000</td><td>£4,950</td><td>7 February 2028</td></tr>
+<tr><td>4</td><td>12,000</td><td>£6,200</td><td>7 May 2028</td></tr>
+</tbody>
+</table></div>
+<p>The year's figure is 10,000 × 55p + 2,000 × 35p = £6,200. Every business mile that is missing from the log is missing from that figure, four times a year.</p>
+
+<h2>What a digital record holds</h2>
+<p>HMRC's page <a href="https://www.gov.uk/guidance/use-making-tax-digital-for-income-tax/create-digital-records">Create digital records</a> asks for three things for each item of income or expense: the amount, the date and the category. The categories are the same as in Self Assessment. The records for a quarter are created before its update is sent, and as close to the date of the transaction as possible. The original documents, or copies of them, are kept as well.</p>
+<p>With turnover under £90,000 from your self-employment you can categorise in less detail: a sole trader then only records whether a transaction is income or an expense.</p>
+<p>For the car, the record behind the flat-rate figure is the mileage log: date, where from and to, the purpose and the miles of each business journey. What a good log contains is in <a href="/guides/hmrc-mileage-log/">What HMRC needs in a business mileage log</a>. Keep the records for at least 5 years after the 31 January deadline of the tax year.</p>
+
+<h2>More than one app</h2>
+<p>You don't need one program for everything. HMRC's page <a href="https://www.gov.uk/guidance/find-software-thats-compatible-with-making-tax-digital-for-income-tax">Choose the right software</a> says you can use more than one product, with one product for each submission. Software that connects to records kept in spreadsheets or other tools and sends them to HMRC is often called bridging software.</p>
+<p>The products must be digitally linked: figures move between them as data and are not typed in again or copied and pasted. HMRC's list of digital links includes CSV importing and exporting, downloading and uploading files, and emailing a spreadsheet so that it can be imported into another product. A mileage app that exports its totals as a file therefore fits beside the software, or the accountant, that sends your update.</p>
+
+<h2>How Körlogg helps</h2>
+<p>The <a href="/">Körlogg mileage log</a> records your trips in miles as you drive; you mark each one business or private and add its purpose. On iPhone, with Körlogg Pro and a UK car, the Report tab has <strong>Making Tax Digital</strong>:</p>
+<ul>
+<li><strong>The car line fills itself in.</strong> Your business miles are counted from your trips at HMRC's flat rate for the tax year, 55p and 25p now and 35p above 10,000 miles from 6 April 2027, with parking and tolls on business trips added.</li>
+<li><strong>Income and expenses in HMRC's categories.</strong> Add your payouts and business costs as they come in, with a photo of the receipt if you like: turnover, phone and office costs, other business expenses and the rest of HMRC's self-employment categories.</li>
+<li><strong>The running quarter and its date.</strong> You see the totals since 6 April, the profit so far and the day the next update is due.</li>
+<li><strong>Export for your MTD software.</strong> One tap gives a CSV file with the quarter's cumulative totals in HMRC's categories and every entry behind them, ready for your bridging software or your accountant to send.</li>
+</ul>
+<p><a href="{{store}}">Körlogg on the App Store</a></p>
+
+<section class="guide-faq">
+<h2>Frequently asked questions</h2>
+<h3>Does HMRC see every trip?</h3>
+<p>No. A quarterly update holds totals for each income and expense category. Your mileage log stays with you as the record behind the car figure.</p>
+<h3>My income is under £30,000. Does Making Tax Digital apply to me?</h3>
+<p>From 6 April 2028 it applies with qualifying income over £20,000 in the 2026 to 2027 tax year. Qualifying income is turnover from self-employment and property, before expenses.</p>
+<h3>I also have a job. Does my salary count towards the £30,000?</h3>
+<p>No. Income from employment under PAYE is not qualifying income, and neither are dividends or pensions. Only self-employment and property income are added up.</p>
+<h3>Does the 10,000-mile threshold start again each quarter?</h3>
+<p>No. It runs with the tax year, from 6 April to 5 April, and the quarterly updates are cumulative, so the lower rate begins with mile 10,001 of the year.</p>
+<h3>Can I add fuel on top of the flat rate?</h3>
+<p>No. The flat rate is used instead of fuel, insurance, repairs and servicing. Parking and other travel, such as train journeys, are claimed on top.</p>
+<h3>What happens if a quarterly update is late?</h3>
+<p>For the 2026 to 2027 tax year there are no penalty points for late quarterly updates. After that a late update gives one point, and 4 points give a £200 penalty.</p>
+</section>
+
+<section class="sources">
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.gov.uk/guidance/find-out-if-and-when-you-need-to-use-making-tax-digital-for-income-tax">Find out if and when you need to use Making Tax Digital for Income Tax – GOV.UK</a></li>
+<li><a href="https://www.gov.uk/guidance/work-out-your-qualifying-income-for-making-tax-digital-for-income-tax">Work out your qualifying income for Making Tax Digital for Income Tax – GOV.UK</a></li>
+<li><a href="https://www.gov.uk/guidance/use-making-tax-digital-for-income-tax/send-quarterly-updates">Use Making Tax Digital for Income Tax: send quarterly updates – GOV.UK</a></li>
+<li><a href="https://www.gov.uk/guidance/use-making-tax-digital-for-income-tax/create-digital-records">Use Making Tax Digital for Income Tax: create digital records – GOV.UK</a></li>
+<li><a href="https://www.gov.uk/guidance/use-making-tax-digital-for-income-tax/submit-your-tax-return">Use Making Tax Digital for Income Tax: submit your tax return – GOV.UK</a></li>
+<li><a href="https://www.gov.uk/guidance/find-software-thats-compatible-with-making-tax-digital-for-income-tax">Choose the right software for Making Tax Digital for Income Tax – GOV.UK</a></li>
+<li><a href="https://www.gov.uk/simpler-income-tax-simplified-expenses/vehicles">Simplified expenses if you're self-employed: vehicles – GOV.UK</a></li>
+<li><a href="https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/budget-2026-overview-of-tax-legislation-and-rates-ootlar">Budget 2026: Overview of Tax Legislation and Rates, paragraphs 1.42 and 2.7 – GOV.UK</a></li>
+<li><a href="https://www.gov.uk/self-employed-records/how-long-to-keep-your-records">Business records if you're self-employed: how long to keep your records – GOV.UK</a></li>
+</ul>
+<p class="checked">Checked against the sources on 11 December 2026.</p>
+</section>

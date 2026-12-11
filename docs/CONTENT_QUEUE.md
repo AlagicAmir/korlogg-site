@@ -111,6 +111,19 @@ E-car Sachbezug BGBl. II 272/2026), DE 2027 (rates in EStG/BRKG, JStG 2026 silen
 Research notes with every URL: Claude Code session of 2026-11-03 (three sub-agent reports),
 summarised in the pages' source lists.
 
+## Held for iPhone 3.8 (written 2026-12-11)
+
+| Country | Page | File | Goes live |
+|---|---|---|---|
+| UK (en) | /guides/making-tax-digital-mileage/ | en-making-tax-digital-mileage.html | the day Amir releases iPhone 3.8 (in App Review since 2026-12-11), which has Making Tax Digital on the Report tab |
+
+Making Tax Digital for the self-employed who drive: thresholds and dates, the quarterly updates, where the miles go
+(55p / 25p, 35p from 6 April 2027), what a digital record holds, more than one product and digital links, and what
+Körlogg does (iPhone, Pro, UK car). GOV.UK pages read on 2026-12-11. Held with `publish: 2099-12-31` and a
+`<!-- hold: … -->` comment. On the day: check the menu names against the released app, set `publish`, `modified` and
+the two date lines, link to it from en-mileage-vs-actual-costs.html and en-hmrc-mileage-rates-2027-28.html, build,
+check, push. Never "HMRC recognised" or "MTD compatible" on this page: Körlogg is not on HMRC's software list.
+
 ## Held for the backup file (written 2026-12-06)
 
 "Where is my log stored, and how do I keep it for N years?" (Amir 2026-12-06: someone may not download the app because
