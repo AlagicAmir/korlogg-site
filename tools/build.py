@@ -508,6 +508,33 @@ def save_block(lang):
             f'{card(ICON_CLOCK, s["time"])}{card(ICON_COIN, s["money"])}</ul>'
             f'<p class="src">{esc(SOURCE_WORD[lang])}: {src}</p></div>')
 
+def erechnung_section():
+    """/de/ only: Amir's invoice app, for the self-employed who drive to their customers. Facts as on e-rechnung-mobil.de."""
+    points = "".join(f"<li>{t}</li>" for t in [
+        "ZUGFeRD und XRechnung nach EN&nbsp;16931, direkt am Handy geschrieben",
+        "Die App zeigt, welche Pflichtangabe noch fehlt, und rechnet Summen und Umsatzsteuer",
+        "Erhaltene <span class='nb'>E-Rechnungen</span> öffnen und prüfen, ohne Grenze",
+        "Kein Konto, Ihre Daten bleiben auf Ihrem Gerät"])
+    base = "/assets/erechnung/phone"
+    return f"""<section class="section" id="e-rechnung">
+<div class="wrap split">
+<div>
+<p class="badge">Vom selben Entwickler</p>
+<h2>Die Fahrt ist erfasst. Jetzt die Rechnung.</h2>
+<p>Sie fahren zum Kunden und schreiben Ihre Rechnungen selbst? Mit unserer App <span class="nb">E-Rechnung</span> ist die Rechnung fertig, bevor Sie wieder losfahren – im Format für die <span class="nb">E-Rechnungspflicht</span> in Deutschland.</p>
+<ul class="ticks">{points}</ul>
+<p class="sister-link"><img src="/assets/erechnung/icon-192.png" width="52" height="52" alt="" loading="lazy"><span><a class="more" href="{esc(C.ERECHNUNG)}">Zur App <span class="nb">E-Rechnung</span> →</a><br><span class="muted">Für iPhone, iPad und Android. Die erste Rechnung ist kostenlos.</span></span></p>
+</div>
+<div class="split-shot"><img src="{base}-720.webp" srcset="{base}-360.webp 360w, {base}-720.webp 720w" sizes="(min-width: 900px) 280px, 62vw" width="720" height="1564" loading="lazy" alt="App E-Rechnung: Übersicht mit offenen Rechnungen und den Tasten Neue Rechnung und E-Rechnung prüfen"></div>
+</div>
+</section>"""
+
+def erechnung_card():
+    """Below a German guide whose head has `<!-- sister: erechnung -->`."""
+    return (f'<aside class="card guide-cta sister-card"><img src="/assets/erechnung/icon-192.png" width="56" height="56" alt="" loading="lazy">'
+            f'<div><p><strong>Auch die Rechnung am Handy schreiben?</strong> Unsere App <span class="nb">E-Rechnung</span> erstellt und prüft ZUGFeRD und XRechnung, '
+            f'für die <span class="nb">E-Rechnungspflicht</span> in Deutschland.</p><a class="more" href="{esc(C.ERECHNUNG)}">Zur App <span class="nb">E-Rechnung</span> →</a></div></aside>')
+
 def build_home(lang):
     h, ui, tx = HOME[lang], UI[lang], TAX[lang]
     full = lang in ("en", "sv", "de")
@@ -654,7 +681,7 @@ def build_home(lang):
 <p class="hero-note">{esc(ui["platform"])}</p>
 </div>
 </section>"""
-    body = hero + probsec + whosec + money + features + report + reviews_block(lang) + mid + shots + beacon + privacy + pro + helpsec + cta
+    body = hero + probsec + whosec + money + features + report + reviews_block(lang) + mid + shots + beacon + privacy + pro + helpsec + (erechnung_section() if lang == "de" else "") + cta
     add(lang, "home", P(lang, "home"), h["title"], h["desc"], body, jsonld=[site_jsonld(), app_jsonld(lang), home_faq_jsonld(lang)], main_class="home")
     base = f"/assets/hero/{lang}"
     PAGES[-1]["head"] = (f'<link rel="preload" as="image" href="{base}-360.webp" imagesrcset="{base}-360.webp 360w, {base}-720.webp 720w" '
@@ -1194,6 +1221,8 @@ def build_guides():
         cta = (f'<aside class="card guide-cta"><img src="/assets/logo-96.webp" width="56" height="56" alt="" loading="lazy">'
                f'<div><p><strong>Körlogg</strong> – {esc(HOME[lang]["h1"])}.</p><span class="badges">{store_button(lang, " small", position="middle", campaign=campaign, store_page=store_page)}'
                f'{play_button(lang, " small", position="middle", campaign=campaign)}</span></div>{qr_block(lang)}</aside>')
+        if meta.get("sister") == "erechnung":
+            cta += erechnung_card()
         in_lang = meta.get("html_lang") or LANGS[lang]["html"]
         article = {"@context": "https://schema.org", "@type": "Article", "headline": re.sub("<[^>]+>", "", h1),
                    "description": meta["description"], "inLanguage": in_lang, "dateModified": meta.get("modified", "2026-10-10"),

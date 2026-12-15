@@ -83,3 +83,7 @@ PROFILES = {
            _YT + "UCC-WQQvfL8sBVLLVF5QDkZg", _FB + "61596872743532",      # Canada
            _YT + "UCKr_vVxHrWrVmSVKeCyB7mw", _FB + "61596941680558"],     # UK
 }
+
+# Amir's invoice app for Germany, shown on /de/ and in the German guides with `<!-- sister: erechnung -->`.
+# Name the Mac there only once the Mac app is public in the Mac App Store.
+ERECHNUNG = "https://e-rechnung-mobil.de/?utm_source=korlogg.com&utm_medium=web"

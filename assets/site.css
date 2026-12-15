@@ -269,3 +269,10 @@ html.android main .store-badge.ios,html.ios main .store-badge.play{display:none}
 .hero-links a{color:#fff;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.45)}
 .hero-links a:hover{border-bottom-color:#fff}
 .calc-cta{margin:16px 0 0}
+/* E-Rechnung, the same developer's invoice app: /de/ and some German guides */
+.sister-link{display:flex;align-items:center;gap:14px;margin:24px 0 0;line-height:1.45}
+.sister-link img,.sister-card img{flex:none;border-radius:12px}
+.sister-link .muted{font-size:14px}
+.sister-card{margin-top:18px}
+.nb{white-space:nowrap}
+#e-rechnung .split-shot img{border-radius:32px;box-shadow:0 0 0 7px #10141c,0 0 0 8.5px #3a404c,0 24px 50px rgba(16,40,80,.22)}
