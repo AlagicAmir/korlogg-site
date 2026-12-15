@@ -101,7 +101,7 @@ Each file starts with a `<!-- hold: … -->` comment that says what to fill in. 
 | NO | /no/guider/kjoregodtgjorelse-2027/ | no-kjoregodtgjorelse-2027.html | Skattedirektoratet, "Forskrift om satser mv. … for 2027" § 4 on lovdata.no; statens sats from the særavtale 2026–2027 (5,30 kr) | early–mid Nov 2026 | 2026 forskrift kunngjort 7 Nov 2025 (FOR-2025-11-07-2216) |
 | DK | /da/guides/korselsgodtgorelse-2027/ | da-korselsgodtgorelse-2027.html | Skatterådet, "Bekendtgørelse om Skatterådets satser for 2027" on retsinformation.dk; sktst.dk news the same day | ~19–20 Nov 2026 | 2026: BEK 1333 of 20 Nov 2025; 2025: BEK 1189 of 19 Nov 2024 |
 | SE | /se/guider/milersattning-2027/ | sv-milersattning-2027.html | Rate is statutory (12 kap. 5 § IL); Skatteverket's "Belopp och procent – inkomstår 2027" page/PDF is the announcement | mid-Dec 2026 | 2026 PDF dated 16 Dec 2025; transitional budget 2027, no change proposed |
-| NL | /nl/gidsen/kilometervergoeding-2027/ | nl-kilometervergoeding-2027.html | Eerste Kamer vote on Belastingplan 2027 (37 022): € 0,25 structural; TK vote planned 12 Nov | ~15–16 Dec 2026 | 2025 pattern: TK 27 Nov, EK 16 Dec, Stb. 23 Dec |
+| NL | /nl/gidsen/kilometervergoeding-2027/ | nl-kilometervergoeding-2027.html | Eerste Kamer vote on Belastingplan 2027 (37 022): € 0,25 structural; TK vote planned 12 Nov | **live 2026-12-15** | 2025 pattern: TK 27 Nov, EK 16 Dec, Stb. 23 Dec |
 | US | /guides/irs-mileage-rate-2027/ | en-irs-mileage-rate-2027.html | IRS newsroom release + Notice 2027-xx; irs.gov/tax-professionals/standard-mileage-rates | 14–31 Dec 2026 | 2024: 14 Dec 2023; 2025: 19 Dec 2024; 2026: 29 Dec 2025 |
 
 Already official, so queued with real figures (table above): UK 2027/28 (Budget 2026, 28 Oct:
@@ -221,7 +221,7 @@ the early page with the year in the title. Clicks are few until January (2 from 
 |---|---|---|
 | NO | no-kjoregodtgjorelse-2027.html | filled, publish 2026-12-01: Satsforskriften 2027 (FOR-2026-11-18-2405), 3,50 kr; statens sats 5,30 from the særavtale to 31 Dec 2027. Watch lovdata.no/register/sphpm in mid-December for a new sats; Skatteetaten's own table still ends at 2026 |
 | SE | sv-milersattning-2027.html | filled, publish 2026-12-01, on the law (12 kap. 5 § IL; prop. 2026/27:1 does not touch it). Add Skatteverket's "Belopp och procent 2027" link the day it appears |
-| NL | nl-kilometervergoeding-2027.html | still held: Tweede Kamer 76–74 on 12 Nov, Eerste Kamer votes 15 Dec |
+| NL | nl-kilometervergoeding-2027.html | **live 2026-12-15**: Tweede Kamer 76–74 on 12 Nov, Eerste Kamer adopted it on 15 Dec; € 0,25 unchanged. Linked from the 2026, zzp and bijtelling guides, which were updated the same day. Staatsblad number not out yet and not named on the page |
 | US | en-irs-mileage-rate-2027.html | still held: IRS release 14–31 Dec |
 | CH | de-kilometerentschaedigung-2027-schweiz.html | new, publish 2026-12-04: 75 Rappen unchanged (EFD 22 Sep 2026, SSK Muster-Spesenreglement per 1.1.2027); links the Swiss product page |
 | PL | pl-kilometrowka-2027.html | new, publish 2026-12-04: 1,15 / 0,89 / 0,69 / 0,42 zł unchanged (Dz.U. 2023 poz. 5) |
