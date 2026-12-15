@@ -36,6 +36,7 @@ Key facts:
 - [Cents per kilometre or logbook method: which gives the larger claim?](https://korlogg.com/guides/cents-per-kilometre-or-logbook-method/): The two ATO methods for car expenses compared for 2026–27: 91 cents up to 5,000 km against your real costs times your work-use percentage, with worked examples.
 - [Commuting vs business mileage: HMRC's rules explained](https://korlogg.com/guides/commuting-vs-business-mileage/): Ordinary commuting is private for HMRC; trips to a temporary workplace can be business. The 24-month and 40% rules, with HMRC's own examples.
 - [Forgot to track your mileage? How to rebuild a mileage log (2026)](https://korlogg.com/guides/forgot-to-track-mileage/): No mileage log for the year? You can't estimate, but you can rebuild the log trip by trip from your calendar, invoices, tolls and service records. Step by step.
+- [HMRC Mileage Calculator 2026/27 (55p & 25p Rate) | Körlogg](https://korlogg.com/guides/hmrc-mileage-calculator/): Calculate your 2026/27 UK HMRC mileage allowance at 55p/mile (first 10,000 miles) and 25p/mile thereafter, plus Mileage Allowance Relief.
 - [HMRC mileage log template: columns and example (UK)](https://korlogg.com/guides/hmrc-mileage-log-template/): A practical mileage log template for UK drivers: the columns to keep, a filled-in example, paper vs spreadsheet vs app, and how long to keep it.
 - [HMRC mileage log: what you need to record (2026)](https://korlogg.com/guides/hmrc-mileage-log/): What an HMRC mileage log needs for each business journey – date, start and end postcodes, reason and miles – plus the 55p and 25p rates from 6 April 2026.
 - [HMRC approved mileage rates 2026/27: 55p and 25p explained](https://korlogg.com/guides/hmrc-mileage-rates-2026-27/): From 6 April 2026 HMRC's approved rate for cars is 55p a mile for the first 10,000 business miles, then 25p. Worked examples and Mileage Allowance Relief.
@@ -80,6 +81,7 @@ Key facts:
 - [Starta körjournalen automatiskt med CarPlay eller Bluetooth](https://korlogg.com/se/guider/starta-resan-med-carplay-eller-bluetooth/): Körlogg börjar logga när din iPhone ansluter till CarPlay eller bilens Bluetooth. Du ställer in det en gång i Apples app Genvägar – med bilen du redan har.
 - [Körjournal – vad kräver Skatteverket? (2026)](https://korlogg.com/se/guider/vad-ska-en-korjournal-innehalla/): Vad Skatteverket kräver av en körjournal 2026: datum, mätarställning, start och mål, ärende och besökt företag. När du behöver den, milersättning 25 kr/mil och källor.
 - [Vilken iBeacon ska jag köpa till Körlogg? – guide](https://korlogg.com/se/guider/vilken-ibeacon/): Alla vanliga iBeacon-beacons fungerar med Körlogg. Vad du ska titta efter, vilka märken som hittas automatiskt, varför AirTag inte fungerar och vad det kostar.
+- [Milersättning Kalkylator 2026 — Räkna ut avdrag | Körlogg](https://korlogg.com/se/milersattning-kalkylator/): Räkna ut skattefri milersättning 2026 enligt Skatteverket: 25 kr/mil för egen bil, 12 kr/mil för förmånsbil och 9,50 kr/mil för förmånsbil med el.
 
 ## Deutsch
 
@@ -153,6 +155,7 @@ Key facts:
 - [Rittenregistratie bijhouden: zo doe je het in de praktijk](https://korlogg.com/nl/gidsen/rittenregistratie-bijhouden/): Een rittenregistratie bijhouden zonder gedoe: een vaste routine, papier, Excel of app, omrijkilometers, de kilometerstand, vergeten ritten en hoe lang je alles bewaart.
 - [Rittenregistratie: wat moet erin? De eisen van de Belastingdienst](https://korlogg.com/nl/gidsen/rittenregistratie-wat-moet-erin/): Welke gegevens de Belastingdienst per auto en per rit vraagt in een rittenregistratie: datum, kilometerstanden, adressen, route, zakelijk of privé en omrijkilometers.
 - [Zakelijke kilometers als zzp'er: € 0,25 per km aftrekken in 2026](https://korlogg.com/nl/gidsen/zakelijke-kilometers-zzp/): Zzp'er met een privéauto? In 2026 trek je € 0,25 per km af voor zakelijke ritten. Wat telt als zakelijk, auto privé of op de zaak, en wat je bijhoudt.
+- [Kilometervergoeding Calculator 2026 (€0,25/km) | Körlogg](https://korlogg.com/nl/kilometervergoeding-calculator/): Bereken direct je belastingvrije kilometervergoeding in 2026 (€0,25 per km volgens de Belastingdienst) voor werknemers en zzp'ers.
 
 ## Suomi
 

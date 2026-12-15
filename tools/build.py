@@ -49,6 +49,9 @@ def P(lang, page):
     return pre if page == "home" else f"{pre}{page}/"
 
 GUIDES = {   # file stem -> (lang, path, cluster)
+    "en-hmrc-mileage-calculator": ("en", "/guides/hmrc-mileage-calculator/", None),
+    "sv-milersattning-kalkylator": ("sv", "/se/milersattning-kalkylator/", None),
+    "nl-kilometervergoeding-calculator": ("nl", "/nl/kilometervergoeding-calculator/", None),
     "en-which-ibeacon": ("en", "/guides/which-ibeacon/", "guide-beacon"),
     "sv-vilken-ibeacon": ("sv", "/se/guider/vilken-ibeacon/", "guide-beacon"),
     "de-welcher-ibeacon": ("de", "/de/ratgeber/welcher-ibeacon/", "guide-beacon"),

@@ -1,0 +1,184 @@
+<!-- title: HMRC Mileage Calculator 2026/27 (55p & 25p Rate) | Körlogg -->
+<!-- description: Calculate your 2026/27 UK HMRC mileage allowance at 55p/mile (first 10,000 miles) and 25p/mile thereafter, plus Mileage Allowance Relief. -->
+<!-- campaign: guide_hmrc-mileage-calculator -->
+<!-- html_lang: en-GB -->
+<!-- webapp_currency: GBP -->
+<!-- modified: 2026-12-08 -->
+<h1>UK HMRC Mileage Calculator (2026/27 Tax Year)</h1>
+<p class="lede">Work out your approved mileage allowance for the 2026/27 UK tax year (from 6 April 2026), when the HMRC rate for cars and vans rises to 55p per business mile for the first 10,000 miles and 25p thereafter. Enter an optional employer rate to see your Mileage Allowance Relief (MAR) difference. Everything runs locally in your browser.</p>
+
+<style>
+.calc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:22px;margin:1.2em 0}
+.calc fieldset{border:0;padding:0;margin:0 0 16px}
+.calc legend{font-weight:700;margin-bottom:8px;font-size:15px}
+.calc .row{display:flex;gap:12px;flex-wrap:wrap}
+.calc label{flex:1 1 200px;display:flex;flex-direction:column;font-size:15px;color:var(--muted);gap:5px}
+.calc input[type="text"],.calc select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+.calc input:focus-visible,.calc select:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.calc-out{border-top:1px solid var(--line);margin-top:8px;padding-top:14px}
+.calc-out table{margin:0;display:table;width:100%;background:transparent}
+.calc-out td{padding:8px 4px}
+.calc-out td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.calc-total td{font-weight:800;font-size:1.15em;color:var(--ink)}
+.calc-mar td{color:var(--accent);font-weight:700}
+.calc-warn td{color:#b45309;font-weight:650}
+@media (prefers-color-scheme:dark){.calc-warn td{color:#fbbf24}}
+.calc-formula{font-size:14px;color:var(--muted);margin:10px 0 0;font-variant-numeric:tabular-nums}
+.calc-note{font-size:13.5px;color:var(--muted);margin:8px 0 0}
+.calc-hidden{display:none}
+</style>
+
+<form class="calc" id="uk-calc" onsubmit="return false" aria-label="HMRC mileage calculator 2026/27">
+<fieldset>
+<div class="row">
+<label>Annual business miles driven<input type="text" inputmode="decimal" min="0" step="any" name="miles" value="12000" placeholder="0"></label>
+<label>Vehicle type (2026/27 HMRC rates)
+<select name="vehicle">
+<option value="car">Car or Van (55p first 10,000 mi, then 25p)</option>
+<option value="motorcycle">Motorcycle (24p/mile flat)</option>
+<option value="bicycle">Bicycle (20p/mile flat)</option>
+</select>
+</label>
+</div>
+</fieldset>
+<fieldset>
+<div class="row">
+<label>Employer reimbursement rate in p/mile (optional, for employees)<input type="text" inputmode="decimal" min="0" step="any" name="emprate" placeholder="Leave blank if self-employed or not reimbursed"></label>
+</div>
+</fieldset>
+<div class="calc-out" aria-live="polite">
+<table>
+<tr id="uk-row-t1"><td>Tier 1: first 10,000 miles at 55p/mile</td><td id="uk-o-t1">–</td></tr>
+<tr id="uk-row-t2"><td>Tier 2: miles over 10,000 at 25p/mile</td><td id="uk-o-t2">–</td></tr>
+<tr id="uk-row-flat" class="calc-hidden"><td id="uk-o-flat-label">Flat HMRC rate</td><td id="uk-o-flat">–</td></tr>
+<tr class="calc-total"><td>Total 2026/27 HMRC allowance</td><td id="uk-o-total">–</td></tr>
+<tr id="uk-row-emp" class="calc-hidden"><td>Paid by employer</td><td id="uk-o-emp">–</td></tr>
+<tr id="uk-row-mar" class="calc-mar calc-hidden"><td>Mileage Allowance Relief (MAR) difference</td><td id="uk-o-mar">–</td></tr>
+<tr id="uk-row-excess" class="calc-warn calc-hidden"><td>Taxable excess paid above HMRC rate</td><td id="uk-o-excess">–</td></tr>
+</table>
+<p class="calc-formula" id="uk-o-formula"></p>
+<p class="calc-note" id="uk-o-note">Applies to business miles driven from 6 April 2026 to 5 April 2027 (own vehicle). MAR is the unused allowance you can claim tax relief on—actual tax saved depends on your tax band (e.g. 20% or 40%).</p>
+</div>
+</form>
+<noscript><p>This calculator needs JavaScript. By hand for 2026/27 cars and vans: first 10,000 business miles × 55p plus any business miles over 10,000 × 25p. Motorcycles are 24p/mile flat and bicycles 20p/mile flat.</p></noscript>
+<script>
+(function () {
+  var f = document.getElementById("uk-calc");
+  var gbp = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP" });
+  var num = new Intl.NumberFormat("en-GB", { maximumFractionDigits: 2 });
+  var CAP = 10000;
+
+  function parseVal(name) {
+    var raw = String(f.elements[name].value || "").replace(/[\s\u00a0,]/g, "");   // UK: "12,000" = twelve thousand
+    if (raw === "") return null;
+    var v = parseFloat(raw);
+    return isFinite(v) && v >= 0 ? v : 0;
+  }
+  function show(id, text) { document.getElementById(id).textContent = text; }
+
+  function update() {
+    var miles = parseVal("miles") || 0;
+    var veh = f.elements.vehicle.value;
+    var empPence = parseVal("emprate");
+
+    var t1Row = document.getElementById("uk-row-t1");
+    var t2Row = document.getElementById("uk-row-t2");
+    var flatRow = document.getElementById("uk-row-flat");
+    var total = 0;
+    var formula = "";
+
+    if (veh === "car") {
+      var m1 = Math.min(miles, CAP);
+      var m2 = Math.max(0, miles - CAP);
+      var v1 = m1 * 0.55;
+      var v2 = m2 * 0.25;
+      total = v1 + v2;
+      t1Row.classList.remove("calc-hidden");
+      t2Row.classList.remove("calc-hidden");
+      flatRow.classList.add("calc-hidden");
+      show("uk-o-t1", gbp.format(v1));
+      show("uk-o-t2", gbp.format(v2));
+      formula = "Formula: " + num.format(m1) + " mi × 55p" + (m2 > 0 ? " + " + num.format(m2) + " mi × 25p" : "") + " = " + gbp.format(total);
+    } else {
+      var rateP = veh === "motorcycle" ? 24 : 20;
+      total = miles * (rateP / 100);
+      t1Row.classList.add("calc-hidden");
+      t2Row.classList.add("calc-hidden");
+      flatRow.classList.remove("calc-hidden");
+      show("uk-o-flat-label", (veh === "motorcycle" ? "Motorcycle" : "Bicycle") + " at " + rateP + "p/mile");
+      show("uk-o-flat", gbp.format(total));
+      formula = "Formula: " + num.format(miles) + " mi × " + rateP + "p = " + gbp.format(total);
+    }
+
+    show("uk-o-total", gbp.format(total));
+
+    var empRow = document.getElementById("uk-row-emp");
+    var marRow = document.getElementById("uk-row-mar");
+    var excRow = document.getElementById("uk-row-excess");
+
+    if (empPence !== null) {
+      var empPaid = miles * (empPence / 100);
+      empRow.classList.remove("calc-hidden");
+      show("uk-o-emp", gbp.format(empPaid));
+      var diff = total - empPaid;
+      if (diff > 0.004) {
+        marRow.classList.remove("calc-hidden");
+        excRow.classList.add("calc-hidden");
+        show("uk-o-mar", gbp.format(diff));
+        formula += " · MAR difference: " + gbp.format(diff) + " (" + gbp.format(diff * 0.2) + " tax saved at 20%, " + gbp.format(diff * 0.4) + " at 40%)";
+      } else if (diff < -0.004) {
+        marRow.classList.add("calc-hidden");
+        excRow.classList.remove("calc-hidden");
+        show("uk-o-excess", gbp.format(-diff));
+      } else {
+        marRow.classList.add("calc-hidden");
+        excRow.classList.add("calc-hidden");
+      }
+    } else {
+      empRow.classList.add("calc-hidden");
+      marRow.classList.add("calc-hidden");
+      excRow.classList.add("calc-hidden");
+    }
+
+    show("uk-o-formula", formula);
+  }
+
+  f.addEventListener("input", update);
+  f.addEventListener("change", update);
+  update();
+})();
+</script>
+
+<h2>2026/27 HMRC Approved Mileage Allowance Payment (AMAP) rates</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Vehicle</th><th>First 10,000 business miles</th><th>Over 10,000 business miles</th></tr></thead>
+<tbody>
+<tr><td>Cars and vans (from 6 April 2026)</td><td>55p/mile</td><td>25p/mile</td></tr>
+<tr><td>Motorcycles</td><td>24p/mile</td><td>24p/mile</td></tr>
+<tr><td>Bicycles</td><td>20p/mile</td><td>20p/mile</td></tr>
+</tbody>
+</table></div>
+<p>The 10,000-mile threshold resets each UK tax year on <strong>6 April</strong> and applies across all your own cars combined. Read the full breakdown in <a href="/guides/hmrc-mileage-rates-2026-27/">HMRC approved mileage rates 2026/27</a> and see what records to keep in <a href="/guides/hmrc-mileage-log/">HMRC mileage log requirements</a>.</p>
+
+<section class="guide-faq">
+<h2>Frequently asked questions</h2>
+<h3>When does the 55p HMRC car rate start?</h3>
+<p>The increased 55p rate for the first 10,000 business miles applies from the start of the 2026/27 tax year on 6 April 2026. Business miles driven on or before 5 April 2026 remain at the 2025/26 rate of 45p/mile.</p>
+<h3>How does Mileage Allowance Relief (MAR) work if my employer pays less?</h3>
+<p>If your employer pays less than the approved HMRC rate (for example 40p/mile instead of 55p/mile), you can claim tax relief on the difference. You receive tax relief at your marginal Income Tax rate (20% basic rate or 40% higher rate) rather than the full difference in cash.</p>
+<h3>Can self-employed sole traders use the 55p and 25p rates?</h3>
+<p>Yes. Sole traders and partnerships can use HMRC simplified expenses for vehicles at the same 55p/mile (first 10,000 business miles) and 25p/mile thereafter, instead of tracking actual fuel, insurance, and repair bills.</p>
+</section>
+
+<h2>Track every UK business mile automatically</h2>
+<p><a href="/">Körlogg</a> logs your journeys automatically in miles with GPS and applies HMRC's 2026/27 rates (55p for the first 10,000 business miles from 6 April 2026, then 25p), splitting trips cleanly when you cross the threshold. Swipe business or private and export PDF or Excel mileage logs with dates, addresses, and purposes—with no account and all trips stored on your phone. <a href="/">Explore Körlogg</a> · <a href="/guides/hmrc-mileage-log/">HMRC mileage log guide</a> · <a href="{{store}}">Download on the App Store</a>{{play}} · <a href="{{playurl}}">Get it on Google Play</a>{{/play}}</p>
+
+<section class="sources">
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.gov.uk/government/publications/rates-and-allowances-travel-mileage-and-fuel-allowances/travel-mileage-and-fuel-rates-and-allowances">GOV.UK – Travel: mileage and fuel rates and allowances</a></li>
+<li><a href="https://www.gov.uk/tax-relief-for-employees/vehicles-you-use-for-work">GOV.UK – Claim tax relief for your job expenses: vehicles you use for work</a></li>
+<li><a href="https://www.gov.uk/simpler-income-tax-simplified-expenses/vehicles">GOV.UK – Simplified expenses if you're self-employed: vehicles</a></li>
+</ul>
+<p class="checked">Checked against GOV.UK sources on 8 December 2026.</p>
+</section>

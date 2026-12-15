@@ -611,7 +611,8 @@ TAX = {
                    stats=[("25 kr", "per mil i egen bil"), ("12 kr", "per mil i förmånsbil"), ("9,50 kr", "per mil i förmånsbil som är elbil")],
                    example="Exempel: 300 mil i tjänsten med egen bil = 7 500 kr i skattefri milersättning.",
                    note="Officiella belopp – inte priset för Körlogg. För förmånsbil gäller beloppen bara om du själv betalar allt drivmedel. Kontrollerat den 10 oktober 2026.",
-                   sources=[SRC_SE])),
+                   sources=[SRC_SE],
+                   calc_cta=("Räkna ut din milersättning i vår kalkylator för 2026", "/se/milersattning-kalkylator/"))),
     "de": dict(
         h1="Ihr Fahrtenbuch fürs Finanzamt – automatisch geführt.",
         lede="Firmenwagen, 1-%-Regel, Kilometerpauschale: Körlogg erfasst jede Fahrt mit allen Pflichtangaben.",
@@ -667,7 +668,8 @@ TAX = {
                    stats=[("€ 0,25", "per km onbelast (was € 0,23)")],
                    example="Voorbeeld: 6.000 zakelijke kilometers = € 1.500 onbelast.",
                    note="Officieel bedrag, met terugwerkende kracht vanaf 1 januari 2026 – geen prijs van Körlogg. Gecontroleerd op 10 oktober 2026.",
-                   sources=[SRC_NL])),
+                   sources=[SRC_NL],
+                   calc_cta=("Bereken direct je kilometervergoeding met de 2026-calculator", "/nl/kilometervergoeding-calculator/"))),
     "fi": dict(
         h1="Ajopäiväkirja verotusta varten – automaattisesti.",
         lede="Kilometrikorvaus, työsuhdeauto ja Verohallinnon edellyttämät tiedot – Körlogg kirjaa jokaisen ajon itse.",
