@@ -12,7 +12,7 @@ How it works:
 
 Key facts:
 - Platforms: iPhone and iPad (App Store) and Android (Google Play).
-- Country rules and mileage rates built in for the United Kingdom, the United States, Australia, Sweden, Denmark, Norway, Finland, Germany, Austria, Switzerland, the Netherlands, Poland and Hungary.
+- Country rules and mileage rates built in for the United Kingdom, the United States, Australia, Sweden, Denmark, Norway, Finland, Germany, Austria, Switzerland, the Netherlands, Poland, Hungary and Canada.
 - App languages: Swedish, English, Danish, Norwegian, German, Dutch, Finnish, Polish and Hungarian (iPhone; the Android app has no Hungarian yet).
 - Privacy: no account and no Körlogg server. Trips stay on the phone, or in the user's own iCloud if they turn on sync. No ads.
 - Free download with unlimited automatic logging. Körlogg Pro (subscription or one-time purchase) adds PDF and Excel export, several cars and drivers, the mileage allowance and odometer check, preset routes, iCloud sync and Bluetooth beacon logging.

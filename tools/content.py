@@ -278,9 +278,9 @@ UI = {
 }
 
 COUNTRY_LIST = {
-    "en": "the United Kingdom, the United States, Australia, Sweden, Denmark, Norway, Finland, Germany, Austria, Switzerland, the Netherlands, Poland and Hungary",
-    "sv": "Sverige, Danmark, Norge, Finland, Tyskland, Österrike, Schweiz, Nederländerna, Polen, Ungern, Storbritannien, USA och Australien",
-    "de": "Deutschland, Österreich, die Schweiz, Schweden, Dänemark, Norwegen, Finnland, die Niederlande, Polen, Ungarn, Großbritannien, die USA und Australien",
+    "en": "the United Kingdom, the United States, Australia, Sweden, Denmark, Norway, Finland, Germany, Austria, Switzerland, the Netherlands, Poland, Hungary and Canada",
+    "sv": "Sverige, Danmark, Norge, Finland, Tyskland, Österrike, Schweiz, Nederländerna, Polen, Ungern, Storbritannien, USA, Kanada och Australien",
+    "de": "Deutschland, Österreich, die Schweiz, Schweden, Dänemark, Norwegen, Finnland, die Niederlande, Polen, Ungarn, Großbritannien, die USA, Kanada und Australien",
 }
 
 HOME = {
@@ -305,7 +305,7 @@ HOME = {
             ("Business or private with one swipe", "Swipe right for business, left for private. Add the purpose, the companies you visited and the people you met whenever it suits you."),
             ("The details a tax office asks for", "Date and time, start and end address, distance, purpose, odometer readings, driver and car. Changes made to a trip afterwards are listed in the export."),
             ("Odometer readings filled in", "Read the odometer once and Körlogg fills in the reading at the start and end of every trip. Calculated values are marked ≈; what you type yourself is never changed."),
-            ("Rules for eight countries", "Each car follows one country's rules: " + "Sweden, Denmark, Norway, Finland, Germany, Austria, the Netherlands and Poland" + ". The language is chosen separately, so changing it never changes your figures."),
+            ("Rules for 14 countries", "Each car follows one country's rules: " + COUNTRY_LIST["en"] + ". The language is chosen separately, so changing it never changes your figures."),
             ("Kind to the battery", "GPS is on only while you drive, and iOS always shows when it is in use. Any trip can also be added by hand, or logged as a saved route with one tap."),
         ],
         beacon=dict(h2="Works with or without an iBeacon",
@@ -345,15 +345,15 @@ HOME = {
             ("Tjänst eller privat med ett svep", "Svep åt höger för tjänst och åt vänster för privat. Fyll i ärende, besökta företag och kontaktpersoner när det passar dig."),
             ("Uppgifterna Skatteverket frågar efter", "Datum och tid, start- och slutadress, sträcka, ärende, mätarställningar, förare och bil. Ändringar som görs i en resa i efterhand redovisas i exporten."),
             ("Mätarställningen ifylld", "Läs av mätaren en gång, så fyller Körlogg i mätarställningen vid start och slut för varje resa. Beräknade värden märks med ≈; det du själv skriver in ändras aldrig."),
-            ("Regler för åtta länder", "Varje bil följer ett lands regler: Sverige, Danmark, Norge, Finland, Tyskland, Österrike, Nederländerna och Polen. Språket väljer du för sig, så att byta språk ändrar aldrig dina siffror."),
+            ("Regler för 14 länder", "Varje bil följer ett lands regler: " + COUNTRY_LIST["sv"] + ". Språket väljer du för sig, så att byta språk ändrar aldrig dina siffror."),
             ("Snål med batteriet", "GPS är bara på medan du kör, och iOS visar alltid när den används. Du kan också lägga till en resa själv, eller logga den som en fast rutt med ett tryck."),
         ],
         beacon=dict(h2="Fungerar med eller utan iBeacon",
                     text="Körlogg loggar dina resor av sig själv, utan något extra att köpa. Vill du kan du lägga en liten Bluetooth-beacon i bilen: när din iPhone känner av den börjar Körlogg logga och lägger resan på rätt bil. Med ”Logga bara med beacon” loggas bara resor i din egen bil – inte i taxi, på bussen eller när du åker med någon annan.",
                     bullets=["Fungerar med vanliga beacons med iBeacon", "Minew, Feasycom, Kontakt.io och Estimote hittas automatiskt; andra märken med sitt ID", "En beacon per bil väljer bilen åt dig", "Ingår i Körlogg Pro"],
                     link="Vilken iBeacon ska jag köpa?"),
-        countries=dict(h2="Regler för åtta länder",
-                       text="Varje bil följer ett lands regler: Sverige, Danmark, Norge, Finland, Tyskland, Österrike, Nederländerna och Polen. Språket väljer du för sig, så att byta språk ändrar aldrig dina siffror."),
+        countries=dict(h2="Regler för 14 länder",
+                       text="Varje bil följer ett lands regler: " + COUNTRY_LIST["sv"] + ". Språket väljer du för sig, så att byta språk ändrar aldrig dina siffror."),
         privacy=dict(h2="Vi kan inte sälja dina resor. Vi har dem aldrig.",
                      text="Körlogg har inget konto och ingen inloggning. Resorna finns i din telefon och, om du vill, i din egen iCloud. Ingen arbetsgivare kan följa dig, och ingen ser något förrän du själv skickar rapporten. Appen skickar anonym användningsstatistik – aldrig resor, platser eller positioner."),
         pro=dict(h2="Körlogg Pro",
