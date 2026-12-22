@@ -225,7 +225,7 @@ the early page with the year in the title. Clicks are few until January (2 from 
 | US | en-irs-mileage-rate-2027.html | still held: IRS release 14–31 Dec |
 | CH | de-kilometerentschaedigung-2027-schweiz.html | new, publish 2026-12-04: 75 Rappen unchanged (EFD 22 Sep 2026, SSK Muster-Spesenreglement per 1.1.2027); links the Swiss product page |
 | PL | pl-kilometrowka-2027.html | new, publish 2026-12-04: 1,15 / 0,89 / 0,69 / 0,42 zł unchanged (Dz.U. 2023 poz. 5) |
-| HU | hu-kikuldetesi-rendelveny-2027.html | new, held: NAV's January 2027 fuel price comes by 25 Dec; 32 placeholders; link it from hu-utnyilvantartas.html on that day |
+| HU | hu-kikuldetesi-rendelveny-2027.html | **live 2026-12-22**: January 2027 is 578 / 690 / 426 Ft/l (NAV notice, Hivatalos Értesítő 2026/62, 17 Dec; nav.gov.hu had no 2027 page yet: add its link when it appears); 15 Ft/km read in the Szja tv. state of 2027.I.1. Linked from hu-utnyilvantartas.html. Each month: the new price in the table, the calculator and the examples |
 | CA (en) | en-cra-mileage-rate-2027.html | new, held for Körlogg 3.6: Finance has not announced 2027 (2026 came on 14 Jan 2026); 42 placeholders |
 | CA (fr) | fr-taux-allocation-kilometrage-2027.html | written, not registered in `tools/build.py`: needs a French guide section (`GUIDE_INDEX`, `ALL_LANGS` in `build_guides`, French `guides_*` texts, `fr` App Store badges) |
 
