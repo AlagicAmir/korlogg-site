@@ -86,4 +86,5 @@ PROFILES = {
 
 # Amir's invoice app for Germany, shown on /de/ and in the German guides with `<!-- sister: erechnung -->`.
 # Name the Mac there only once the Mac app is public in the Mac App Store.
-ERECHNUNG = "https://e-rechnung-mobil.de/?utm_source=korlogg.com&utm_medium=web"
+ERECHNUNG = "https://nettum.de/?utm_source=korlogg.com&utm_medium=web"   # the app is called Nettum since version 1.5 (December 2026); before: E-Rechnung, e-rechnung-mobil.de
+ERECHNUNG_FAHRTKOSTEN = "https://nettum.de/fahrtkosten-rechnung-fahrtenbuch/?utm_source=korlogg.com&utm_medium=web"   # Nettum's guide on travel costs on the invoice
