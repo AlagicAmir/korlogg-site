@@ -104,6 +104,8 @@ GUIDES = {   # file stem -> (lang, path, cluster)
     "no-kjoregodtgjorelse-2027": ("no", "/no/guider/kjoregodtgjorelse-2027/", None),
     "da-korselsgodtgorelse-2027": ("da", "/da/guides/korselsgodtgorelse-2027/", None),
     "en-irs-mileage-rate-2027": ("en", "/guides/irs-mileage-rate-2027/", None),
+    # The 2027 calculator (written and live 2026-12-29, Amir: "Yes, publish"; the 2026 one stays as it is).
+    "en-irs-mileage-calculator-2027": ("en", "/guides/irs-mileage-deduction-calculator-2027/", None),
     # US guides answering search questions (Amir 2026-11-18); a new one is held with publish 2099-12-31 until he approves it.
     "en-track-mileage-for-taxes": ("en", "/guides/how-to-track-mileage-for-taxes/", None),
     "en-forgot-to-track-mileage": ("en", "/guides/forgot-to-track-mileage/", None),

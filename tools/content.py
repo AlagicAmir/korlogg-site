@@ -970,6 +970,7 @@ US_GUIDE_STEMS = [
     "en-forgot-to-track-mileage",
     "en-mileage-apps-compared-us",
     "en-irs-mileage-rate-2027",
+    "en-irs-mileage-calculator-2027",
     "en-which-ibeacon",
 ]
 
@@ -981,6 +982,7 @@ US_HOME = dict(
     trust=["Built for 2026 IRS rates", "No account, no login", "Zero cloud tracking", "iOS & Android"],
     hero_links=[
         ("2026 IRS Mileage Calculator", "/guides/irs-mileage-deduction-calculator/"),
+        ("2027 IRS Mileage Calculator", "/guides/irs-mileage-deduction-calculator-2027/"),
         ("IRS Mileage Log Guide", "/guides/irs-mileage-log-requirements/"),
     ],
     problems=dict(
