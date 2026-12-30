@@ -1,12 +1,12 @@
-<!-- title: CRA mileage rate 2027: ⟦73⟧¢ per km, calculator and rules -->
-<!-- description: CRA automobile allowance rate 2027: ⟦73⟧¢ per km for the first 5,000 km, ⟦67⟧¢ after, ⟦4⟧¢ more in the territories. Calculator, 2026 rates, records to keep. -->
+<!-- title: CRA mileage rate 2027: 77¢ per km, calculator and rules -->
+<!-- description: CRA automobile allowance rate 2027: 77¢ per km for the first 5,000 km, 71¢ after, 4¢ more in the territories. Calculator, 2026 rates, records to keep. -->
 <!-- campaign: guide_cra-mileage-rate-2027 -->
-<!-- modified: 2026-12-01 -->
+<!-- modified: 2026-12-30 -->
 <!-- publish: 2099-12-31 -->
-<!-- hold: Goes live with Körlogg 3.6, on the day Canada is on sale in the App Store (planned January 2027), not before. The 2027 rates were not announced when this was written (checked 2026-12-01; Finance announced the 2024 rates on Dec 18, 2023, the 2025 rates on Dec 30, 2024 and the 2026 rates on Jan 14, 2026, so expect mid-December 2026 to mid-January 2027). Fill every ⟦…⟧ from the Department of Finance news release "Government Announces the 2027 Automobile Deduction Limits and Expense Benefit Rates for Businesses" (list: https://www.canada.ca/en/department-finance/news.html): the four per-kilometre rates (provinces and territories, first 5,000 km and after), the operating expense benefit rate, the release date and URL, the "unchanged/up by" wording, the worked-example amounts, the title and description, and the 2027 line of the calculator script (the JavaScript comment marked ⟦…⟧: correct the four numbers, then delete the comment). Cross-check with the CRA table at https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/benefits-allowances/automobile/automobile-motor-vehicle-allowances.html and Revenu Québec's "Limits and Rates Related to the Use of an Automobile" page. Check that the app's 2027 rates match before the closing paragraph goes out. Then set publish and modified, and register the file in GUIDES in tools/build.py (suggested path /guides/cra-mileage-rate-2027/, same cluster as fr-taux-allocation-kilometrage-2027.html so the two get hreflang). Note for tools/check.py --external: canada.ca times out and revenuquebec.ca answers 403 to scripts, so their links are reported there although they open in a browser (all were opened on 2026-12-01). If Canada goes on sale before Finance announces, do not publish with placeholders: rewrite the lede and the 2027 column to say the 2027 rates are not announced yet and the 2026 rates apply until they are. -->
+<!-- hold: Filled with the 2027 rates on 2026-12-30 (Finance Canada, 22 December 2026: 77¢/71¢, territories 81¢/75¢, operating expense benefit 36¢/33¢) and built, checked and looked at in a separate copy that day. Waits only for Amir's yes to publish: set publish to that day, delete this note, build, check. The App Store and Google Play hold Körlogg 3.10, which values 2027 at 73¢/67¢ until the next version (built 2026-12-30, not released). -->
 <h1>CRA mileage rate 2027: calculator and per-kilometre rates</h1>
-<p class="lede">The Department of Finance has announced the automobile allowance rates for 2027. From January 1, 2027, the reasonable per-kilometre allowance is ⟦73⟧¢ for the first 5,000 business kilometres of the year and ⟦67⟧¢ for each kilometre after that, ⟦the same as in 2026⟧. Kilometres driven in Yukon, the Northwest Territories or Nunavut earn ⟦4⟧¢ more. The calculator shows what your business kilometres are worth at those rates, next to what your employer pays.</p>
-<p class="checked">Updated ⟦Month day, year⟧</p>
+<p class="lede">The Department of Finance has announced the automobile allowance rates for 2027. From January 1, 2027, the reasonable per-kilometre allowance is 77¢ for the first 5,000 business kilometres of the year and 71¢ for each kilometre after that, 4¢ more than in 2026. Kilometres driven in Yukon, the Northwest Territories or Nunavut earn 4¢ on top: 81¢ and 75¢. The calculator shows what your business kilometres are worth at those rates, next to what your employer pays.</p>
+<p class="checked">Updated December 30, 2026</p>
 
 <h2>Per-kilometre allowance calculator</h2>
 <style>
@@ -67,13 +67,12 @@
 <p class="calc-note">The calculator uses the rates in the table below. If your employer pays two rates, enter the average per kilometre. What you type stays on this page and is not saved.</p>
 </div>
 </form>
-<noscript><p>The calculator needs JavaScript. By hand for 2027: your first 5,000 business kilometres × ⟦73⟧¢, plus every kilometre after that × ⟦67⟧¢. In the territories the two rates are ⟦77⟧¢ and ⟦71⟧¢.</p></noscript>
+<noscript><p>The calculator needs JavaScript. By hand for 2027: your first 5,000 business kilometres × 77¢, plus every kilometre after that × 71¢. In the territories the two rates are 81¢ and 75¢.</p></noscript>
 <script>
 (function () {
   var f = document.getElementById("cra-calc");
-  // ⟦2027: put the four announced rates in the "2027" entry of RATE (provinces first, then territories), then delete this comment line⟧
   var RATE = {
-    "2027": { p: [0.73, 0.67], t: [0.77, 0.71] },
+    "2027": { p: [0.77, 0.71], t: [0.81, 0.75] },
     "2026": { p: [0.73, 0.67], t: [0.77, 0.71] },
     "2025": { p: [0.72, 0.66], t: [0.76, 0.70] }
   };
@@ -109,20 +108,20 @@
 <p>People call it the CRA mileage rate; the CRA's own name is the reasonable per-kilometre allowance, and the Department of Finance lists it among the automobile deduction limits. It is what an employer can pay an employee who drives their own vehicle for work without the money becoming taxable income. Below are the rates for 2027 next to 2026 and 2025, who sets them, the conditions and the records behind a tax-free allowance, what applies to the self-employed and to an employer's car, worked examples and what to do on January 1.</p>
 
 <h2>The rates for 2027, 2026 and 2025</h2>
-<p>These are the per-kilometre rates prescribed under section 7306 of the Income Tax Regulations, as the CRA lists them on its page <a href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/benefits-allowances/automobile/automobile-motor-vehicle-allowances.html">Allowances or reimbursements provided to an employee for the use of their own vehicle</a>:</p>
+<p>These are the per-kilometre rates for section 7306 of the Income Tax Regulations. The 2027 figures are from the Department of Finance's <a href="https://www.canada.ca/en/department-finance/news/2026/12/government-announces-the-2027-automobile-deduction-limits-and-expense-benefit-rates-for-businesses.html">release of December 22, 2026</a>; 2026 and 2025 are as the CRA lists them on its page <a href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/benefits-allowances/automobile/automobile-motor-vehicle-allowances.html">Allowances or reimbursements provided to an employee for the use of their own vehicle</a>:</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Kilometres driven for work</th><th>2027</th><th>2026</th><th>2025</th></tr></thead>
 <tbody>
-<tr><td>In a province, first 5,000 km of the year</td><td><strong>⟦73⟧¢</strong></td><td>73¢</td><td>72¢</td></tr>
-<tr><td>In a province, each kilometre after</td><td><strong>⟦67⟧¢</strong></td><td>67¢</td><td>66¢</td></tr>
-<tr><td>In Yukon, the Northwest Territories or Nunavut, first 5,000 km</td><td>⟦77⟧¢</td><td>77¢</td><td>76¢</td></tr>
-<tr><td>In the territories, each kilometre after</td><td>⟦71⟧¢</td><td>71¢</td><td>70¢</td></tr>
+<tr><td>In a province, first 5,000 km of the year</td><td><strong>77¢</strong></td><td>73¢</td><td>72¢</td></tr>
+<tr><td>In a province, each kilometre after</td><td><strong>71¢</strong></td><td>67¢</td><td>66¢</td></tr>
+<tr><td>In Yukon, the Northwest Territories or Nunavut, first 5,000 km</td><td>81¢</td><td>77¢</td><td>76¢</td></tr>
+<tr><td>In the territories, each kilometre after</td><td>75¢</td><td>71¢</td><td>70¢</td></tr>
 </tbody>
 </table></div>
 <p>In 2024 the rates were 70¢ and 64¢, and 74¢ and 68¢ in the territories. The same rates apply in all ten provinces, Québec included. The 5,000 kilometres are counted per employee over the year, across whichever of their own cars they drive, and the count starts again on January 1. In the CRA's words the prescribed rate is there to cover your main costs of owning and operating the vehicle. Supplementary business insurance, tolls and ferry charges can be reimbursed on top, as long as the allowance was set without them.</p>
 
 <h2>Who sets the rate, and when</h2>
-<p>The Department of Finance announces each year's automobile deduction limits and expense benefit rates in a news release. The 2027 release came on ⟦Month day, year⟧: <a href="https://www.canada.ca/en/department-finance/news.html">⟦Government Announces the 2027 Automobile Deduction Limits and Expense Benefit Rates for Businesses⟧</a>. The earlier ones were dated December 18, 2023 for 2024, December 30, 2024 for 2025 and January 14, 2026 for 2026; that last one took effect back to January 1.</p>
+<p>The Department of Finance announces each year's automobile deduction limits and expense benefit rates in a news release. The 2027 release came on December 22, 2026: <a href="https://www.canada.ca/en/department-finance/news/2026/12/government-announces-the-2027-automobile-deduction-limits-and-expense-benefit-rates-for-businesses.html">Government Announces the 2027 Automobile Deduction Limits and Expense Benefit Rates for Businesses</a>. It raises each of the four per-kilometre rates by 4 cents. The earlier ones were dated December 18, 2023 for 2024, December 30, 2024 for 2025 and January 14, 2026 for 2026; that last one took effect back to January 1.</p>
 <p>The figures are then written into <a href="https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._945/section-7306.html">section 7306 of the Income Tax Regulations</a> by an amending regulation that applies from January 1 of the year. The section is built from three numbers: a base rate for every kilometre, 6 cents more for the first 5,000 kilometres, and 4 cents more for kilometres driven in Yukon, the Northwest Territories or Nunavut. The amendment usually follows well after the announcement: the consolidated text read on December 1, 2026 still showed 66 cents, 6 cents and 4 cents, the 2025 figures, which <a href="https://gazette.gc.ca/rp-pr/p2/2025/2025-10-08/html/sor-dors193-eng.html">SOR/2025-193</a> (registered September 19, 2025) put in for 2024 and 2025 together. For the current year, the news release and the CRA's table are where the rate appears first.</p>
 <p>Strictly, section 7306 limits what an employer may deduct for allowances paid to employees (paragraph 18(1)(r) of the Income Tax Act). It reaches the employee through the CRA's position that an allowance based on these prescribed rates is generally considered reasonable. Revenu Québec applies the same figures for Québec income tax; its notice for 2026 is dated February 6, 2026.</p>
 
@@ -158,7 +157,7 @@
 <h2>An employer's car, in brief</h2>
 <p>The per-kilometre allowance is for a vehicle of your own. With a car your employer provides, the kilometres matter the other way round: your personal driving decides the taxable benefit, and driving between home and your regular place of employment counts as personal.</p>
 <ul>
-<li><strong>Operating expense benefit.</strong> When the employer pays the running costs, the benefit is your personal kilometres times a prescribed rate: ⟦34⟧¢ per personal kilometre in 2027 (34¢ in 2026 and 2025, 33¢ in 2024), or ⟦31⟧¢ for people whose main job is selling or leasing automobiles (31¢ in 2026).</li>
+<li><strong>Operating expense benefit.</strong> When the employer pays the running costs, the benefit is your personal kilometres times a prescribed rate: 36¢ per personal kilometre in 2027 (34¢ in 2026 and 2025, 33¢ in 2024), or 33¢ for people whose main job is selling or leasing automobiles (31¢ in 2026).</li>
 <li><strong>Standby charge.</strong> A second benefit for having the car available. It can be reduced when your employer requires you to use the car, more than 50% of the distance is for work and your personal driving is no more than 1,667 km per 30-day period, 20,004 km for a full year. With more than 50% work use you can also ask your employer in writing, before the end of the year, to set the operating benefit at half the standby charge.</li>
 <li><strong>The logbook.</strong> The CRA says the employee must keep a logbook or daily record of the trips made with the automobile and give the employer a copy.</li>
 <li><strong>Québec: a copy by January 10.</strong> Revenu Québec requires the employee to keep a logbook (registre des déplacements) and hand the employer a copy no later than January 10 of the following year, or the 10th day after the car is returned. It shows the days the car was available, the total kilometres in that time and, for each work trip, the place of departure and destination, the kilometres and what shows the trip was for work. Missing the deadline carries a penalty of 200 dollars.</li>
@@ -166,27 +165,27 @@
 
 <h2>Worked examples for 2027</h2>
 <ul>
-<li><strong>Under 5,000 km.</strong> Priya visits clients around Ottawa and drives 3,200 business kilometres in the year. At the prescribed rate that is 3,200 × ⟦73⟧¢ = <strong>⟦2,336⟧ dollars</strong>.</li>
-<li><strong>Crossing 5,000 km.</strong> Marc, a technician in Québec, drives 12,000 business kilometres. The first 5,000 are worth 5,000 × ⟦73⟧¢ = ⟦3,650⟧ dollars and the other 7,000 are worth 7,000 × ⟦67⟧¢ = ⟦4,690⟧ dollars: <strong>⟦8,340⟧ dollars</strong> in all. The trip that takes him past the line is split: if he stood at 4,960 km before a 90 km trip, 40 km count at ⟦73⟧¢ and 50 km at ⟦67⟧¢, ⟦62.70⟧ dollars for that trip. An employer paying him a flat 55¢ would pay 6,600 dollars, ⟦1,740⟧ dollars less.</li>
-<li><strong>In the territories.</strong> Dana drives 6,500 business kilometres in Yukon: 5,000 × ⟦77⟧¢ = ⟦3,850⟧ dollars, plus 1,500 × ⟦71⟧¢ = ⟦1,065⟧ dollars, <strong>⟦4,915⟧ dollars</strong>.</li>
+<li><strong>Under 5,000 km.</strong> Priya visits clients around Ottawa and drives 3,200 business kilometres in the year. At the prescribed rate that is 3,200 × 77¢ = <strong>2,464 dollars</strong>.</li>
+<li><strong>Crossing 5,000 km.</strong> Marc, a technician in Québec, drives 12,000 business kilometres. The first 5,000 are worth 5,000 × 77¢ = 3,850 dollars and the other 7,000 are worth 7,000 × 71¢ = 4,970 dollars: <strong>8,820 dollars</strong> in all. The trip that takes him past the line is split: if he stood at 4,960 km before a 90 km trip, 40 km count at 77¢ and 50 km at 71¢, 66.30 dollars for that trip. An employer paying him a flat 55¢ would pay 6,600 dollars, 2,220 dollars less.</li>
+<li><strong>In the territories.</strong> Dana drives 6,500 business kilometres in Yukon: 5,000 × 81¢ = 4,050 dollars, plus 1,500 × 75¢ = 1,125 dollars, <strong>5,175 dollars</strong>.</li>
 </ul>
 
 <h2>What to do on January 1</h2>
 <ul>
 <li><strong>Write down the odometer.</strong> The CRA's page on motor vehicle records asks for the odometer reading of each vehicle at the start and end of the fiscal period, for most individuals the calendar year. A photo of the dashboard on January 1 does it. The reading is what turns your business kilometres into a share of the total.</li>
 <li><strong>Start the 5,000 km count again.</strong> Your first business kilometre of 2027 is back at the higher rate, whatever your total was in December.</li>
-<li><strong>Put each trip in its year.</strong> A trip on December 31, 2026 is valued at the 2026 rate, 73¢ or 67¢; a trip on January 1, 2027 at ⟦73⟧¢. The log has to show the date of each trip.</li>
+<li><strong>Put each trip in its year.</strong> A trip on December 31, 2026 is valued at the 2026 rate, 73¢ or 67¢; a trip on January 1, 2027 at 77¢. The log has to show the date of each trip.</li>
 <li><strong>Close the 2026 log.</strong> Give your employer the kilometres for December, and keep your own copy. With an employer's car in Québec, the copy of the 2026 logbook is due by January 10, 2027.</li>
 </ul>
 
 <section class="guide-faq">
 <h2>Common questions</h2>
 <h3>What is the CRA mileage rate for 2027?</h3>
-<p>⟦73⟧¢ per kilometre for the first 5,000 business kilometres of the year and ⟦67⟧¢ for each kilometre after that. For kilometres driven in Yukon, the Northwest Territories or Nunavut the rates are ⟦77⟧¢ and ⟦71⟧¢.</p>
+<p>77¢ per kilometre for the first 5,000 business kilometres of the year and 71¢ for each kilometre after that. For kilometres driven in Yukon, the Northwest Territories or Nunavut the rates are 81¢ and 75¢.</p>
 <h3>What was the CRA mileage rate for 2026?</h3>
 <p>73¢ per kilometre for the first 5,000 kilometres and 67¢ after that; 77¢ and 71¢ in the territories. In 2025 it was 72¢ and 66¢.</p>
-<h3>When are the 2027 rates announced?</h3>
-<p>The Department of Finance announced them on ⟦Month day, year⟧. The announcement usually comes in the second half of December; for 2026 it came on January 14, 2026 and applied from January 1.</p>
+<h3>When were the 2027 rates announced?</h3>
+<p>The Department of Finance announced them on December 22, 2026, and they apply from January 1, 2027. The announcement usually comes in the second half of December; for 2026 it came on January 14, 2026 and applied from January 1.</p>
 <h3>Does my employer have to pay the CRA rate?</h3>
 <p>No. The income tax rules set how much an employer can deduct and what the CRA generally considers a reasonable, tax-free rate. What you are paid per kilometre is set by your employment contract or your employer's policy.</p>
 <h3>Is the rate different in Québec?</h3>
@@ -200,12 +199,12 @@
 </section>
 
 <h2>A logbook that keeps itself</h2>
-<p>5,000 business kilometres are worth ⟦3,650⟧ dollars at the CRA's rate, when every one of them is in the logbook. <a href="/">Körlogg</a> makes sure none goes missing and keeps the logbook the CRA asks for: it logs every trip with GPS while you drive, and the date, where the trip started and where it went, and the kilometres are recorded at the time. You swipe a trip business or personal, mark a commute, and add the purpose. For a Canadian car the app values your business kilometres at the CRA's two rates: the first 5,000 km since January 1 at the higher rate and the rest at the lower, with the trip that crosses 5,000 km split between them, and one tap in the settings switches to the rates for the territories. The report shows your business-use share: business kilometres over total kilometres since January 1, with the odometer readings. For an employer's car it shows your personal kilometres, commuting included, at the operating expense rate, whether work use is above 50%, where you stand against 1,667 personal kilometres per 30 days, and Québec's January 10 date. With Körlogg Pro you see that share of the vehicle costs you enter, in dollars, and export the vehicle logbook as PDF, Excel or CSV, in English or in French. No account; your trips stay on your phone. Made in Sweden. <a href="https://apps.apple.com/ca/app/id6809322275?pt=127865703&amp;ct=guide_cra-mileage-rate-2027&amp;mt=8">Körlogg on the App Store</a>{{play}} · <a href="{{playurl}}">Körlogg on Google Play</a>{{/play}}</p>
+<p>5,000 business kilometres are worth 3,850 dollars at the CRA's rate, when every one of them is in the logbook. <a href="/">Körlogg</a> makes sure none goes missing and keeps the logbook the CRA asks for: it logs every trip with GPS while you drive, and the date, where the trip started and where it went, and the kilometres are recorded at the time. You swipe a trip business or personal, mark a commute, and add the purpose. For a Canadian car the app values your business kilometres at the CRA's two rates: the first 5,000 km since January 1 at the higher rate and the rest at the lower, with the trip that crosses 5,000 km split between them, and one tap in the settings switches to the rates for the territories. The report shows your business-use share: business kilometres over total kilometres since January 1, with the odometer readings. For an employer's car it shows your personal kilometres, commuting included, at the operating expense rate, whether work use is above 50%, where you stand against 1,667 personal kilometres per 30 days, and Québec's January 10 date. With Körlogg Pro you see that share of the vehicle costs you enter, in dollars, and export the vehicle logbook as PDF, Excel or CSV, in English or in French. No account; your trips stay on your phone. Made in Sweden. <a href="https://apps.apple.com/ca/app/id6809322275?pt=127865703&amp;ct=guide_cra-mileage-rate-2027&amp;mt=8">Körlogg on the App Store</a>{{play}} · <a href="{{playurl}}">Körlogg on Google Play</a>{{/play}}</p>
 
 <section class="sources">
 <h2>Sources</h2>
 <ul>
-<li>⟦<a href="https://www.canada.ca/en/department-finance/news.html">Government Announces the 2027 Automobile Deduction Limits and Expense Benefit Rates for Businesses (Month day, year) – Department of Finance Canada</a>⟧</li>
+<li><a href="https://www.canada.ca/en/department-finance/news/2026/12/government-announces-the-2027-automobile-deduction-limits-and-expense-benefit-rates-for-businesses.html">Government Announces the 2027 Automobile Deduction Limits and Expense Benefit Rates for Businesses (December 22, 2026) – Department of Finance Canada</a></li>
 <li><a href="https://www.canada.ca/en/department-finance/news/2026/01/government-announces-the-2026-automobile-deduction-limits-and-expense-benefit-rates-for-businesses.html">Government Announces the 2026 Automobile Deduction Limits and Expense Benefit Rates for Businesses (January 14, 2026) – Department of Finance Canada</a></li>
 <li><a href="https://www.canada.ca/en/department-finance/news/2024/12/government-announces-the-2025-automobile-deduction-limits-and-expense-benefit-rates-for-businesses.html">Government Announces the 2025 Automobile Deduction Limits and Expense Benefit Rates for Businesses (December 30, 2024) – Department of Finance Canada</a></li>
 <li><a href="https://www.canada.ca/en/department-finance/news/2023/12/government-of-canada-announces-2024-automobile-deduction-limits-and-expense-benefit-rates-for-businesses.html">Government of Canada Announces 2024 Automobile Deduction Limits and Expense Benefit Rates for Businesses (December 18, 2023) – Department of Finance Canada</a></li>
@@ -219,5 +218,5 @@
 <li><a href="https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/calculating-source-deductions-and-contributions/special-cases-source-deductions-and-employer-contributions/taxable-benefits/list-of-taxable-benefits/motor-vehicles/limits-and-rates-related-to-the-use-of-an-automobile/">Limits and Rates Related to the Use of an Automobile – Revenu Québec</a></li>
 <li><a href="https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/calculating-source-deductions-and-contributions/special-cases-source-deductions-and-employer-contributions/taxable-benefits/list-of-taxable-benefits/motor-vehicles/automobile-made-available-to-an-employee/logbook/">Logbook, automobile made available to an employee – Revenu Québec</a></li>
 </ul>
-<p class="checked">Checked against the sources on ⟦Month day, year⟧.</p>
+<p class="checked">Checked against the sources on December 30, 2026.</p>
 </section>

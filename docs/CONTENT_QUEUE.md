@@ -226,8 +226,8 @@ the early page with the year in the title. Clicks are few until January (2 from 
 | CH | de-kilometerentschaedigung-2027-schweiz.html | new, publish 2026-12-04: 75 Rappen unchanged (EFD 22 Sep 2026, SSK Muster-Spesenreglement per 1.1.2027); links the Swiss product page |
 | PL | pl-kilometrowka-2027.html | new, publish 2026-12-04: 1,15 / 0,89 / 0,69 / 0,42 zł unchanged (Dz.U. 2023 poz. 5) |
 | HU | hu-kikuldetesi-rendelveny-2027.html | **live 2026-12-22**: January 2027 is 578 / 690 / 426 Ft/l (NAV notice, Hivatalos Értesítő 2026/62, 17 Dec; nav.gov.hu had no 2027 page yet: add its link when it appears); 15 Ft/km read in the Szja tv. state of 2027.I.1. Linked from hu-utnyilvantartas.html. Each month: the new price in the table, the calculator and the examples |
-| CA (en) | en-cra-mileage-rate-2027.html | new, held for Körlogg 3.6: Finance has not announced 2027 (2026 came on 14 Jan 2026); 42 placeholders |
-| CA (fr) | fr-taux-allocation-kilometrage-2027.html | written, not registered in `tools/build.py`: needs a French guide section (`GUIDE_INDEX`, `ALL_LANGS` in `build_guides`, French `guides_*` texts, `fr` App Store badges) |
+| CA (en) | en-cra-mileage-rate-2027.html | filled 2026-12-30 with Finance Canada's 2027 rates (22 Dec 2026: 77¢/71¢, territories 81¢/75¢, benefit 36¢/33¢); built and checked in a separate copy; held only for Amir's yes to publish |
+| CA (fr) | fr-taux-allocation-kilometrage-2027.html | filled 2026-12-30 with the 2027 rates; written, not registered in `tools/build.py`: needs a French guide section (`GUIDE_INDEX`, `ALL_LANGS` in `build_guides`, French `guides_*` texts, `fr` App Store badges) |
 
 Not pushed on 2026-12-01: waiting for Amir's OK.
 
