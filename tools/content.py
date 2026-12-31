@@ -568,10 +568,10 @@ STORE_LABEL = {   # two-line App Store button: small line, big line
 }
 SOURCE_WORD = {"en": "Source", "sv": "Källa", "de": "Quellen", "da": "Kilde", "no": "Kilde", "nl": "Bron", "fi": "Lähde", "pl": "Źródło"}
 
-SRC_SE = ("Skatteverket – Belopp och procent, inkomstår 2026", "https://www.skatteverket.se/privat/skatter/beloppochprocent/2026.4.1522bf3f19aea8075ba21.html")
-SRC_DK = ("Skattestyrelsen – Skema til kørselsgodtgørelse 2026 (skat.dk)", "https://skat.dk/media/r0ne4sgm/skema_koerselsgodtgoerelses2026.pdf")
+SRC_SE = ("Skatteverket – Belopp och procent, inkomstår 2027", "https://www.skatteverket.se/privat/skatter/beloppochprocent/2027")
+SRC_DK = ("Bekendtgørelse nr. 1008 af 17/11/2026 – Skatterådets satser for 2027 (retsinformation.dk)", "https://www.retsinformation.dk/eli/lta/2026/1008")
 SRC_NO = ("Skatteetaten – Car allowance, distance-based rate", "https://www.skatteetaten.no/en/rates/car-allowance-distance-based-allowance/")
-SRC_FI = ("Verohallinto – Tax-exempt allowances in 2026 for business travel", "https://www.vero.fi/en/detailed-guidance/decisions/47405/tax-exempt-allowances-in-2026-for-business-travel/")
+SRC_FI = ("Verohallinto – päätös verovapaista matkakustannusten korvauksista vuonna 2027", "https://vero.fi/syventavat-vero-ohjeet/paatokset/47405/verohallinnon-paatos-verovapaista-matkakustannusten-korvauksista-vuonna-2027/")
 SRC_DE = ("BRKG § 5 – Bundesreisekostengesetz (gesetze-im-internet.de)", "https://www.gesetze-im-internet.de/brkg_2005/__5.html")
 SRC_DE2 = ("EStG § 9 – Einkommensteuergesetz (gesetze-im-internet.de)", "https://www.gesetze-im-internet.de/estg/__9.html")
 SRC_AT = ("BMF Österreich – Kilometergeld", "https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/kilometergeld.html")
@@ -592,12 +592,12 @@ TAX = {
                    intro="Official tax-free rates for business trips in your own car, set by each country. Körlogg applies the rate of the car's country.",
                    head=("Country", "Official rate (own car)"),
                    rows=[("United Kingdom", "55p per mile for the first 10,000 business miles of the tax year (from 6 April 2026), 25p above", SRC_UK),
-                         ("Sweden", "25 kr per mil (10 km)", SRC_SE), ("Denmark", "3.94 kr/km up to 20,000 km a year, 2.28 kr/km above", SRC_DK),
-                         ("Norway", "3.50 kr/km tax-free", SRC_NO), ("Finland", "€0.55/km", SRC_FI),
+                         ("Sweden", "25 kr per mil (10 km)", SRC_SE), ("Denmark", "4.13 kr/km up to 20,000 km a year, 2.44 kr/km above", SRC_DK),
+                         ("Norway", "3.50 kr/km tax-free", SRC_NO), ("Finland", "€0.58/km", SRC_FI),
                          ("Germany", "€0.30/km", SRC_DE), ("Austria", "€0.50/km, up to 30,000 km a year", SRC_AT),
                          ("Netherlands", "€0.25/km tax-free", SRC_NL), ("Poland", "up to 1.15 zł/km (car over 900 cm³)", SRC_PL)],
                    example="Example: 2,000 business kilometres in your own car in Germany = €600.",
-                   note="Official rates in force for 2026, checked on 10 October 2026. These are the countries' rates – not the price of Körlogg.")),
+                   note="Official rates in force for 2027, checked in December 2026. These are the countries' rates – not the price of Körlogg.")),
     "sv": dict(
         h1="Körlogg – automatisk körjournal för förmånsbil och milersättning.",
         lede="Varje resa loggas av sig själv – med uppgifterna Skatteverket kräver.",
@@ -607,12 +607,12 @@ TAX = {
             ("Du som är anställd och kör egen bil", "Körlogg räknar ihop månadens tjänstemil och den skattefria milersättningen – klart för reseräkningen."),
         ]),
         money=dict(h2="Vad dina tjänstemil är värda",
-                   intro="Skatteverkets schablonbelopp för skattefri milersättning, inkomstår 2026.",
+                   intro="Skatteverkets schablonbelopp för skattefri milersättning, inkomstår 2027.",
                    stats=[("25 kr", "per mil i egen bil"), ("12 kr", "per mil i förmånsbil"), ("9,50 kr", "per mil i förmånsbil som är elbil")],
                    example="Exempel: 300 mil i tjänsten med egen bil = 7 500 kr i skattefri milersättning.",
-                   note="Officiella belopp – inte priset för Körlogg. För förmånsbil gäller beloppen bara om du själv betalar allt drivmedel. Kontrollerat den 10 oktober 2026.",
+                   note="Officiella belopp – inte priset för Körlogg. För förmånsbil gäller beloppen bara om du själv betalar allt drivmedel. Kontrollerat den 31 december 2026.",
                    sources=[SRC_SE],
-                   calc_cta=("Räkna ut din milersättning i vår kalkylator för 2026", "/se/milersattning-kalkylator/"))),
+                   calc_cta=("Räkna ut din milersättning i vår kalkylator", "/se/milersattning-kalkylator/"))),
     "de": dict(
         h1="Ihr Fahrtenbuch fürs Finanzamt – automatisch geführt.",
         lede="Firmenwagen, 1-%-Regel, Kilometerpauschale: Körlogg erfasst jede Fahrt mit allen Pflichtangaben.",
@@ -622,10 +622,10 @@ TAX = {
             ("Angestellte mit eigenem Auto", "Körlogg berechnet die Kilometerpauschale – in Österreich das Kilometergeld – für Ihre Reisekostenabrechnung."),
         ]),
         money=dict(h2="Was Ihre Dienstkilometer wert sind",
-                   intro="Gesetzliche Sätze für Dienstreisen mit dem eigenen Pkw, 2026.",
+                   intro="Gesetzliche Sätze für Dienstreisen mit dem eigenen Pkw, 2027.",
                    stats=[("0,30 €", "pro km – Kilometerpauschale, Deutschland"), ("0,50 €", "pro km – amtliches Kilometergeld, Österreich, bis 30.000 km im Jahr")],
                    example="Beispiel: 4.000 dienstliche Kilometer mit dem eigenen Auto = 1.200 € in Deutschland bzw. 2.000 € in Österreich.",
-                   note="Gesetzliche Sätze – nicht der Preis von Körlogg. Geprüft am 10. Oktober 2026.",
+                   note="Gesetzliche Sätze – nicht der Preis von Körlogg. Geprüft im Dezember 2026.",
                    sources=[SRC_DE, SRC_DE2, SRC_AT])),
     "da": dict(
         h1="Kørebog til skatten – helt automatisk.",
@@ -636,10 +636,10 @@ TAX = {
             ("Ansatte i egen bil", "Körlogg beregner den skattefri kørselsgodtgørelse efter Skatterådets satser – også når du passerer 20.000 km."),
         ]),
         money=dict(h2="Hvad dine erhvervskilometer er værd",
-                   intro="Skatterådets satser for skattefri kørselsgodtgørelse i egen bil, 2026.",
-                   stats=[("3,94 kr.", "pr. km op til 20.000 km om året"), ("2,28 kr.", "pr. km ud over 20.000 km")],
-                   example="Eksempel: 5.000 km erhvervskørsel i egen bil = 19.700 kr. i skattefri godtgørelse.",
-                   note="Officielle satser – ikke prisen for Körlogg. Kontrolleret den 10. oktober 2026.",
+                   intro="Skatterådets satser for skattefri kørselsgodtgørelse i egen bil, 2027.",
+                   stats=[("4,13 kr.", "pr. km op til 20.000 km om året"), ("2,44 kr.", "pr. km ud over 20.000 km")],
+                   example="Eksempel: 5.000 km erhvervskørsel i egen bil = 20.650 kr. i skattefri godtgørelse.",
+                   note="Officielle satser – ikke prisen for Körlogg. Kontrolleret den 31. december 2026.",
                    sources=[SRC_DK])),
     "no": dict(
         h1="Kjørebok for skatten – helt automatisk.",
@@ -650,10 +650,10 @@ TAX = {
             ("Ansatte med egen bil", "Körlogg beregner kjøregodtgjørelsen og viser den skattefrie delen for seg."),
         ]),
         money=dict(h2="Hva jobbkilometerne dine er verdt",
-                   intro="Skatteetatens sats for skattefri bilgodtgjørelse med egen bil, 2026.",
+                   intro="Skatteetatens sats for skattefri bilgodtgjørelse med egen bil, 2027.",
                    stats=[("3,50 kr", "per km skattefritt, uansett kjørelengde")],
                    example="Eksempel: 4 000 km yrkeskjøring i egen bil = 14 000 kr i skattefri godtgjørelse.",
-                   note="Offisiell sats – ikke prisen for Körlogg. Kontrollert 10. oktober 2026.",
+                   note="Offisiell sats – ikke prisen for Körlogg. Kontrollert 28. desember 2026.",
                    sources=[SRC_NO])),
     "nl": dict(
         h1="Rittenregistratie voor de Belastingdienst – vanzelf bijgehouden.",
@@ -664,12 +664,12 @@ TAX = {
             ("Werknemers met eigen auto", "Körlogg berekent de onbelaste kilometervergoeding voor je declaratie."),
         ]),
         money=dict(h2="Wat je zakelijke kilometers waard zijn",
-                   intro="Onbelaste kilometervergoeding voor zakelijke ritten en woon-werkverkeer met je eigen auto, 2026.",
+                   intro="Onbelaste kilometervergoeding voor zakelijke ritten en woon-werkverkeer met je eigen auto, 2027.",
                    stats=[("€ 0,25", "per km onbelast (was € 0,23)")],
                    example="Voorbeeld: 6.000 zakelijke kilometers = € 1.500 onbelast.",
-                   note="Officieel bedrag, met terugwerkende kracht vanaf 1 januari 2026 – geen prijs van Körlogg. Gecontroleerd op 10 oktober 2026.",
+                   note="Officieel bedrag sinds 1 januari 2026, ongewijzigd in 2027 – geen prijs van Körlogg. Gecontroleerd op 15 december 2026.",
                    sources=[SRC_NL],
-                   calc_cta=("Bereken direct je kilometervergoeding met de 2026-calculator", "/nl/kilometervergoeding-calculator/"))),
+                   calc_cta=("Bereken direct je kilometervergoeding met de 2027-calculator", "/nl/kilometervergoeding-calculator/"))),
     "fi": dict(
         h1="Ajopäiväkirja verotusta varten – automaattisesti.",
         lede="Kilometrikorvaus, työsuhdeauto ja Verohallinnon edellyttämät tiedot – Körlogg kirjaa jokaisen ajon itse.",
@@ -679,10 +679,10 @@ TAX = {
             ("Työntekijät omalla autolla", "Körlogg laskee verovapaan kilometrikorvauksen jokaisesta työajosta."),
         ]),
         money=dict(h2="Mitä työajokilometrisi ovat arvoltaan",
-                   intro="Verohallinnon päätös verovapaista matkakustannusten korvauksista vuodelle 2026.",
-                   stats=[("0,55 €", "kilometriltä omalla autolla"), ("0,11 €", "kilometriltä käyttöetuautolla, kun maksat polttoaineen itse")],
-                   example="Esimerkki: 3 000 työajokilometriä omalla autolla = 1 650 € verotonta kilometrikorvausta.",
-                   note="Viralliset määrät – eivät Körloggin hinta. Tarkistettu 10.10.2026.",
+                   intro="Verohallinnon päätös verovapaista matkakustannusten korvauksista vuodelle 2027.",
+                   stats=[("0,58 €", "kilometriltä omalla autolla"), ("0,12 €", "kilometriltä käyttöetuautolla, kun maksat polttoaineen itse")],
+                   example="Esimerkki: 3 000 työajokilometriä omalla autolla = 1 740 € verotonta kilometrikorvausta.",
+                   note="Viralliset määrät – eivät Körloggin hinta. Tarkistettu 31.12.2026.",
                    sources=[SRC_FI])),
     "pl": dict(
         h1="Ewidencja przebiegu do VAT i kilometrówki – prowadzi się sama.",
@@ -707,7 +707,7 @@ TAX = {
 # 500 trips x 1–2 min = 500–1,000 min = 8.3–16.7 h -> "8–17".
 # Forgotten trip: 30 km (3 mil) once a week, 52 weeks.
 #   SE 3 x 25 = 75 kr, x52 = 3 900 · DE 30 x 0,30 = 9 €, x52 = 468 ≈ 470 · AT 30 x 0,50 = 15 €, x52 = 780
-#   DK 30 x 3,94 = 118,20, x52 = 6 146 ≈ 6 150 · NO 30 x 3,50 = 105, x52 = 5 460 · FI 30 x 0,55 = 16,50, x52 = 858 ≈ 860
+#   2027: DK 30 x 4,13 = 123,90, x52 = 6 443 ≈ 6 440 · NO 30 x 3,50 = 105, x52 = 5 460 · FI 30 x 0,58 = 17,40, x52 = 905 ≈ 900
 #   NL 30 x 0,25 = 7,50, x52 = 390 · PL 30 x 1,15 = 34,50, x52 = 1 794 ≈ 1 790 (maximum rate)
 # ---------------------------------------------------------------------------
 SAVE = {   # card: (big number, one plain sentence, small calculation line)
@@ -722,7 +722,7 @@ SAVE = {   # card: (big number, one plain sentence, small calculation line)
                money=("≈ 470 €", "pro Jahr, wenn Sie sonst eine Dienstfahrt pro Woche vergessen. In Österreich ≈ 780 €.", "Beispiel: 30 km × 0,30 €/km × 52 Wochen (Österreich: 0,50 €/km)")),
     "da": dict(h2="Hvad du sparer", sources=[SRC_DK],
                time=("8–17 timer", "om året, som du ikke bruger på kørebogen.", "Eksempel: 1–2 min. × 500 ture"),
-               money=("≈ 6.150 kr.", "om året, hvis du ellers glemmer én erhvervstur om ugen.", "Eksempel: 30 km × 3,94 kr./km × 52 uger")),
+               money=("≈ 6.440 kr.", "om året, hvis du ellers glemmer én erhvervstur om ugen.", "Eksempel: 30 km × 4,13 kr./km × 52 uger")),
     "no": dict(h2="Hva du sparer", sources=[SRC_NO],
                time=("8–17 timer", "i året som du slipper å bruke på kjøreboken.", "Eksempel: 1–2 min × 500 turer"),
                money=("≈ 5 460 kr", "i året, hvis du ellers glemmer én jobbtur i uken.", "Eksempel: 30 km × 3,50 kr/km × 52 uker")),
@@ -731,7 +731,7 @@ SAVE = {   # card: (big number, one plain sentence, small calculation line)
                money=("≈ € 390", "per jaar, als je anders één zakelijke rit per week vergeet.", "Voorbeeld: 30 km × € 0,25/km × 52 weken")),
     "fi": dict(h2="Mitä säästät", sources=[SRC_FI],
                time=("8–17 tuntia", "vuodessa, joita et käytä ajopäiväkirjaan.", "Esimerkki: 1–2 min × 500 ajoa"),
-               money=("≈ 860 €", "vuodessa, jos muuten unohtaisit yhden työajon viikossa.", "Esimerkki: 30 km × 0,55 €/km × 52 viikkoa")),
+               money=("≈ 900 €", "vuodessa, jos muuten unohtaisit yhden työajon viikossa.", "Esimerkki: 30 km × 0,58 €/km × 52 viikkoa")),
     "pl": dict(h2="Co zyskujesz", sources=[SRC_PL],
                time=("8–17 godzin", "rocznie, których nie spędzasz nad ewidencją.", "Przykład: 1–2 min × 500 przejazdów"),
                money=("do ≈ 1 790 zł", "rocznie, jeśli inaczej zapominasz jeden przejazd służbowy w tygodniu.", "Przykład: 30 km × maks. 1,15 zł/km × 52 tygodnie")),
@@ -823,7 +823,7 @@ REDEEM = {
 # ---------------------------------------------------------------------------
 LANGS["hu"] = dict(prefix="/hu/", html="hu", hreflang="hu", store="hu", name="Magyar", authority="NAV")
 SRC_HU_SZJA = ("Szja tv. 3. számú melléklet – 1995. évi CXVII. törvény (net.jogtar.hu)", "https://net.jogtar.hu/jogszabaly?docid=99500117.tv")
-SRC_HU_NAV = ("NAV – 2026-ban alkalmazható üzemanyagárak", "https://nav.gov.hu/ugyfeliranytu/uzemanyag/2026-ban-alkalmazhato-uzemanyagarak")
+SRC_HU_NAV = ("NAV-közlemény a 2027. januári üzemanyagárakról – Hivatalos Értesítő 2026/62", "https://magyarkozlony.hu/dokumentumok/3d6b8390188004564cd597ebb146c3a52faabccb/letoltes")
 UI["hu"] = dict(
     skip="Ugrás a tartalomra", nav_features="Funkciók", nav_help="Súgó", nav_guides="Útmutatók", nav_support="Ügyfélszolgálat",
     lang_label="Nyelv", store_btn="Letölthető az App Store-ból", get_app="Az app letöltése",
@@ -904,16 +904,16 @@ TAX["hu"] = dict(
     money=dict(h2="Mennyit ér egy üzleti kilométer saját autóval",
                intro="Az igazolás nélkül elszámolható költségtérítés kilométerenként: a fogyasztási norma × a hónap NAV-üzemanyagára, plusz az általános személygépkocsi-normaköltség.",
                stats=[("15 Ft", "kilométerenként általános normaköltség, minden autóra"),
-                      ("≈ 55 Ft", "kilométerenként üzemanyag egy 1 373 cm³-es benzines autónál: 8,6 l/100 km × 639 Ft (2026. november)")],
-               example="Példa: 2 000 üzleti km egy 1 373 cm³-es benzines autóval 2026 novemberében ≈ 140 000 Ft adómentes költségtérítés.",
-               note="A törvény és a NAV adatai 2026. november 3-án – nem a Körlogg ára.",
+                      ("≈ 50 Ft", "kilométerenként üzemanyag egy 1 373 cm³-es benzines autónál: 8,6 l/100 km × 578 Ft (2027. január)")],
+               example="Példa: 2 000 üzleti km egy 1 373 cm³-es benzines autóval 2027 januárjában ≈ 129 000 Ft adómentes költségtérítés.",
+               note="A törvény és a NAV 2027. januári üzemanyagárai (közzétéve 2026. december 17-én) – nem a Körlogg ára.",
                sources=[SRC_HU_SZJA, SRC_HU_NAV]),
 )
 STORE_LABEL["hu"] = ("Letölthető az", "App Store-ból")
 SOURCE_WORD["hu"] = "Forrás"
 SAVE["hu"] = dict(h2="Mit nyer vele", sources=[SRC_HU_SZJA, SRC_HU_NAV],
                   time=("8–17 óra", "évente, amit nem az útnyilvántartással tölt.", "Példa: 1–2 perc × 500 út"),
-                  money=("≈ 109 000 Ft-ig", "évente, ha egyébként hetente egy üzleti utat elfelejt.", "Példa: 30 km × ≈ 70 Ft/km × 52 hét"))
+                  money=("≈ 101 000 Ft-ig", "évente, ha egyébként hetente egy üzleti utat elfelejt.", "Példa: 30 km × ≈ 65 Ft/km × 52 hét"))
 ANDROID_HELP["hu"] = {
     "faqPrivacyWhereA": "Androidon is a telefonján. Az iCloud-szinkronizálás csak iPhone-on és iPaden érhető el.",
     "faqPrivacyICloudA": "Az iCloud-szinkronizálás csak iPhone-on és iPaden érhető el. Az androidos Körlogg nem szinkronizál eszközök között.",
@@ -960,6 +960,7 @@ UI["fr"] = dict(UI["en"],
 # ---------------------------------------------------------------------------
 SRC_US_RATES = ("IRS – Standard mileage rates", "https://www.irs.gov/tax-professionals/standard-mileage-rates")
 SRC_US_N26 = ("IRS – Notice 2026-10", "https://www.irs.gov/pub/irs-drop/n-26-10.pdf")
+SRC_US_N27 = ("IRS – Notice 2027-2", "https://www.irs.gov/pub/irs-drop/n-27-02.pdf")
 SRC_US_P463 = ("IRS – Publication 463", "https://www.irs.gov/publications/p463")
 
 US_GUIDE_STEMS = [
@@ -976,10 +977,10 @@ US_GUIDE_STEMS = [
 
 US_HOME = dict(
     title="Körlogg US — Automatic IRS Mileage Tracker (iOS & Android)",
-    desc="Automatic GPS & Bluetooth mileage tracker for 1099 contractors and small businesses. Built for 2026 IRS rates (72.5¢ & 76¢/mi) with zero cloud tracking.",
+    desc="Automatic GPS & Bluetooth mileage tracker for 1099 contractors and small businesses. Built for 2027 IRS rates (76.5¢/mi) with zero cloud tracking.",
     h1="Automatic IRS Mileage Tracking. Zero Cloud Tracking.",
-    lede="Log every business mile automatically with GPS or a Bluetooth beacon. Built for 2026 IRS standard rates (72.5¢/mi Jan–Jun, 76¢/mi Jul–Dec), Schedule C deductions, and clean PDF/Excel exports—while your driving history stays strictly on your phone.",
-    trust=["Built for 2026 IRS rates", "No account, no login", "Zero cloud tracking", "iOS & Android"],
+    lede="Log every business mile automatically with GPS or a Bluetooth beacon. Built for the 2027 IRS standard rate of 76.5¢ a mile, and for 2026’s 72.5¢ and 76¢ on the return you file this spring, Schedule C deductions, and clean PDF/Excel exports—while your driving history stays strictly on your phone.",
+    trust=["Built for 2027 IRS rates", "No account, no login", "Zero cloud tracking", "iOS & Android"],
     hero_links=[
         ("2026 IRS Mileage Calculator", "/guides/irs-mileage-deduction-calculator/"),
         ("2027 IRS Mileage Calculator", "/guides/irs-mileage-deduction-calculator-2027/"),
@@ -1003,27 +1004,27 @@ US_HOME = dict(
         ],
     ),
     money=dict(
-        h2="What your 2026 business miles are worth",
-        intro="Official 2026 IRS standard mileage rates. Körlogg applies the rate in force on the date of each trip automatically.",
+        h2="What your 2027 business miles are worth",
+        intro="Official 2027 IRS standard mileage rates. Körlogg applies the rate in force on the date of each trip automatically.",
         stats=[
-            ("72.5¢", "per business mile · Jan 1 – Jun 30, 2026"),
-            ("76¢", "per business mile · Jul 1 – Dec 31, 2026"),
-            ("20.5¢ / 23.5¢", "medical & moving (Jan–Jun / Jul–Dec) · 14¢ charity"),
+            ("76.5¢", "per business mile · Jan 1 – Dec 31, 2027"),
+            ("22.5¢", "per medical or moving mile in 2027 · 14¢ charity"),
+            ("72.5¢ / 76¢", "per business mile in 2026 (Jan–Jun / Jul–Dec), for the return you file in 2027"),
         ],
-        example="Example: 2,500 business miles Jan–Jun + 3,000 miles Jul–Dec = $4,092.50 deduction.",
-        note="Official 2026 IRS standard mileage rates (Notice 2026-10 and mid-year adjustment) – not the price of Körlogg.",
-        sources=[SRC_US_RATES, SRC_US_N26, SRC_US_P463],
-        calc_cta=("Estimate your deduction with our 2026 IRS Mileage Calculator", "/guides/irs-mileage-deduction-calculator/"),
+        example="Example: 5,500 business miles in 2027 = $4,207.50 deduction.",
+        note="Official IRS standard mileage rates for 2027 (IR-2026-155, Notice 2027-2) and for 2026 (Notice 2026-10 and mid-year adjustment) – not the price of Körlogg.",
+        sources=[SRC_US_RATES, SRC_US_N27, SRC_US_N26, SRC_US_P463],
+        calc_cta=("Estimate your deduction with our 2027 IRS Mileage Calculator", "/guides/irs-mileage-deduction-calculator-2027/"),
     ),
     save=dict(
         h2="What you save",
         sources=[SRC_US_RATES],
         time=("8–17 hours", "a year you don't spend rebuilding a mileage log before tax day.", "Example: 1–2 min × 500 trips"),
-        money=("≈ $770", "in missed deductions a year if you forget one 20-mile business trip a week.", "Example: 20 mi × 74.25¢ avg × 52 weeks"),
+        money=("≈ $795", "in missed deductions a year if you forget one 20-mile business trip a week.", "Example: 20 mi × 76.5¢ × 52 weeks"),
     ),
     features_h2="Built for US drivers who value privacy",
     features=[
-        ("Built for 2026 IRS Split Rates", "Automatically applies 72.5¢/mile (Jan 1 – Jun 30, 2026) and 76¢/mile (Jul 1 – Dec 31, 2026) for business trips, plus medical/moving and charity rates."),
+        ("Built for 2027 and 2026 IRS Rates", "Automatically applies 76.5¢/mile to 2027 business trips, and 72.5¢/mile (Jan 1 – Jun 30) and 76¢/mile (Jul 1 – Dec 31) to 2026 trips, plus medical/moving and charity rates."),
         ("No Account. No Server. No Data Selling.", "Unlike cloud-based trackers, Körlogg has no login and never uploads your GPS history to third-party servers."),
         ("Hands-Free GPS & Bluetooth Detection", "Starts logging by itself when you drive. Add a beacon and turn on “Only record with a beacon”, and buses, trains and rides with others are never logged."),
         ("Exports for Schedule C and Your CPA", "Export clean PDF or Excel (.xlsx) mileage logs with dates, addresses, business purposes, and start/end odometer readings, and share in one tap via iOS Share Sheet or Android Share Intent."),
@@ -1039,7 +1040,7 @@ US_HOME = dict(
             ("Category (business, personal, commute, medical, charity)", "Every trip"),
             ("Driver and vehicle", "Every trip"),
             ("Changes made afterwards", "Listed in the export"),
-            ("2026 split-rate totals & Schedule C Part IV figures", "Per month and tax year (US Letter PDF, Excel, CSV)"),
+            ("IRS rate totals & Schedule C Part IV figures", "Per month and tax year (US Letter PDF, Excel, CSV)"),
         ],
         note="Körlogg is built to the recordkeeping details listed in IRS Publication 463.",
     ),
@@ -1063,7 +1064,7 @@ US_HOME = dict(
         bullets=[
             "Export US Letter PDF and Excel (.xlsx) mileage logs",
             "Multiple vehicles and drivers",
-            "2026 IRS split-rate totals and odometer check",
+            "IRS rate totals for each tax year and odometer check",
             "Preset routes and one-tap round trips",
             "Full trip history open, not just the last 25",
             "Sync between iPhone and iPad in your own iCloud",
@@ -1074,7 +1075,7 @@ US_HOME = dict(
     help_h2="Questions?",
     help_text="The app's full Help and FAQ is also on the web.",
     guides_h2="US IRS mileage calculator & guides",
-    cta_h2="Start tracking your 2026 IRS miles today",
+    cta_h2="Start tracking your 2027 IRS miles today",
     cta_text="Install Körlogg, set location access to “Always”, and drive. Your first trip logs itself.",
 )
 
@@ -1129,7 +1130,7 @@ ALTERNATIVES = [
         faq_h2="Frequently asked questions",
         faqs=[
             ("Does Körlogg really log unlimited drives without paying?", "Yes. Körlogg logs every drive automatically with one vehicle and one driver, with no limit and no account. Körlogg Pro adds PDF and Excel export, several cars and drivers, the IRS mileage totals and odometer check, preset routes, every trip open (without Pro the 25 most recent), iCloud sync and the Bluetooth beacon."),
-            ("How does Körlogg value my miles in 2026?", "Each business trip is valued at the IRS standard mileage rate for its own date: 72.5 cents a mile to June 30, 2026, and 76 cents from July 1. Medical and charity miles get their own rates, and commuting is kept apart."),
+            ("How does Körlogg value my miles?", "Each business trip is valued at the IRS standard mileage rate for its own date: 76.5 cents a mile in 2027, and for 2026 72.5 cents to June 30 and 76 cents from July 1. Medical and charity miles get their own rates, and commuting is kept apart."),
             ("What does the export for my CPA contain?", "The yearly report, on US Letter as PDF, Excel or CSV, shows the date, start and end address, business purpose and miles of every trip, the miles by category and the figures for Schedule C Part IV. Every change you make to a trip is listed with the old value, the new value and when it was made."),
         ],
         cta_h2="Try Körlogg on your next drive",
